@@ -12,7 +12,7 @@
 
 ```bash
 # 文件位置: /var/www/chat-system/server/.env
-RESEND_API_KEY=re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA
+RESEND_API_KEY=[REDACTED_RESEND_KEY]
 ADMIN_EMAIL=admin@fixr2026.com
 FROM_EMAIL=noreply@fixr2026.com
 ```
@@ -46,7 +46,7 @@ FROM_EMAIL=noreply@fixr2026.com
 
 ### 步骤 1: 验证 API Key 格式
 
-您的 API Key: `re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA`
+您的 API Key: `[REDACTED_RESEND_KEY]`
 
 **检查要点**:
 - [ ] 是否以 `re_` 开头
@@ -74,7 +74,7 @@ FROM_EMAIL=noreply@fixr2026.com
 ```bash
 curl --request POST \
   --url https://api.resend.com/emails \
-  --header 'Authorization: Bearer re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA' \
+  --header 'Authorization: Bearer [REDACTED_RESEND_KEY]' \
   --header 'Content-Type: application/json' \
   --data '{
     "from": "noreply@fixr2026.com",
@@ -113,7 +113,7 @@ ssh root@139.59.108.156
 nano /var/www/chat-system/server/.env
 
 # 修改这一行：
-RESEND_API_KEY=re_your_new_api_key_here
+RESEND_API_KEY=[REDACTED_RESEND_KEY]
 
 # 保存后重启
 pm2 restart chat-system

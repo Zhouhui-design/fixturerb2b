@@ -443,8 +443,8 @@
         </div>
     </div>
 
-    <script src="/socket.io/socket.io.js?v=20260507033000"></script>
-    <script src="call-manager.js?v=20260507033000"></script>
+    <script src="/socket.io/socket.io.js?v=20260507035000"></script>
+    <script src="call-manager.js?v=20260507035000"></script>
     <script>
         class AdminDashboard {
             constructor() {
@@ -913,6 +913,7 @@
                                 <div class="file-name">${fileName}</div>
                             </div>
                             <div class="message-time">${time}</div>
+                            <div class="message-menu-btn" onclick="event.stopPropagation(); window.adminDashboard.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                         `;
                     } else if (isVideo) {
                         messageDiv.innerHTML = `
@@ -922,6 +923,7 @@
                                 <div class="file-name">${fileName}</div>
                             </div>
                             <div class="message-time">${time}</div>
+                            <div class="message-menu-btn" onclick="event.stopPropagation(); window.adminDashboard.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                         `;
                     } else if (isPDF) {
                         messageDiv.innerHTML = `
@@ -933,6 +935,7 @@
                                 </div>
                             </div>
                             <div class="message-time">${time}</div>
+                            <div class="message-menu-btn" onclick="event.stopPropagation(); window.adminDashboard.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                         `;
                     } else if (fileUrl.endsWith('.docx') || fileUrl.endsWith('.doc') || fileType.includes('word')) {
                         messageDiv.innerHTML = `
@@ -944,6 +947,7 @@
                                 </div>
                             </div>
                             <div class="message-time">${time}</div>
+                            <div class="message-menu-btn" onclick="event.stopPropagation(); window.adminDashboard.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                         `;
                     } else if (fileUrl.endsWith('.xlsx') || fileUrl.endsWith('.xls') || fileType.includes('excel') || fileType.includes('spreadsheet')) {
                         messageDiv.innerHTML = `
@@ -955,6 +959,7 @@
                                 </div>
                             </div>
                             <div class="message-time">${time}</div>
+                            <div class="message-menu-btn" onclick="event.stopPropagation(); window.adminDashboard.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                         `;
                     } else if (fileUrl.endsWith('.txt') || fileType === 'text/plain') {
                         messageDiv.innerHTML = `
@@ -966,6 +971,7 @@
                                 </div>
                             </div>
                             <div class="message-time">${time}</div>
+                            <div class="message-menu-btn" onclick="event.stopPropagation(); window.adminDashboard.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                         `;
                     } else {
                         messageDiv.innerHTML = `
@@ -977,6 +983,7 @@
                                 </div>
                             </div>
                             <div class="message-time">${time}</div>
+                            <div class="message-menu-btn" onclick="event.stopPropagation(); window.adminDashboard.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                         `;
                     }
                     
@@ -1082,6 +1089,46 @@
                     </div>
                     ${messageId ? `<div class="menu-item delete" onclick="window.adminDashboard.deleteMessage('${messageId}')">
                         ️ 删除
+                    </div>` : ''}
+                `;
+                
+                document.body.appendChild(menu);
+                
+                setTimeout(() => {
+                    document.addEventListener('click', function closeMenu() {
+                        menu.remove();
+                        document.removeEventListener('click', closeMenu);
+                    });
+                }, 100);
+            }
+            
+            // 显示文件消息菜单
+            showFileMessageMenu(event, messageId, fileName) {
+                const existing = document.querySelector('.message-menu');
+                if (existing) existing.remove();
+                
+                const menu = document.createElement('div');
+                menu.className = 'message-menu';
+                menu.style.cssText = `
+                    position: fixed;
+                    background: white;
+                    border-radius: 8px;
+                    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                    padding: 8px 0;
+                    z-index: 10000;
+                    min-width: 150px;
+                `;
+                
+                const rect = event.target.getBoundingClientRect();
+                menu.style.top = `${rect.bottom + 5}px`;
+                menu.style.left = `${rect.left - 100}px`;
+                
+                menu.innerHTML = `
+                    <div class="menu-item" onclick="window.adminDashboard.copyMessage('${this.escapeHtml(fileName)}')">
+                         复制文件名
+                    </div>
+                    ${messageId ? `<div class="menu-item delete" onclick="window.adminDashboard.deleteMessage('${messageId}')">
+                        🗑️ 删除
                     </div>` : ''}
                 `;
                 

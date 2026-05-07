@@ -8,14 +8,14 @@
 ## ✅ 配置状态：已完成
 
 ### 1. API Key 配置
-**API Key**: `re_cKc4Az5a_JkTWD78HmL9endVAgMMemfCA`  
+**API Key**: `[REDACTED_RESEND_KEY]`  
 **权限**: Sending access  
 **域名**: fixr2026.com  
 
 ### 2. 环境变量配置
 ```bash
 # 文件位置: /var/www/chat-system/server/.env
-RESEND_API_KEY=re_cKc4Az5a_JkTWD78HmL9endVAgMMemfCA
+RESEND_API_KEY=[REDACTED_RESEND_KEY]
 ADMIN_EMAIL=admin@fixr2026.com
 FROM_EMAIL=noreply@fixr2026.com
 ```

@@ -857,7 +857,7 @@ class ChatApp {
                         </div>
                     </div>
                     <div class="message-time">${time}</div>
-                    <div class="message-menu-btn" onclick="event.stopPropagation(); window.chatApp.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')"></div>
+                    <div class="message-menu-btn" onclick="event.stopPropagation(); window.chatApp.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                 `;
             } else if (fileUrl.endsWith('.xlsx') || fileUrl.endsWith('.xls') || fileType.includes('excel') || fileType.includes('spreadsheet')) {
                 // Excel 文档 - 点击打开
@@ -883,7 +883,7 @@ class ChatApp {
                         </div>
                     </div>
                     <div class="message-time">${time}</div>
-                    <div class="message-menu-btn" onclick="event.stopPropagation(); window.chatApp.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')"></div>
+                    <div class="message-menu-btn" onclick="event.stopPropagation(); window.chatApp.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                 `;
             } else {
                 // 其他文件
@@ -896,7 +896,7 @@ class ChatApp {
                         </div>
                     </div>
                     <div class="message-time">${time}</div>
-                    <div class="message-menu-btn" onclick="event.stopPropagation(); window.chatApp.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')"></div>
+                    <div class="message-menu-btn" onclick="event.stopPropagation(); window.chatApp.showFileMessageMenu(event, '${msg.id || ''}', '${fileName}')">⋮</div>
                 `;
             }
             

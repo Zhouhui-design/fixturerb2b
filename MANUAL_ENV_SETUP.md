@@ -1,7 +1,7 @@
 # 🔑 手动设置环境变量指南
 
 ## 你的信息：
-- **Resend API Key**: `re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA`
+- **Resend API Key**: `[REDACTED_RESEND_KEY]`
 - **Admin Email**: `sardenesy@gmail.com`
 
 ---
@@ -20,7 +20,7 @@
 #### 添加第一个变量：
 ```
 Name: RESEND_API_KEY
-Value: re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA
+Value: [REDACTED_RESEND_KEY]
 ```
 点击 "Save"
 

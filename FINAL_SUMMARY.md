@@ -9,7 +9,7 @@
 **已完成：**
 - ✅ Edge Function 已部署：`send-email-notification`
 - ✅ 数据库触发器 SQL 已准备
-- ✅ Resend API Key: `re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA`
+- ✅ Resend API Key: `[REDACTED_RESEND_KEY]`
 - ✅ Admin Email: `sardenesy@gmail.com`
 
 **需要你做的（2 分钟）：**
@@ -19,7 +19,7 @@
 添加两个环境变量：
 ```
 Name: RESEND_API_KEY
-Value: re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA
+Value: [REDACTED_RESEND_KEY]
 
 Name: ADMIN_EMAIL  
 Value: sardenesy@gmail.com

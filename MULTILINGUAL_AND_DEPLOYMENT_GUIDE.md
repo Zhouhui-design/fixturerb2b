@@ -129,7 +129,7 @@ vercel --prod
 访问：https://supabase.com/dashboard/project/yaumblbimxrunltqadsq/settings/functions
 
 应该看到：
-- ✅ `RESEND_API_KEY` = `re_8pNxfQzo_ESgeuKZnSFbAEVRMmr4NVvUA`
+- ✅ `RESEND_API_KEY` = `[REDACTED_RESEND_KEY]`
 - ✅ `ADMIN_EMAIL` = `sardenesy@gmail.com`
 
 #### 2. 执行 Webhook SQL
