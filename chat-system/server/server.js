@@ -252,6 +252,23 @@ io.on('connection', (socket) => {
     }
   });
   
+  // 输入状态指示器
+  socket.on('typing_start', (data) => {
+    const { to } = data;
+    io.to(`user_${to}`).emit('user_typing', {
+      userId: socket.userId,
+      typing: true
+    });
+  });
+  
+  socket.on('typing_stop', (data) => {
+    const { to } = data;
+    io.to(`user_${to}`).emit('user_typing', {
+      userId: socket.userId,
+      typing: false
+    });
+  });
+  
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.userId}`);
   });

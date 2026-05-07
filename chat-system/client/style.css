@@ -2550,3 +2550,42 @@ body.dark-mode .theme-toggle-btn {
     bottom: 5px;
     right: 35px; /* 在三个点菜单左侧 */
 }
+
+/* ==================== 输入状态指示器样式 ==================== */
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 10px 15px;
+    margin: 5px 10px;
+    background: #f3f4f6;
+    border-radius: 18px;
+    width: fit-content;
+    animation: fadeIn 0.3s ease;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: #9ca3af;
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out both;
+}
+
+.typing-dot:nth-child(1) {
+    animation-delay: -0.32s;
+}
+
+.typing-dot:nth-child(2) {
+    animation-delay: -0.16s;
+}
+
+@keyframes typingBounce {
+    0%, 80%, 100% {
+        transform: scale(0);
+    }
+    40% {
+        transform: scale(1);
+    }
+}

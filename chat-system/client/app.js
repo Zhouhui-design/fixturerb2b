@@ -198,6 +198,9 @@ class ChatApp {
             }
         });
         
+        // 输入状态指示器
+        this.setupTypingIndicator();
+        
         document.getElementById('translate-toggle-btn').addEventListener('click', () => this.toggleTranslation());
         // 注意：voice-message-btn 的录音功能已在 setupVoiceRecording() 中绑定，此处不重复绑定
         // document.getElementById('voice-message-btn').addEventListener('click', () => this.startVoiceRecording());
@@ -450,6 +453,11 @@ class ChatApp {
         // 消息已读回执
         this.socket.on('message_read_receipt', (data) => {
             this.markMessageAsRead(data.messageId, true);
+        });
+        
+        // 输入状态指示器
+        this.socket.on('user_typing', (data) => {
+            this.showTypingIndicator(data.userId, data.typing);
         });
         
         this.socket.on('history_result', (data) => {
@@ -1703,6 +1711,70 @@ class ChatApp {
         }
         
         console.log('Message marked as read:', messageId);
+    }
+    
+    // 设置输入状态指示器
+    setupTypingIndicator() {
+        const input = document.getElementById('message-input');
+        if (!input) return;
+        
+        let typingTimeout;
+        let isTyping = false;
+        
+        input.addEventListener('input', () => {
+            if (!this.currentChat) return;
+            
+            // 如果还没发送typing_start，现在发送
+            if (!isTyping) {
+                this.socket.emit('typing_start', { to: this.currentChat });
+                isTyping = true;
+            }
+            
+            // 清除之前的定时器
+            clearTimeout(typingTimeout);
+            
+            // 设置新的定时器，2秒后发送typing_stop
+            typingTimeout = setTimeout(() => {
+                this.socket.emit('typing_stop', { to: this.currentChat });
+                isTyping = false;
+            }, 2000);
+        });
+        
+        // 发送消息后也停止typing
+        const originalSendMessage = this.sendMessage.bind(this);
+        this.sendMessage = (...args) => {
+            if (this.currentChat) {
+                this.socket.emit('typing_stop', { to: this.currentChat });
+            }
+            isTyping = false;
+            clearTimeout(typingTimeout);
+            return originalSendMessage(...args);
+        };
+    }
+    
+    // 显示/隐藏输入状态指示器
+    showTypingIndicator(userId, isTyping) {
+        // 查找或创建指示器元素
+        let indicator = document.getElementById('typing-indicator');
+        
+        if (isTyping) {
+            if (!indicator) {
+                indicator = document.createElement('div');
+                indicator.id = 'typing-indicator';
+                indicator.className = 'typing-indicator';
+                indicator.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+                
+                const messagesContainer = document.getElementById('messages-container');
+                if (messagesContainer) {
+                    messagesContainer.appendChild(indicator);
+                    messagesContainer.scrollTop = messagesContainer.scrollHeight;
+                }
+            }
+        } else {
+            if (indicator) {
+                indicator.remove();
+            }
+        }
     }
     
     async saveRemark() {
