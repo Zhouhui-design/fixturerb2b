@@ -83,11 +83,18 @@
                     <div class="chat-header">
                         <h3 id="chat-with-username"></h3>
                         <div class="chat-actions">
+                            <button id="search-messages-btn" title="搜索聊天记录">🔍</button>
                             <button id="remark-btn" title="添加备注"></button>
                             <button id="video-call-btn" title="视频通话">📹</button>
                             <button id="voice-message-btn" title="语音消息">🎤</button>
                             <button id="translate-toggle-btn" title="切换翻译">🌐</button>
                         </div>
+                    </div>
+                    
+                    <!-- 搜索框 -->
+                    <div id="search-bar" class="search-bar hidden">
+                        <input type="text" id="search-input" placeholder="搜索聊天记录..." />
+                        <button id="search-close-btn" title="关闭搜索">✕</button>
                     </div>
                     
                     <div id="messages-container" class="messages-container"></div>

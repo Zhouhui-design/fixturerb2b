@@ -2589,3 +2589,80 @@ body.dark-mode .theme-toggle-btn {
         transform: scale(1);
     }
 }
+
+/* ==================== 消息撤回样式 ==================== */
+
+.message.recalled {
+    opacity: 0.6;
+    background: #f9fafb !important;
+}
+
+.message-recalled {
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 13px;
+}
+
+/* ==================== 聊天记录搜索样式 ==================== */
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: #f9fafb;
+    border-bottom: 1px solid #e5e7eb;
+    animation: slideDown 0.3s ease;
+}
+
+.search-bar.hidden {
+    display: none;
+}
+
+#search-input {
+    flex: 1;
+    padding: 8px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#search-input:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+#search-close-btn {
+    padding: 8px 12px;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.3s ease;
+}
+
+#search-close-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 搜索匹配高亮 */
+.message.search-match {
+    background: #fef3c7 !important;
+    border-left: 4px solid #f59e0b;
+    transition: all 0.3s ease;
+}

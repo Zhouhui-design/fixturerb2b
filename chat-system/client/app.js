@@ -201,6 +201,11 @@ class ChatApp {
         // 输入状态指示器
         this.setupTypingIndicator();
         
+        // 聊天记录搜索
+        document.getElementById('search-messages-btn').addEventListener('click', () => this.toggleSearchBar());
+        document.getElementById('search-close-btn').addEventListener('click', () => this.closeSearchBar());
+        document.getElementById('search-input').addEventListener('input', (e) => this.searchMessages(e.target.value));
+        
         document.getElementById('translate-toggle-btn').addEventListener('click', () => this.toggleTranslation());
         // 注意：voice-message-btn 的录音功能已在 setupVoiceRecording() 中绑定，此处不重复绑定
         // document.getElementById('voice-message-btn').addEventListener('click', () => this.startVoiceRecording());
@@ -458,6 +463,11 @@ class ChatApp {
         // 输入状态指示器
         this.socket.on('user_typing', (data) => {
             this.showTypingIndicator(data.userId, data.typing);
+        });
+        
+        // 消息撤回通知
+        this.socket.on('message_recalled', (data) => {
+            this.handleMessageRecalled(data.messageId);
         });
         
         this.socket.on('history_result', (data) => {
@@ -1145,6 +1155,9 @@ class ChatApp {
             <div class="menu-item" onclick="window.chatApp.translateMessage('${this.escapeHtml(content)}')">
                 🌐 翻译
             </div>
+            ${messageId ? `<div class="menu-item" onclick="window.chatApp.recallMessage('${messageId}')">
+                ↩️ 撤回
+            </div>` : ''}
             ${messageId ? `<div class="menu-item delete" onclick="window.chatApp.deleteMessage('${messageId}')">
                 🗑️ 删除
             </div>` : ''}
@@ -1711,6 +1724,108 @@ class ChatApp {
         }
         
         console.log('Message marked as read:', messageId);
+    }
+    
+    // 撤回消息
+    recallMessage(messageId) {
+        if (!messageId) {
+            this.showToast('消息ID不存在', 'error');
+            return;
+        }
+        
+        // 确认撤回
+        if (!confirm('确定要撤回这条消息吗？（2分钟内可撤回）')) {
+            return;
+        }
+        
+        // 发送撤回请求
+        this.socket.emit('recall_message', { messageId });
+        this.showToast('正在撤回...');
+    }
+    
+    // 处理消息撤回
+    handleMessageRecalled(messageId) {
+        if (!messageId) return;
+        
+        // 查找消息元素
+        const messageEl = document.querySelector(`[data-message-id="${messageId}"]`);
+        if (!messageEl) return;
+        
+        // 替换为撤回提示
+        messageEl.innerHTML = `
+            <div class="message-recalled">
+                <span style="color: #9ca3af; font-style: italic;">↩️ 消息已撤回</span>
+            </div>
+        `;
+        messageEl.classList.add('recalled');
+        
+        this.showToast('对方撤回了一条消息');
+    }
+    
+    // 切换搜索栏显示/隐藏
+    toggleSearchBar() {
+        const searchBar = document.getElementById('search-bar');
+        const searchInput = document.getElementById('search-input');
+        
+        if (searchBar.classList.contains('hidden')) {
+            searchBar.classList.remove('hidden');
+            searchInput.focus();
+        } else {
+            searchBar.classList.add('hidden');
+            searchInput.value = '';
+            this.clearSearchHighlight();
+        }
+    }
+    
+    // 关闭搜索栏
+    closeSearchBar() {
+        const searchBar = document.getElementById('search-bar');
+        const searchInput = document.getElementById('search-input');
+        
+        searchBar.classList.add('hidden');
+        searchInput.value = '';
+        this.clearSearchHighlight();
+    }
+    
+    // 搜索消息
+    searchMessages(query) {
+        if (!query || query.trim() === '') {
+            this.clearSearchHighlight();
+            return;
+        }
+        
+        const messagesContainer = document.getElementById('messages-container');
+        const messages = messagesContainer.querySelectorAll('.message');
+        let matchCount = 0;
+        
+        messages.forEach(msg => {
+            const content = msg.textContent.toLowerCase();
+            const searchQuery = query.toLowerCase();
+            
+            if (content.includes(searchQuery)) {
+                msg.style.display = 'block';
+                msg.classList.add('search-match');
+                matchCount++;
+            } else {
+                msg.style.opacity = '0.3';
+            }
+        });
+        
+        if (matchCount > 0) {
+            this.showToast(`找到 ${matchCount} 条匹配消息`);
+        }
+    }
+    
+    // 清除搜索高亮
+    clearSearchHighlight() {
+        const messagesContainer = document.getElementById('messages-container');
+        const messages = messagesContainer.querySelectorAll('.message');
+        
+        messages.forEach(msg => {
+            msg.style.display = 'block';
+            msg.style.opacity = '1';
+            msg.classList.remove('search-match');
+        });
     }
     
     // 设置输入状态指示器

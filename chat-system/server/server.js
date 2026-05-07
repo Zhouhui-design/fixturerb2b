@@ -269,6 +269,56 @@ io.on('connection', (socket) => {
     });
   });
   
+  // 消息撤回
+  socket.on('recall_message', async (data) => {
+    try {
+      const { messageId } = data;
+      
+      // 查找消息
+      const message = await Message.findById(messageId);
+      if (!message) {
+        return socket.emit('error', { message: '消息不存在' });
+      }
+      
+      // 检查权限（只有发送者可以撤回）
+      if (message.from.toString() !== socket.userId) {
+        return socket.emit('error', { message: '只能撤回自己发送的消息' });
+      }
+      
+      // 检查时间限制（2分钟内可撤回）
+      const now = new Date();
+      const timeDiff = (now - message.timestamp) / 1000; // 秒
+      if (timeDiff > 120) {
+        return socket.emit('error', { message: '超过2分钟，无法撤回' });
+      }
+      
+      // 标记为已撤回
+      message.isDeleted = true;
+      message.deletedAt = now;
+      message.deletedBy = socket.userId;
+      await message.save();
+      
+      console.log(`[Server] Message recalled by ${socket.userId}: ${messageId}`);
+      
+      // 通知双方
+      io.to(`user_${message.from}`).emit('message_recalled', {
+        messageId: messageId,
+        recalledBy: socket.userId,
+        recalledAt: now
+      });
+      
+      io.to(`user_${message.to}`).emit('message_recalled', {
+        messageId: messageId,
+        recalledBy: socket.userId,
+        recalledAt: now
+      });
+      
+    } catch (err) {
+      console.error('[Server] Recall message error:', err);
+      socket.emit('error', { message: '撤回失败' });
+    }
+  });
+  
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.userId}`);
   });
