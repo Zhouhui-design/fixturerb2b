@@ -447,6 +447,11 @@ class ChatApp {
             console.log('Message sent:', data);
         });
         
+        // 消息已读回执
+        this.socket.on('message_read_receipt', (data) => {
+            this.markMessageAsRead(data.messageId, true);
+        });
+        
         this.socket.on('history_result', (data) => {
             this.displayChatHistory(data.messages);
         });
@@ -1673,7 +1678,30 @@ class ChatApp {
         });
     }
     
-    markMessageAsRead(messageId) {
+    markMessageAsRead(messageId, fromReceipt = false) {
+        if (!messageId) return;
+        
+        // 查找消息元素
+        const messageEl = document.querySelector(`[data-message-id="${messageId}"]`);
+        if (!messageEl) return;
+        
+        // 添加已读标记
+        let statusEl = messageEl.querySelector('.message-status');
+        if (!statusEl) {
+            statusEl = document.createElement('span');
+            statusEl.className = 'message-status';
+            messageEl.appendChild(statusEl);
+        }
+        
+        // 更新状态图标
+        statusEl.innerHTML = '✓✓'; // 双勾表示已读
+        statusEl.classList.add('read');
+        
+        // 如果不是来自回执，发送已读通知
+        if (!fromReceipt) {
+            this.socket.emit('message_read', { messageId });
+        }
+        
         console.log('Message marked as read:', messageId);
     }
     

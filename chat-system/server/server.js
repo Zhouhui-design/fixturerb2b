@@ -227,6 +227,31 @@ io.on('connection', (socket) => {
     });
   });
   
+  // 消息已读回执
+  socket.on('message_read', async (data) => {
+    try {
+      const { messageId } = data;
+      
+      // 更新消息为已读
+      await Message.findByIdAndUpdate(messageId, {
+        read: true,
+        readAt: new Date()
+      });
+      
+      // 通知发送者
+      const message = await Message.findById(messageId);
+      if (message) {
+        io.to(`user_${message.from}`).emit('message_read_receipt', {
+          messageId: messageId,
+          readBy: socket.userId,
+          readAt: new Date()
+        });
+      }
+    } catch (err) {
+      console.error('[Server] Message read error:', err);
+    }
+  });
+  
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.userId}`);
   });
