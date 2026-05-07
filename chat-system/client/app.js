@@ -10,9 +10,26 @@ class ChatApp {
         this.debugLogs = [];
         this.rtcConfig = {
             iceServers: [
+                // STUN 服务器（NAT穿透）
                 { urls: 'stun:stun.l.google.com:19302' },
-                { urls: 'stun:stun1.l.google.com:19302' }
-            ]
+                { urls: 'stun:stun1.l.google.com:19302' },
+                { urls: 'stun:stun2.l.google.com:19302' },
+                { urls: 'stun:stun3.l.google.com:19302' },
+                
+                // TURN 服务器（中继服务器，提升成功率）
+                {
+                    urls: 'turn:turn.fixr2026.com:3478',
+                    username: 'chat_user',
+                    credential: 'chat_password_2026'
+                },
+                {
+                    urls: 'turns:turn.fixr2026.com:5349',
+                    username: 'chat_user',
+                    credential: 'chat_password_2026'
+                }
+            ],
+            iceTransportPolicy: 'all', // 使用所有候选地址
+            iceCandidatePoolSize: 10 // ICE候选池大小
         };
         
         // 设置全局引用

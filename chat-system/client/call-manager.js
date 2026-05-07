@@ -14,12 +14,19 @@ class VoiceVideoCallManager {
         this.isCallActive = false;
         this.callType = null; // 'voice' or 'video'
         
-        // WebRTC ICE 服务器配置
+        // 实时翻译管理器
+        this.realtimeTranslation = null;
+        
+        // WebRTC ICE 服务器配置（增强版）
         this.rtcConfig = {
             iceServers: [
                 { urls: 'stun:stun.l.google.com:19302' },
-                { urls: 'stun:stun1.l.google.com:19302' }
-            ]
+                { urls: 'stun:stun1.l.google.com:19302' },
+                { urls: 'stun:stun2.l.google.com:19302' },
+                { urls: 'stun:stun3.l.google.com:19302' }
+            ],
+            iceTransportPolicy: 'all',
+            iceCandidatePoolSize: 10
         };
         
         this.init();
@@ -29,6 +36,12 @@ class VoiceVideoCallManager {
         this.bindCallButtons();
         this.setupSocketListeners();
         this.createCallModal();
+        
+        // 初始化实时翻译管理器
+        if (window.RealtimeCallTranslation) {
+            this.realtimeTranslation = new RealtimeCallTranslation(this);
+            console.log('[VoiceVideoCall] Real-time translation initialized');
+        }
     }
     
     // 绑定通话按钮
@@ -523,6 +536,11 @@ class VoiceVideoCallManager {
         console.log('[VoiceCall] Ending call - button clicked');
         
         this.stopRingtone(); // 确保停止铃声
+        
+        // 清理实时翻译资源
+        if (this.realtimeTranslation) {
+            this.realtimeTranslation.cleanup();
+        }
         
         // 关闭 PeerConnection
         if (this.peerConnection) {

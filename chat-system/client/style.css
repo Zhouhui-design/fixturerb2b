@@ -2450,3 +2450,82 @@ body.dark-mode .theme-toggle-btn {
 #stt-result {
     transition: all 0.3s ease;
 }
+
+/* ==================== 实时通话翻译字幕样式 ==================== */
+
+.call-subtitle {
+    position: absolute;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(10px);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 12px;
+    max-width: 80%;
+    text-align: center;
+    z-index: 100;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.call-subtitle.hidden {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(-50%) translateY(20px);
+}
+
+.subtitle-original {
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.subtitle-translated {
+    font-size: 18px;
+    font-weight: 600;
+    color: #60a5fa;
+    line-height: 1.5;
+    display: block;
+}
+
+/* 翻译开关按钮 */
+.translation-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.translation-btn.active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    }
+    50% {
+        box-shadow: 0 0 0 10px rgba(16, 185, 129, 0);
+    }
+}
+
+/* 移动端适配 */
+@media (max-width: 768px) {
+    .call-subtitle {
+        bottom: 100px;
+        padding: 12px 20px;
+        max-width: 90%;
+    }
+    
+    .subtitle-original {
+        font-size: 14px;
+    }
+    
+    .subtitle-translated {
+        font-size: 16px;
+    }
+}
