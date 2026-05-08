@@ -15,11 +15,15 @@ import ContactPage from './pages/ContactPage'
 import AdminDashboard from './pages/AdminDashboard'
 import AdminLogin from './pages/AdminLogin'
 import MyInquiriesPage from './pages/MyInquiriesPage'
+import BlogPage from './pages/BlogPage'
+import BlogDetailPage from './pages/BlogDetailPage'
 import ChatWidget from './components/ChatWidget'
 import SalesmartlyChat from './components/SalesmartlyChat'
 import TidioChat from './components/TidioChat'
 import WhatsAppCallback from './components/WhatsAppCallback'
 import TrustBanner from './components/sections/TrustBanner'
+import MobileBottomNav from './components/MobileBottomNav'
+import GA4Tracker from './components/analytics/GA4Tracker'
 
 function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean; handleLogin: () => void }) {
   const [showBanner, setShowBanner] = useState(true)
@@ -46,6 +50,7 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
 
   return (
     <div className="min-h-screen bg-background">
+      <GA4Tracker />
       {showBanner && <TrustBanner onClose={handleCloseBanner} />}
       <Navbar />
       <main className="pt-0">
@@ -60,6 +65,8 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/my-inquiries" element={<MyInquiriesPage />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/:id" element={<BlogDetailPage />} />
           {/* Admin routes with authentication */}
           <Route 
             path="/admin" 
@@ -74,6 +81,7 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
         </Routes>
       </main>
       <Footer />
+      <MobileBottomNav />
       <ChatWidget />
       {/* SaleSmartly Chat - Already registered */}
       <SalesmartlyChat projectId={import.meta.env.VITE_SALESMARTLY_PROJECT_ID || ''} />

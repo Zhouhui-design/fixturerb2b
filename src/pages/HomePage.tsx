@@ -4,6 +4,7 @@ import SolutionsSection from '../components/sections/SolutionsSection'
 import ProductsSection from '../components/sections/ProductsSection'
 import BrandStory from '../components/sections/BrandStory'
 import TrustIndicators from '../components/TrustIndicators'
+import TestimonialsSection from '../components/sections/TestimonialsSection'
 import CTASection from '../components/sections/CTASection'
 import SchemaMarkup from '../components/SchemaMarkup'
 import { LocalBusinessSchema, EnhancedOrganizationSchema } from '../components/seo/EnhancedSchema'
@@ -22,6 +23,7 @@ const HomePage = () => {
       <SolutionsSection />
       <ProductsSection />
       <TrustIndicators />
+      <TestimonialsSection />
       <BrandStory />
       <CTASection />
     </>
