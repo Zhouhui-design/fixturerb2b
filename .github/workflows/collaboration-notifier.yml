@@ -1,0 +1,150 @@
+name: Collaboration Update Notifier
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'TASK_HANDOFF_TO_OPENCLAW.md'
+      - 'GEO_SEO_TASKS.md'
+      - 'LINGMA_TO_OPENCLAW_*.md'
+  
+  # 也可以定时检查
+  schedule:
+    - cron: '0 */6 * * *'  # 每6小时检查一次
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 2  # 获取最近2个commits用于比较
+      
+      - name: Check for collaboration updates
+        id: check
+        run: |
+          # 检查是否有协作文档的更新
+          COLLAB_FILES=(
+            "TASK_HANDOFF_TO_OPENCLAW.md"
+            "GEO_SEO_TASKS.md"
+          )
+          
+          UPDATED_FILES=""
+          
+          for file in "${COLLAB_FILES[@]}"; do
+            if git diff --name-only HEAD~1 HEAD | grep -q "$file"; then
+              UPDATED_FILES="$UPDATED_FILES $file"
+              echo "✓ 检测到更新: $file"
+            fi
+          done
+          
+          if [ -n "$UPDATED_FILES" ]; then
+            echo "has_updates=true" >> $GITHUB_OUTPUT
+            echo "updated_files=$UPDATED_FILES" >> $GITHUB_OUTPUT
+            
+            # 获取commit信息
+            echo "commit_message=$(git log -1 --pretty=%B)" >> $GITHUB_OUTPUT
+            echo "commit_author=$(git log -1 --pretty=%an)" >> $GITHUB_OUTPUT
+            echo "commit_time=$(git log -1 --pretty=%ai)" >> $GITHUB_OUTPUT
+          else
+            echo "has_updates=false" >> $GITHUB_OUTPUT
+          fi
+      
+      - name: Generate update report
+        if: steps.check.outputs.has_updates == 'true'
+        run: |
+          cat > update-report.md << EOF
+          # 🔄 协作文档更新通知
+          
+          **时间**: $(date '+%Y-%m-%d %H:%M:%S UTC')
+          **提交者**: ${{ steps.check.outputs.commit_author }}
+          **提交时间**: ${{ steps.check.outputs.commit_time }}
+          
+          ## 更新的文件
+          
+          ${{ steps.check.outputs.updated_files }}
+          
+          ## Commit 信息
+          
+          \`\`\`
+          ${{ steps.check.outputs.commit_message }}
+          \`\`\`
+          
+          ## 查看完整变更
+          
+          [点击查看 Commits](https://github.com/${{ github.repository }}/commits/main)
+          
+          ---
+          *此通知由 GitHub Actions 自动生成*
+          EOF
+          
+          cat update-report.md
+      
+      - name: Send notification via Email
+        if: steps.check.outputs.has_updates == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: smtp.gmail.com
+          server_port: 587
+          username: ${{ secrets.EMAIL_USERNAME }}
+          password: ${{ secrets.EMAIL_PASSWORD }}
+          subject: "[fixr2026.com] 协作文档更新通知"
+          to: ${{ secrets.NOTIFICATION_EMAIL }}
+          from: GitHub Actions Bot
+          body: |
+            检测到协作文档更新！
+            
+            更新文件: ${{ steps.check.outputs.updated_files }}
+            提交者: ${{ steps.check.outputs.commit_author }}
+            提交时间: ${{ steps.check.outputs.commit_time }}
+            
+            请查看 GitHub Actions 日志了解详情。
+          
+          convert_markdown: true
+      
+      - name: Send notification via DingTalk
+        if: steps.check.outputs.has_updates == 'true'
+        uses: zcong1993/actions-ding@master
+        with:
+          dingToken: ${{ secrets.DINGTALK_WEBHOOK_TOKEN }}
+          body: |
+            {
+              "msgtype": "markdown",
+              "markdown": {
+                "title": "协作文档更新通知",
+                "text": "## 🔄 协作文档更新\n\n**更新文件**: ${{ steps.check.outputs.updated_files }}\n\n**提交者**: ${{ steps.check.outputs.commit_author }}\n\n**时间**: ${{ steps.check.outputs.commit_time }}\n\n[查看详情](https://github.com/${{ github.repository }}/commits/main)"
+              }
+            }
+      
+      - name: Create GitHub Issue for tracking
+        if: steps.check.outputs.has_updates == 'true'
+        uses: actions-ecosystem/action-create-issue@v1
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          title: "📋 协作文档更新 - $(date '+%Y-%m-%d')"
+          body: |
+            ## 更新详情
+            
+            **文件**: ${{ steps.check.outputs.updated_files }}
+            **提交者**: ${{ steps.check.outputs.commit_author }}
+            **时间**: ${{ steps.check.outputs.commit_time }}
+            
+            ### Commit 信息
+            
+            ```
+            ${{ steps.check.outputs.commit_message }}
+            ```
+            
+            ---
+            *请 Lingma 查看并处理*
+          labels: |
+            collaboration
+            auto-generated
+      
+      - name: No updates found
+        if: steps.check.outputs.has_updates == 'false'
+        run: |
+          echo "✅ 最近没有协作文档更新"
+          exit 0
