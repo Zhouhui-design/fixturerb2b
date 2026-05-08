@@ -55,6 +55,16 @@ app.use('/api/voice', voiceAliyunRoutes); // 阿里云 ASR
 app.use('/api/translate', translateRoutes); // 翻译API
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// Health check endpoint
+app.get('/api/health', (req, res) => {
+  res.json({ 
+    status: 'ok', 
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+    port: PORT
+  });
+});
+
 cron.schedule('0 2 * * *', async () => {
   console.log('Running cleanup for inactive users...');
   await cleanupInactiveUsers();

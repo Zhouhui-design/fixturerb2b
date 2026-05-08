@@ -1,0 +1,19 @@
+[Unit]
+Description=Chat System Auto-Restart Monitor
+After=network.target mongod.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/var/www/chat-system
+ExecStart=/var/www/chat-system/auto-restart.sh
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/chat-system-monitor.log
+StandardError=append:/var/log/chat-system-monitor-error.log
+
+# 环境变量
+Environment="PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+
+[Install]
+WantedBy=multi-user.target
