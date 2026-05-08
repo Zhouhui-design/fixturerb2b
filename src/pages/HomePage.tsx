@@ -6,6 +6,7 @@ import BrandStory from '../components/sections/BrandStory'
 import TrustIndicators from '../components/TrustIndicators'
 import CTASection from '../components/sections/CTASection'
 import SchemaMarkup from '../components/SchemaMarkup'
+import { LocalBusinessSchema, EnhancedOrganizationSchema } from '../components/seo/EnhancedSchema'
 
 const HomePage = () => {
   return (
@@ -13,6 +14,8 @@ const HomePage = () => {
       {/* Schema Markup for SEO */}
       <SchemaMarkup type="organization" />
       <SchemaMarkup type="website" />
+      <LocalBusinessSchema />
+      <EnhancedOrganizationSchema />
       
       <HeroSection />
       <CapabilitiesSection />
