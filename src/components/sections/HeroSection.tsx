@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '../ui/button'
+import { LazyImage } from '../ui/LazyImage'
 import { useLanguage } from '../../contexts/LanguageContext'
 
 const HeroSection = () => {
@@ -11,35 +12,35 @@ const HeroSection = () => {
 
   const slides = [
     {
-      image: '/images/pullin-1.jpg',
+      image: '/images-webp/pullin-1.webp',
       alt: 'Premium clothing display fixtures'
     },
     {
-      image: '/images/pullin-2.jpg',
+      image: '/images-webp/pullin-2.webp',
       alt: 'Modern retail shelving system'
     },
     {
-      image: '/images/pullin-3.jpg',
+      image: '/images-webp/pullin-3.webp',
       alt: 'Boutique store display solutions'
     },
     {
-      image: '/images/pullin-4.jpg',
+      image: '/images-webp/pullin-4.webp',
       alt: 'Professional garment racks'
     },
     {
-      image: '/images/pullin-5.jpg',
+      image: '/images-webp/pullin-5.webp',
       alt: 'Custom retail fixtures'
     },
     {
-      image: '/images/pullin-6.jpg',
+      image: '/images-webp/pullin-6.webp',
       alt: 'Store interior design'
     },
     {
-      image: '/images/pullin-7.jpg',
+      image: '/images-webp/pullin-7.webp',
       alt: 'Display showcase systems'
     },
     {
-      image: '/images/pullin-8.jpg',
+      image: '/images-webp/pullin-8.webp',
       alt: 'Commercial furniture solutions'
     }
   ]
@@ -64,11 +65,10 @@ const HeroSection = () => {
               key={index}
               className="w-full h-full flex-shrink-0 relative"
             >
-              <img
+              <LazyImage
                 src={slide.image}
                 alt={slide.alt}
-                className="w-full h-full object-cover"
-                loading="lazy"
+                priority={index === 0} // 第一张图片优先加载
               />
               <div className="absolute inset-0 bg-gradient-to-b from-charcoal/70 via-charcoal/60 to-charcoal/80" />
             </div>
