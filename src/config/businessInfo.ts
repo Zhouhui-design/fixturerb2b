@@ -14,17 +14,17 @@ export const businessInfo = {
   // 联系信息
   contact: {
     email: 'info@fixr2026.com',
-    phone: '+86-20-8888-8888', // 请更新为真实电话号码
+    phone: '+86-18627407019',
     fax: '+86-20-8888-8889',
-    whatsapp: '+86-138-0000-0000', // 请更新为真实 WhatsApp 号码
+    whatsapp: '+86-18627407019',
   },
   
   // 地址信息
   address: {
-    streetAddress: 'No. 123, Industrial Park Road', // 请更新为真实街道地址
-    addressLocality: 'Guangzhou',
-    addressRegion: 'Guangdong',
-    postalCode: '510000', // 请更新为真实邮编
+    streetAddress: 'Room B117, 12th Floor, Building 4, Hengqi Business Center, Shangcheng District',
+    addressLocality: 'Hangzhou',
+    addressRegion: 'Zhejiang Province',
+    postalCode: '310000',
     addressCountry: 'CN',
   },
   
