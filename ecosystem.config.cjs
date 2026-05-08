@@ -2,7 +2,7 @@ module.exports = {
   apps: [
     {
       name: 'github-webhook-receiver',
-      script: './scripts/github-webhook-receiver.js',
+      script: './scripts/github-webhook-receiver.cjs',
       instances: 1,
       autorestart: true,
       watch: false,
