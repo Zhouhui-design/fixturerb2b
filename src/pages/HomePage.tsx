@@ -7,12 +7,13 @@ import TrustIndicators from '../components/TrustIndicators'
 import TestimonialsSection from '../components/sections/TestimonialsSection'
 import CTASection from '../components/sections/CTASection'
 import SchemaMarkup from '../components/SchemaMarkup'
-import { LocalBusinessSchema, EnhancedOrganizationSchema } from '../components/seo/EnhancedSchema'
+import { LocalBusinessSchema, EnhancedOrganizationSchema, HreflangTags } from '../components/seo/EnhancedSchema'
 
 const HomePage = () => {
   return (
     <>
       {/* Schema Markup for SEO */}
+      <HreflangTags />
       <SchemaMarkup type="organization" />
       <SchemaMarkup type="website" />
       <LocalBusinessSchema />

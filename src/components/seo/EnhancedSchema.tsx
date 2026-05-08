@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
+import { businessInfo, getOpeningHoursString } from '../../config/businessInfo'
 
 /**
  * 增强版SEO结构化数据组件
@@ -207,23 +208,26 @@ export const LocalBusinessSchema = () => {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'LocalBusiness',
-      name: 'FixtureRB2B',
-      description: 'Professional B2B store fixtures and display solutions for apparel retail',
+      name: businessInfo.name,
+      legalName: businessInfo.legalName,
+      description: businessInfo.description,
       url: 'https://fixr2026.com',
       logo: 'https://fixr2026.com/logo.png',
       image: 'https://fixr2026.com/images/factory-workshop.jpg',
-      telephone: '+86-XXX-XXXX-XXXX',
-      email: 'info@fixr2026.com',
+      telephone: businessInfo.contact.phone,
+      email: businessInfo.contact.email,
       address: {
         '@type': 'PostalAddress',
-        addressCountry: 'CN',
-        addressLocality: 'Guangzhou',
-        addressRegion: 'Guangdong'
+        streetAddress: businessInfo.address.streetAddress,
+        addressLocality: businessInfo.address.addressLocality,
+        addressRegion: businessInfo.address.addressRegion,
+        postalCode: businessInfo.address.postalCode,
+        addressCountry: businessInfo.address.addressCountry
       },
       geo: {
         '@type': 'GeoCoordinates',
-        latitude: '23.1291',
-        longitude: '113.2644'
+        latitude: businessInfo.geo.latitude,
+        longitude: businessInfo.geo.longitude
       },
       openingHoursSpecification: {
         '@type': 'OpeningHoursSpecification',
@@ -231,7 +235,12 @@ export const LocalBusinessSchema = () => {
         opens: '09:00',
         closes: '18:00'
       },
-      sameAs: []
+      areaServed: businessInfo.serviceAreas.map(area => ({
+        '@type': 'Place',
+        name: area
+      })),
+      sameAs: Object.values(businessInfo.socialMedia).filter(Boolean),
+      priceRange: '$$'
     }
 
     injectSchema(schema)
@@ -277,6 +286,47 @@ export const EnhancedOrganizationSchema = () => {
     return () => {
       const scripts = document.querySelectorAll(`script[data-schema-type="Organization"]`)
       scripts.forEach(script => script.remove())
+    }
+  }, [])
+
+  return null
+}
+
+/**
+ * Hreflang Tags - 多语言地域标签
+ * 告诉搜索引擎哪个语言版本适合哪个地区
+ */
+export const HreflangTags = () => {
+  useEffect(() => {
+    // 定义语言和地区映射
+    const hreflangs = [
+      { lang: 'en', region: 'us', url: 'https://fixr2026.com/?lang=en' },
+      { lang: 'zh', region: 'cn', url: 'https://fixr2026.com/?lang=zh' },
+      { lang: 'ja', region: 'jp', url: 'https://fixr2026.com/?lang=ja' },
+      { lang: 'ko', region: 'kr', url: 'https://fixr2026.com/?lang=ko' },
+      { lang: 'fr', region: 'fr', url: 'https://fixr2026.com/?lang=fr' },
+      { lang: 'de', region: 'de', url: 'https://fixr2026.com/?lang=de' },
+      { lang: 'es', region: 'es', url: 'https://fixr2026.com/?lang=es' },
+      { lang: 'pt', region: 'pt', url: 'https://fixr2026.com/?lang=pt' },
+      { lang: 'ru', region: 'ru', url: 'https://fixr2026.com/?lang=ru' },
+      { lang: 'ar', region: 'sa', url: 'https://fixr2026.com/?lang=ar' },
+      { lang: 'x-default', region: '', url: 'https://fixr2026.com/?lang=en' },
+    ]
+
+    // 创建 link 标签
+    hreflangs.forEach(({ lang, region, url }) => {
+      const link = document.createElement('link')
+      link.rel = 'alternate'
+      link.hreflang = region ? `${lang}-${region}` : lang
+      link.href = url
+      link.setAttribute('data-hreflang', 'true')
+      document.head.appendChild(link)
+    })
+
+    return () => {
+      // 清理
+      const links = document.querySelectorAll('link[data-hreflang]')
+      links.forEach(link => link.remove())
     }
   }, [])
 
