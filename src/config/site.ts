@@ -2,7 +2,7 @@
 export const siteConfig = {
   contact: {
     email: 'sardenesy@gmail.com',
-    phone: '', // International calls not available yet
+    phone: '+86 18627407019',
     address: 'addressPlaceholder', // Will be replaced by translation
     whatsapp: '+86XXXXXXXXXXX',
     wechat: 'YourWeChatID', // TODO: Replace with your actual WeChat ID
