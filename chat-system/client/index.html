@@ -7,6 +7,7 @@
     <link rel="icon" type="image/png" href="images/favicon.png">
     <link rel="stylesheet" href="style.css?v=20260506230000">
     <link rel="stylesheet" href="mobile-fix.css?v=20260506230000">
+    <link rel="stylesheet" href="style-optimized.css?v=20260509000000">
     <style>
         .hidden {
             display: none;
@@ -98,6 +99,13 @@
                     </div>
                     
                     <div id="messages-container" class="messages-container"></div>
+                    
+                    <!-- 正在输入提示 -->
+                    <div id="typing-indicator" class="typing-indicator">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
                     
                     <div class="message-input-area">
                         <div id="translation-preview" class="translation-preview hidden"></div>
@@ -245,6 +253,8 @@
     <script src="call-manager.js?v=20260507035000"></script>
     <script src="translation-manager.js?v=20260507035000"></script>
     <script src="app.js?v=20260507035000"></script>
+    <script src="enhancements.js?v=20260509000000"></script>
+    <script src="init-enhancements.js?v=20260509000000"></script>
     <script src="enhanced-features.js?v=20260507035000"></script>
     <script src="message-enhancer.js?v=20260507035000"></script>
     
