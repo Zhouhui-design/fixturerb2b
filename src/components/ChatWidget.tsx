@@ -75,6 +75,57 @@ const ChatWidget = () => {
   const socketRef = useRef<Socket | null>(null)
   const [isSocketConnected, setIsSocketConnected] = useState(false)
   
+  // Toast notification system
+  const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' | 'info' } | null>(null)
+  const toastTimerRef = useRef<NodeJS.Timeout | null>(null)
+  
+  const showToast = (message: string, type: 'success' | 'error' | 'info' = 'info') => {
+    setToast({ message, type });
+    if (toastTimerRef.current) {
+      clearTimeout(toastTimerRef.current);
+    }
+    toastTimerRef.current = setTimeout(() => {
+      setToast(null);
+    }, 3000);
+  };
+  
+  // Language flag mapping
+  const getLanguageFlag = (lang: string): string => {
+    const flags: Record<string, string> = {
+      'en': '🇺🇸',
+      'zh': '🇨🇳',
+      'es': '🇪🇸',
+      'fr': '🇫🇷',
+      'de': '🇩🇪',
+      'ja': '🇯🇵',
+      'ko': '🇰🇷',
+      'ar': '🇸🇦',
+      'ru': '🇷🇺',
+      'pt': '🇧🇷',
+      'it': '🇮🇹',
+      'auto': '🌐'
+    };
+    return flags[lang] || '🌐';
+  };
+  
+  const getLanguageName = (lang: string): string => {
+    const names: Record<string, string> = {
+      'en': 'English',
+      'zh': '中文',
+      'es': 'Español',
+      'fr': 'Français',
+      'de': 'Deutsch',
+      'ja': '日本語',
+      'ko': '한국어',
+      'ar': 'العربية',
+      'ru': 'Русский',
+      'pt': 'Português',
+      'it': 'Italiano',
+      'auto': 'Auto'
+    };
+    return names[lang] || lang;
+  };
+  
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
@@ -128,14 +179,14 @@ const ChatWidget = () => {
 
   const handleStartChat = async () => {
     if (!userName.trim() || !userEmail.trim()) {
-      alert('Please enter your name and email to start chatting')
+      showToast('Please enter your name and email to start chatting', 'error')
       return
     }
-    
+      
     // Validate email format
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/
     if (!emailRegex.test(userEmail)) {
-      alert('Please enter a valid email address')
+      showToast('Please enter a valid email address', 'error')
       return
     }
 
@@ -354,7 +405,7 @@ const ChatWidget = () => {
         setAttachments(prev => [...prev, attachment])
       } catch (error) {
         console.error('Failed to upload file:', error)
-        alert(`Failed to upload ${file.name}. Please try again.`)
+        showToast(`Failed to upload ${file.name}. Please try again.`, 'error')
       }
     }
     
@@ -482,7 +533,7 @@ const ChatWidget = () => {
 
     } catch (error) {
       console.error('Error sending message:', error)
-      alert('Failed to send message. Please try again.')
+      showToast('Failed to send message. Please try again.', 'error')
     } finally {
       setIsSending(false)
     }
@@ -523,8 +574,8 @@ const ChatWidget = () => {
       
       console.log('🎤 Voice recording started');
     } catch (error) {
-      console.error('Error accessing microphone:', error);
-      alert('Unable to access microphone. Please check permissions.');
+      console.error('Error accessing microphone:', error)
+      showToast('Unable to access microphone. Please check permissions.', 'error')
     }
   };
   
@@ -1079,9 +1130,27 @@ const ChatWidget = () => {
                     <h3 className="font-semibold text-base md:text-lg">
                       {isCallActive ? (callType === 'video' ? 'Video Call' : 'Voice Call') : 'Live Chat'}
                     </h3>
-                    <p className="text-xs text-white/70 hidden sm:block">
-                      {isCallActive ? formatCallDuration(callDuration) : 'We typically reply within minutes'}
-                    </p>
+                    <div className="flex items-center space-x-2">
+                      <p className="text-xs text-white/70 hidden sm:block">
+                        {isCallActive ? formatCallDuration(callDuration) : 'We typically reply within minutes'}
+                      </p>
+                      {/* Socket.IO connection status */}
+                      {step === 'chat' && !isCallActive && (
+                        <span 
+                          className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full ${
+                            isSocketConnected 
+                              ? 'bg-green-500/20 text-green-300' 
+                              : 'bg-yellow-500/20 text-yellow-300'
+                          }`}
+                          title={isSocketConnected ? 'Connected to server' : 'Connecting...'}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${
+                            isSocketConnected ? 'bg-green-400' : 'bg-yellow-400 animate-pulse'
+                          }`} />
+                          {isSocketConnected ? 'Online' : 'Connecting'}
+                        </span>
+                      )}
+                    </div>
                   </div>
                 </div>
                 <div className="flex items-center space-x-2">
@@ -1397,6 +1466,22 @@ const ChatWidget = () => {
                                         />
                                         <div className="mt-1 text-xs opacity-75 truncate">{attachment.name}</div>
                                       </div>
+                                    ) : attachment.type === 'audio' ? (
+                                      <div className="bg-white/10 rounded-lg p-3">
+                                        <div className="flex items-center space-x-3 mb-2">
+                                          <Volume2 className="w-5 h-5 flex-shrink-0" />
+                                          <div className="flex-1 min-w-0">
+                                            <div className="text-sm font-medium truncate">{attachment.name}</div>
+                                            <div className="text-xs opacity-75">{formatFileSize(attachment.size)}</div>
+                                          </div>
+                                        </div>
+                                        <audio 
+                                          src={attachment.url} 
+                                          controls 
+                                          className="w-full h-10"
+                                          preload="metadata"
+                                        />
+                                      </div>
                                     ) : (
                                       <a 
                                         href={attachment.url} 
@@ -1424,6 +1509,15 @@ const ChatWidget = () => {
                                 {message.status === 'sent' && '✓'}
                                 {message.status === 'delivered' && '✓✓'}
                                 {message.status === 'read' && '✓✓'}
+                              </span>
+                            )}
+                            {/* Language indicator for user messages */}
+                            {message.sender === 'user' && sourceLanguage !== 'auto' && (
+                              <span 
+                                className="text-xs px-1.5 py-0.5 bg-blue-50 text-blue-600 rounded-full flex items-center gap-1"
+                                title={`Customer language: ${getLanguageName(sourceLanguage)}`}
+                              >
+                                {getLanguageFlag(sourceLanguage)}
                               </span>
                             )}
                           </div>
@@ -1802,6 +1896,21 @@ const ChatWidget = () => {
             )}
           </div>
         </>
+      )}
+      
+      {/* Toast Notification */}
+      {toast && (
+        <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-[99999] animate-slide-up">
+          <div 
+            className={`px-6 py-3 rounded-lg shadow-lg flex items-center space-x-2 ${
+              toast.type === 'success' ? 'bg-green-500 text-white' :
+              toast.type === 'error' ? 'bg-red-500 text-white' :
+              'bg-gray-800 text-white'
+            }`}
+          >
+            <span>{toast.message}</span>
+          </div>
+        </div>
       )}
     </>
   )
