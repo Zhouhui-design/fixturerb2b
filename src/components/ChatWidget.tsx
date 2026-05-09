@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from 'react'
 import { MessageCircle, X, Send, Phone, Mail, Clock, User, Paperclip, Image as ImageIcon, FileText, Video, X as CloseIcon, Mic, MicOff, PhoneOff, PhoneCall, Video as VideoIcon, Camera, CameraOff, Languages, Globe, Volume2, VolumeX, Subtitles } from 'lucide-react'
 import { Button } from './ui/button'
 import { supabase } from '../lib/supabase'
+import { io, Socket } from 'socket.io-client'
 import { 
   translateText, 
   getSupportedLanguages,
@@ -15,7 +16,7 @@ import {
 
 interface Attachment {
   id: string
-  type: 'image' | 'video' | 'file'
+  type: 'image' | 'video' | 'file' | 'audio'
   name: string
   url: string
   size: number
@@ -64,15 +65,22 @@ const ChatWidget = () => {
   const [isAutoPlayEnabled, setIsAutoPlayEnabled] = useState(true)
   const [voiceCapabilities, setVoiceCapabilities] = useState(checkVoiceCapabilities())
   
+  // Voice message states
+  const [recordingDuration, setRecordingDuration] = useState(0)
+  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
+  const audioChunksRef = useRef<Blob[]>([])
+  const recordingTimerRef = useRef<NodeJS.Timeout | null>(null)
+  
+  // Socket.IO connection
+  const socketRef = useRef<Socket | null>(null)
+  const [isSocketConnected, setIsSocketConnected] = useState(false)
+  
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const inputRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
-  const mediaRecorderRef = useRef<MediaRecorder | null>(null)
-  const audioChunksRef = useRef<Blob[]>([])
   const callTimerRef = useRef<NodeJS.Timeout | null>(null)
   const localStreamRef = useRef<MediaStream | null>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
-  const recordingTimerRef = useRef<NodeJS.Timeout | null>(null)
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -308,7 +316,7 @@ const ChatWidget = () => {
       const formData = new FormData();
       formData.append('file', file);
       
-      const response = await fetch('https://chat.fixturerb2b.top/api/upload', {
+      const response = await fetch('https://chat.fixturerb2b.top/api/upload/file', {
         method: 'POST',
         headers: {
           'Authorization': `Bearer ${token}`
@@ -414,6 +422,130 @@ const ChatWidget = () => {
       setIsSending(false)
     }
   }
+
+  // ========== Voice Message Functions ==========
+  
+  /**
+   * Start recording voice message
+   */
+  const startVoiceRecording = async () => {
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mediaRecorder = new MediaRecorder(stream);
+      mediaRecorderRef.current = mediaRecorder;
+      audioChunksRef.current = [];
+      
+      mediaRecorder.ondataavailable = (event) => {
+        audioChunksRef.current.push(event.data);
+      };
+      
+      mediaRecorder.onstop = async () => {
+        const audioBlob = new Blob(audioChunksRef.current, { type: 'audio/webm' });
+        await sendVoiceMessage(audioBlob);
+        
+        // Stop all tracks
+        stream.getTracks().forEach(track => track.stop());
+      };
+      
+      mediaRecorder.start();
+      setIsRecording(true);
+      setRecordingDuration(0);
+      
+      // Start timer
+      recordingTimerRef.current = setInterval(() => {
+        setRecordingDuration(prev => prev + 1);
+      }, 1000);
+      
+      console.log('🎤 Voice recording started');
+    } catch (error) {
+      console.error('Error accessing microphone:', error);
+      alert('Unable to access microphone. Please check permissions.');
+    }
+  };
+  
+  /**
+   * Send voice message to chat-system
+   */
+  const sendVoiceMessage = async (audioBlob: Blob) => {
+    try {
+      console.log('Sending voice message...');
+      
+      // Create file from blob
+      const voiceFile = new File([audioBlob], `voice_${Date.now()}.webm`, {
+        type: 'audio/webm'
+      });
+      
+      // Upload to server
+      const fileUrl = await uploadFileToServer(voiceFile);
+      
+      // Create voice message
+      const voiceMessage: Message = {
+        id: Date.now().toString(),
+        content: '',
+        sender: 'user',
+        timestamp: new Date().toISOString(),
+        status: 'sent',
+        attachments: [{
+          id: Date.now().toString(),
+          type: 'audio',
+          name: voiceFile.name,
+          url: fileUrl,
+          size: voiceFile.size
+        }]
+      };
+      
+      // Add to local chat
+      setMessages(prev => [...prev, voiceMessage]);
+      
+      // Sync to chat-system
+      const token = localStorage.getItem('chat_system_token');
+      if (token) {
+        await fetch('https://chat.fixturerb2b.top/api/user/message', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify({
+            to: 'admin',
+            content: '',
+            attachments: [{
+              type: 'audio',
+              url: fileUrl,
+              name: voiceFile.name,
+              size: voiceFile.size,
+              language: sourceLanguage !== 'auto' ? sourceLanguage : 'en'
+            }],
+            language: sourceLanguage !== 'auto' ? sourceLanguage : 'en'
+          })
+        });
+        console.log('✓ Voice message sent to chat-system');
+      }
+    } catch (error) {
+      console.error('Failed to send voice message:', error);
+      alert('Failed to send voice message. Please try again.');
+    }
+  };
+  
+  /**
+   * Play voice message
+   */
+  const playVoiceMessage = (url: string) => {
+    const audio = new Audio(url);
+    audio.play().catch(error => {
+      console.error('Error playing audio:', error);
+      alert('Unable to play voice message');
+    });
+  };
+  
+  /**
+   * Format recording duration
+   */
+  const formatDuration = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
+  };
 
   const handleKeyPress = (e: React.KeyboardEvent) => {
     if (e.key === 'Enter' && !e.shiftKey) {
