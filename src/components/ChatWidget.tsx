@@ -256,25 +256,34 @@ const ChatWidget = () => {
   }
 
   // File upload handlers
-  const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
     if (!files || files.length === 0) return
 
     setUploading(true)
-    Array.from(files).forEach(file => {
-      const fileType = file.type.startsWith('image/') ? 'image' : 
-                      file.type.startsWith('video/') ? 'video' : 'file'
-      
-      const attachment: Attachment = {
-        id: Date.now().toString() + Math.random(),
-        type: fileType,
-        name: file.name,
-        url: URL.createObjectURL(file),
-        size: file.size
+    
+    for (const file of Array.from(files)) {
+      try {
+        // Upload file to chat-system server
+        const uploadedUrl = await uploadFileToServer(file)
+        
+        const fileType = file.type.startsWith('image/') ? 'image' : 
+                        file.type.startsWith('video/') ? 'video' : 'file'
+        
+        const attachment: Attachment = {
+          id: Date.now().toString() + Math.random(),
+          type: fileType,
+          name: file.name,
+          url: uploadedUrl, // Use server URL instead of local blob
+          size: file.size
+        }
+        
+        setAttachments(prev => [...prev, attachment])
+      } catch (error) {
+        console.error('Failed to upload file:', error)
+        alert(`Failed to upload ${file.name}. Please try again.`)
       }
-      
-      setAttachments(prev => [...prev, attachment])
-    })
+    }
     
     setUploading(false)
     setShowAttachmentPicker(false)
@@ -282,6 +291,47 @@ const ChatWidget = () => {
     // Reset file input
     if (fileInputRef.current) {
       fileInputRef.current.value = ''
+    }
+  }
+  
+  // Upload file to chat-system server
+  const uploadFileToServer = async (file: File): Promise<string> => {
+    const token = localStorage.getItem('chat_system_token');
+    
+    // If no chat-system token, use local URL as fallback
+    if (!token) {
+      console.warn('No chat-system token, using local URL');
+      return URL.createObjectURL(file);
+    }
+    
+    try {
+      const formData = new FormData();
+      formData.append('file', file);
+      
+      const response = await fetch('https://chat.fixturerb2b.top/api/upload', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        },
+        body: formData
+      });
+      
+      if (!response.ok) {
+        throw new Error(`Upload failed: ${response.status}`);
+      }
+      
+      const data = await response.json();
+      
+      if (data.fileUrl || data.url) {
+        console.log('✓ File uploaded successfully:', data.fileUrl || data.url);
+        return data.fileUrl || data.url;
+      } else {
+        throw new Error('No file URL in response');
+      }
+    } catch (error) {
+      console.error('File upload error:', error);
+      // Fallback to local URL
+      return URL.createObjectURL(file);
     }
   }
 
