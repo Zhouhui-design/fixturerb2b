@@ -8,6 +8,18 @@ const path = require('path');
 const cron = require('node-cron');
 const axios = require('axios');
 
+// 导入安全模块
+const {
+    XSSProtection,
+    RateLimiter,
+    DataMasking,
+    CSPConfig,
+    SessionManager,
+    AuditLogger,
+    IPWhitelist,
+    InputValidator
+} = require('./security');
+
 const User = require('./models/User');
 const Message = require('./models/Message');
 const Remark = require('./models/Remark');
@@ -28,16 +40,82 @@ const { cleanupInactiveUsers } = require('./utils/cleanup');
 
 const app = express();
 const server = http.createServer(app);
-const io = socketIo(server, {
-  cors: {
-    origin: "*",
-    methods: ["GET", "POST"]
-  }
-});
 
-app.use(cors());
-app.use(express.json());
+// ==================== 安全模块初始化 ====================
+
+// 1. XSS 防护
+const xssProtection = new XSSProtection();
+console.log('✅ XSS 防护已启用');
+
+// 2. 速率限制
+const rateLimiter = new RateLimiter();
+console.log('✅ 速率限制已启用');
+
+// 3. 数据脱敏
+const dataMasking = new DataMasking();
+console.log('✅ 数据脱敏已启用');
+
+// 4. 内容安全策略
+const cspConfig = new CSPConfig();
+console.log('✅ CSP 策略已配置');
+
+// 5. 会话管理
+const sessionManager = new SessionManager();
+sessionManager.startCleanup(); // 启动定期清理
+console.log('✅ 会话管理已启用');
+
+// 6. 审计日志
+const auditLogger = new AuditLogger();
+console.log('✅ 审计日志已启用');
+
+// 7. IP 白名单（可选，从环境变量读取）
+const allowedIPs = process.env.ALLOWED_IPS ? process.env.ALLOWED_IPS.split(',') : [];
+const ipWhitelist = new IPWhitelist(allowedIPs);
+if (allowedIPs.length > 0) {
+    console.log(`✅ IP 白名单已启用 (${allowedIPs.length} 个IP)`);
+} else {
+    console.log('⚠️  IP 白名单未启用');
+}
+
+// 8. 输入验证器
+const inputValidator = new InputValidator();
+console.log('✅ 输入验证器已启用');
+
+// ==================== 安全中间件应用 ====================
+
+// Helmet - 设置安全 HTTP 头
+app.use(cspConfig.getHelmetConfig());
+
+// MongoDB 注入防护
+app.use(mongoSanitize());
+
+// XSS 清理
+app.use(xss());
+
+// 防止 HTTP 参数污染
+app.use(hpp());
+
+// CORS 配置（更严格）
+app.use(cors({
+    origin: process.env.CORS_ORIGIN || '*',
+    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    allowedHeaders: ['Content-Type', 'Authorization']
+}));
+
+app.use(express.json({ limit: '10mb' })); // 限制 JSON 大小
 app.use(express.static(path.join(__dirname, '../client')));
+
+// Socket.IO 配置（带安全选项）
+const io = socketIo(server, {
+    cors: {
+        origin: process.env.CORS_ORIGIN || '*',
+        methods: ['GET', 'POST'],
+        credentials: true
+    },
+    maxHttpBufferSize: 1e6, // 1MB 消息大小限制
+    pingTimeout: 60000,
+    pingInterval: 25000
+});
 
 mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/chat_system', {
   useNewUrlParser: true,
@@ -45,14 +123,14 @@ mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/chat_syst
 }).then(() => console.log('MongoDB connected'))
   .catch(err => console.error('MongoDB connection error:', err));
 
-app.use('/api/auth', authRoutes);
-app.use('/api/user', userRoutes);
-app.use('/api/suggestions', suggestionRoutes);
-app.use('/api/upload', uploadRoutes);
-app.use('/api/stats', statsRoutes);
+app.use('/api/auth', rateLimiter.getMiddleware('auth'), authRoutes);
+app.use('/api/user', rateLimiter.getMiddleware('api'), userRoutes);
+app.use('/api/suggestions', rateLimiter.getMiddleware('api'), suggestionRoutes);
+app.use('/api/upload', rateLimiter.getMiddleware('upload'), uploadRoutes);
+app.use('/api/stats', rateLimiter.getMiddleware('api'), statsRoutes);
 // app.use('/api/voice', voiceRoutes); // OpenAI Whisper - 已弃用
-app.use('/api/voice', voiceAliyunRoutes); // 阿里云 ASR
-app.use('/api/translate', translateRoutes); // 翻译API
+app.use('/api/voice', rateLimiter.getMiddleware('api'), voiceAliyunRoutes); // 阿里云 ASR
+app.use('/api/translate', rateLimiter.getMiddleware('api'), translateRoutes); // 翻译API
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
 // Health check endpoint
@@ -73,24 +151,48 @@ cron.schedule('0 2 * * *', async () => {
 io.use(async (socket, next) => {
   const token = socket.handshake.auth.token;
   const tenantId = socket.handshake.auth.tenantId || 'fixturerb2b';
+  const clientIP = socket.handshake.address;
   
   if (!token) {
+    auditLogger.log('SOCKET_AUTH_FAILED', 'unknown', { ip: clientIP }, 'WARNING');
     return next(new Error('Authentication required'));
   }
+  
   try {
     const jwt = require('jsonwebtoken');
     const decoded = jwt.verify(token, process.env.JWT_SECRET || 'your-secret-key');
     const user = await User.findById(decoded.userId);
+    
     if (!user) {
+      auditLogger.log('SOCKET_USER_NOT_FOUND', decoded.userId, { ip: clientIP }, 'WARNING');
       return next(new Error('User not found'));
+    }
+    
+    // IP 白名单检查
+    if (!ipWhitelist.isAllowed(clientIP)) {
+      auditLogger.logSuspiciousActivity(user._id, 'IP_NOT_WHITELISTED', { ip: clientIP });
+      return next(new Error('Access denied'));
     }
     
     // 将来源标识绑定到 socket
     socket.tenantId = tenantId;
     socket.userId = user._id;
     socket.user = user;
+    socket.clientIP = clientIP;
+    
+    // 创建会话
+    sessionManager.createSession(user._id, socket.id, {
+        tenantId,
+        ip: clientIP,
+        userAgent: socket.handshake.headers['user-agent']
+    });
+    
+    // 记录登录审计日志
+    auditLogger.logLogin(user._id, true, clientIP);
+    
     next();
   } catch (err) {
+    auditLogger.log('SOCKET_AUTH_ERROR', 'unknown', { error: err.message, ip: clientIP }, 'ERROR');
     next(new Error('Invalid token'));
   }
 });
@@ -331,6 +433,15 @@ io.on('connection', (socket) => {
   
   socket.on('disconnect', () => {
     console.log(`User disconnected: ${socket.userId}`);
+    
+    // 销毁会话
+    sessionManager.destroySession(socket.id);
+    
+    // 记录断开连接日志
+    auditLogger.log('USER_DISCONNECTED', socket.userId, {
+        ip: socket.clientIP,
+        tenantId: socket.tenantId
+    }, 'INFO');
   });
 });
 
