@@ -208,6 +208,52 @@ const ChatWidget = () => {
     console.log('Connecting to chat-system with token...')
     // TODO: Implement Socket.IO connection
   }
+  
+  // Sync message to chat-system
+  const syncMessageToChatSystem = async (message: Message, attachmentData: any[]) => {
+    const token = localStorage.getItem('chat_system_token');
+    const userId = localStorage.getItem('chat_system_user_id');
+    
+    if (!token || !userId) {
+      console.log('No chat-system credentials, skipping sync');
+      return;
+    }
+    
+    try {
+      console.log('Syncing message to chat-system...');
+      
+      const response = await fetch('https://chat.fixturerb2b.top/api/user/message', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${token}`
+        },
+        body: JSON.stringify({
+          to: 'admin', // Send to admin
+          content: message.content,
+          attachments: attachmentData.length > 0 ? attachmentData.map(att => ({
+            type: att.type,
+            url: att.url,
+            name: att.name,
+            size: att.size
+          })) : [],
+          language: sourceLanguage !== 'auto' ? sourceLanguage : 'en',
+          timestamp: message.timestamp
+        })
+      });
+      
+      const data = await response.json();
+      
+      if (data.success || data.messageId) {
+        console.log('✓ Message synced to chat-system');
+      } else {
+        console.warn('Message sync response:', data);
+      }
+    } catch (error) {
+      console.error('Failed to sync message to chat-system:', error);
+      // Don't show error to user - local chat still works
+    }
+  }
 
   // File upload handlers
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -288,14 +334,17 @@ const ChatWidget = () => {
           user_email: userEmail,
           content: messageContent,
           sender: 'user',
+          language: sourceLanguage !== 'auto' ? sourceLanguage : 'en',
           attachments: attachmentData.length > 0 ? JSON.stringify(attachmentData) : null,
           created_at: new Date().toISOString()
         }])
 
       if (error) {
-        console.error('Error saving message:', error)
-        // Still show success to user, but log the error
+        console.error('Error saving message to Supabase:', error)
       }
+      
+      // Sync message to chat-system
+      await syncMessageToChatSystem(userMessage, attachmentData)
 
       // Simulate admin response (in production, this would come from real-time updates)
       setTimeout(() => {
