@@ -212,12 +212,85 @@ const ChatWidget = () => {
 
   // Connect to chat-system via Socket.IO
   const connectToChatSystem = (token: string) => {
-    // This will be implemented with socket.io-client
-    console.log('Connecting to chat-system with token...')
-    // TODO: Implement Socket.IO connection
+    try {
+      console.log('🔌 Connecting to chat-system...');
+      
+      // Disconnect existing socket if any
+      if (socketRef.current) {
+        socketRef.current.disconnect();
+      }
+      
+      // Create new Socket.IO connection
+      const socket = io('https://chat.fixturerb2b.top', {
+        auth: {
+          token: token
+        },
+        transports: ['websocket', 'polling'],
+        reconnection: true,
+        reconnectionAttempts: 5,
+        reconnectionDelay: 1000
+      });
+      
+      socket.on('connect', () => {
+        console.log('✓ Connected to chat-system, socket ID:', socket.id);
+        setIsSocketConnected(true);
+      });
+      
+      socket.on('disconnect', () => {
+        console.log('⚠ Disconnected from chat-system');
+        setIsSocketConnected(false);
+      });
+      
+      socket.on('connect_error', (error) => {
+        console.error('Connection error:', error);
+        setIsSocketConnected(false);
+      });
+      
+      // Listen for incoming messages
+      socket.on('receive_message', (data) => {
+        console.log('📨 Received message from chat-system:', data);
+        
+        // Convert to local Message format
+        const incomingMessage: Message = {
+          id: data._id || Date.now().toString(),
+          content: data.content || '',
+          sender: 'admin', // Messages from server are from admin
+          timestamp: data.timestamp || new Date().toISOString(),
+          status: 'delivered',
+          attachments: data.attachments?.map((att: any) => ({
+            id: att._id || Date.now().toString(),
+            type: att.type || 'file',
+            name: att.name || 'attachment',
+            url: att.url,
+            size: att.size || 0
+          }))
+        };
+        
+        setMessages(prev => [...prev, incomingMessage]);
+      });
+      
+      // Listen for typing indicators
+      socket.on('user_typing', (data) => {
+        console.log('Admin is typing...', data);
+        // TODO: Show typing indicator UI
+      });
+      
+      // Listen for read receipts
+      socket.on('message_read', (data) => {
+        console.log('Message read:', data);
+        setMessages(prev => prev.map(msg => 
+          msg.id === data.messageId ? { ...msg, status: 'read' } : msg
+        ));
+      });
+      
+      socketRef.current = socket;
+      console.log('✓ Socket.IO connection established');
+    } catch (error) {
+      console.error('Failed to connect to chat-system:', error);
+    }
   }
   
-  // Sync message to chat-system
+  // Sync message to chat-system via Socket.IO
   const syncMessageToChatSystem = async (message: Message, attachmentData: any[]) => {
     const token = localStorage.getItem('chat_system_token');
     const userId = localStorage.getItem('chat_system_user_id');
@@ -228,38 +301,30 @@ const ChatWidget = () => {
     }
     
     try {
-      console.log('Syncing message to chat-system...');
+      console.log('📤 Syncing message to chat-system...');
       
-      const response = await fetch('https://chat.fixturerb2b.top/api/user/message', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': `Bearer ${token}`
-        },
-        body: JSON.stringify({
+      // Use Socket.IO if connected
+      if (socketRef.current && isSocketConnected) {
+        socketRef.current.emit('send_message', {
           to: 'admin', // Send to admin
           content: message.content,
-          attachments: attachmentData.length > 0 ? attachmentData.map(att => ({
+          attachments: attachmentData.map(att => ({
             type: att.type,
             url: att.url,
             name: att.name,
-            size: att.size
-          })) : [],
+            size: att.size,
+            language: sourceLanguage !== 'auto' ? sourceLanguage : 'en'
+          })),
           language: sourceLanguage !== 'auto' ? sourceLanguage : 'en',
           timestamp: message.timestamp
-        })
-      });
-      
-      const data = await response.json();
-      
-      if (data.success || data.messageId) {
-        console.log('✓ Message synced to chat-system');
+        });
+        console.log('✓ Message sent via Socket.IO');
       } else {
-        console.warn('Message sync response:', data);
+        console.warn('⚠ Socket not connected, message not synced');
       }
     } catch (error) {
-      console.error('Failed to sync message to chat-system:', error);
-      // Don't show error to user - local chat still works
+      console.error('Failed to sync message:', error);
+      // Don't alert user - local chat still works
     }
   }
 
