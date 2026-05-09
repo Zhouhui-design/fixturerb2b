@@ -1,0 +1,213 @@
+/* ==================== AI 智能回复建议样式 ==================== */
+
+.ai-suggestion-panel {
+    position: fixed;
+    bottom: 120px;
+    right: 20px;
+    width: 400px;
+    max-height: 500px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+    z-index: 10000;
+    display: none;
+    animation: slideUpFade 0.3s ease;
+    overflow: hidden;
+}
+
+.ai-suggestion-panel.show {
+    display: block;
+}
+
+@keyframes slideUpFade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.panel-header {
+    padding: 15px 20px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+}
+
+.panel-header .close-btn {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+
+.panel-header .close-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.panel-body {
+    padding: 0;
+}
+
+.suggestions-list {
+    max-height: 380px;
+    overflow-y: auto;
+}
+
+.suggestion-item {
+    padding: 15px 20px;
+    border-bottom: 1px solid #f0f0f0;
+    transition: background 0.2s;
+    position: relative;
+}
+
+.suggestion-item:hover {
+    background: #f8f9ff;
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-text {
+    font-size: 14px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+.suggestion-meta {
+    display: flex;
+    gap: 10px;
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.suggestion-meta .category {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.suggestion-meta .confidence {
+    color: #4caf50;
+    font-weight: 600;
+}
+
+.use-btn {
+    padding: 6px 16px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    float: right;
+}
+
+.use-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.panel-footer {
+    padding: 12px 20px;
+    background: #f8f9fa;
+    border-top: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.confidence-indicator {
+    font-size: 12px;
+    color: #666;
+}
+
+.refresh-btn {
+    padding: 6px 12px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+}
+
+.refresh-btn:hover {
+    background: #f0f0f0;
+    border-color: #667eea;
+}
+
+/* 情感指示器 */
+.sentiment-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.sentiment-positive {
+    background: #4caf50;
+}
+
+.sentiment-negative {
+    background: #f44336;
+}
+
+.sentiment-neutral {
+    background: #ff9800;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .ai-suggestion-panel {
+        width: calc(100% - 40px);
+        right: 20px;
+        left: 20px;
+        bottom: 100px;
+    }
+}
+
+/* 暗色模式支持 */
+@media (prefers-color-scheme: dark) {
+    .ai-suggestion-panel {
+        background: #1a1a2e;
+        border-color: #2a2a3e;
+    }
+    
+    .suggestion-item {
+        border-bottom-color: #2a2a3e;
+    }
+    
+    .suggestion-item:hover {
+        background: #252540;
+    }
+    
+    .suggestion-text {
+        color: #e0e0e0;
+    }
+    
+    .panel-footer {
+        background: #151525;
+        border-top-color: #2a2a3e;
+    }
+}
