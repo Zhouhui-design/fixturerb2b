@@ -118,7 +118,7 @@ const ChatWidget = () => {
     }
   }, [messages])
 
-  const handleStartChat = () => {
+  const handleStartChat = async () => {
     if (!userName.trim() || !userEmail.trim()) {
       alert('Please enter your name and email to start chatting')
       return
@@ -131,8 +131,21 @@ const ChatWidget = () => {
       return
     }
 
-    // Save user info
-    localStorage.setItem('chat_user', JSON.stringify({ name: userName, email: userEmail }))
+    // Save user info locally
+    localStorage.setItem('chat_user', JSON.stringify({ 
+      name: userName, 
+      email: userEmail,
+      language: sourceLanguage 
+    }))
+    
+    // Register to chat-system automatically
+    try {
+      await registerToChatSystem(userName, userEmail, sourceLanguage)
+    } catch (error) {
+      console.error('Failed to register to chat-system:', error)
+      // Continue anyway - local chat still works
+    }
+    
     setStep('chat')
     
     // Add welcome message
@@ -143,6 +156,57 @@ const ChatWidget = () => {
       timestamp: new Date().toISOString()
     }
     setMessages([welcomeMessage])
+  }
+
+  // Register customer to chat-system
+  const registerToChatSystem = async (name: string, email: string, language: string) => {
+    try {
+      console.log('Registering to chat-system...', { name, email, language })
+      
+      const response = await fetch('https://chat.fixturerb2b.top/api/auth/register', {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          username: name,
+          email: email,
+          password: `temp_${Date.now()}_${Math.random().toString(36).slice(2)}`, // Auto-generate password
+          language: language !== 'auto' ? language : 'en',
+          role: 'customer',
+          tenantId: 'fixturerb2b'
+        })
+      })
+      
+      const data = await response.json()
+      
+      if (data.success || data.user) {
+        console.log('✓ Registered to chat-system successfully')
+        
+        // Save chat-system credentials
+        localStorage.setItem('chat_system_user_id', data.user?._id || data.userId)
+        localStorage.setItem('chat_system_token', data.token)
+        localStorage.setItem('chat_system_username', name)
+        
+        // Connect to chat-system via Socket.IO
+        connectToChatSystem(data.token)
+        
+        return true
+      } else {
+        console.warn('Registration response:', data)
+        return false
+      }
+    } catch (error) {
+      console.error('Registration error:', error)
+      return false
+    }
+  }
+
+  // Connect to chat-system via Socket.IO
+  const connectToChatSystem = (token: string) => {
+    // This will be implemented with socket.io-client
+    console.log('Connecting to chat-system with token...')
+    // TODO: Implement Socket.IO connection
   }
 
   // File upload handlers
@@ -909,10 +973,37 @@ const ChatWidget = () => {
                         type="email"
                         value={userEmail}
                         onChange={(e) => setUserEmail(e.target.value)}
-                        placeholder="john@example.com"
+                        placeholder="your@email.com"
                         className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
                         onKeyPress={(e) => e.key === 'Enter' && handleStartChat()}
                       />
+                    </div>
+
+                    {/* Language Selection */}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <Globe className="inline w-4 h-4 mr-1" />
+                        Your Language *
+                      </label>
+                      <select
+                        value={sourceLanguage}
+                        onChange={(e) => setSourceLanguage(e.target.value)}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent transition-all"
+                      >
+                        <option value="auto">Auto Detect</option>
+                        <option value="en">English</option>
+                        <option value="zh">中文 (Chinese)</option>
+                        <option value="es">Español (Spanish)</option>
+                        <option value="fr">Français (French)</option>
+                        <option value="de">Deutsch (German)</option>
+                        <option value="ja">日本語 (Japanese)</option>
+                        <option value="ko">한국어 (Korean)</option>
+                        <option value="ar">العربية (Arabic)</option>
+                        <option value="ru">Русский (Russian)</option>
+                        <option value="pt">Português (Portuguese)</option>
+                        <option value="it">Italiano (Italian)</option>
+                      </select>
+                      <p className="text-xs text-gray-500 mt-1">This helps us communicate better with you</p>
                     </div>
 
                     <Button
@@ -926,21 +1017,22 @@ const ChatWidget = () => {
 
                   {/* Contact alternatives */}
                   <div className="pt-4 border-t border-gray-200">
-                    <p className="text-xs text-gray-500 text-center mb-3">Or contact us via:</p>
-                    <div className="grid grid-cols-2 gap-3">
+                    <p className="text-xs text-gray-500 text-center mb-3">Or contact us directly:</p>
+                    <div className="space-y-2">
                       <a
-                        href="mailto:support@fixr2026.com"
-                        className="flex items-center justify-center space-x-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors text-sm"
+                        href={`mailto:sardenesy@fixr2026.com?subject=Inquiry from ${encodeURIComponent(userName || 'Customer')}&body=${encodeURIComponent('Hello, I would like to inquire about...')}`}
+                        className="flex items-center justify-center space-x-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors text-sm text-blue-700"
+                        onClick={() => console.log('Opening email client...')}
                       >
                         <Mail className="w-4 h-4" />
-                        <span>Email</span>
+                        <span>Email: sardenesy@fixr2026.com</span>
                       </a>
                       <a
-                        href="tel:+861234567890"
-                        className="flex items-center justify-center space-x-2 px-3 py-2 bg-gray-50 hover:bg-gray-100 rounded-lg transition-colors text-sm"
+                        href="tel:+8618627407019"
+                        className="flex items-center justify-center space-x-2 px-3 py-2 bg-green-50 hover:bg-green-100 rounded-lg transition-colors text-sm text-green-700"
                       >
                         <Phone className="w-4 h-4" />
-                        <span>Phone</span>
+                        <span>Call: +86 18627407019</span>
                       </a>
                     </div>
                   </div>
