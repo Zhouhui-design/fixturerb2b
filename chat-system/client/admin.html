@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fixturerb2b 客服管理后台</title>
+    <link rel="stylesheet" href="admin-style-enhanced.css?v=20260509000000">
     <style>
         * {
             margin: 0;
@@ -1301,6 +1302,28 @@
         }
 
         const adminDashboard = new AdminDashboard();
+        
+        // 初始化后台管理增强功能
+        if (window.AdminEnhancements) {
+            console.log('[Admin] Initializing enhancements...');
+            
+            // 1. 客户信息卡片
+            window.customerInfoCard = new window.AdminEnhancements.CustomerInfoCard(adminDashboard);
+            
+            // 2. 快速回复模板
+            window.quickReplyTemplates = new window.AdminEnhancements.QuickReplyTemplates(adminDashboard);
+            
+            // 3. 数据统计仪表板
+            window.dashboardStats = new window.AdminEnhancements.DashboardStats(adminDashboard);
+            
+            // 4. 多标签页对话
+            window.multiTabChat = new window.AdminEnhancements.MultiTabChat(adminDashboard);
+            
+            // 5. 对话优先级标记
+            window.conversationPriority = new window.AdminEnhancements.ConversationPriority(adminDashboard);
+            
+            console.log('[Admin] All enhancements initialized! 🎉');
+        }
     </script>
 </body>
 </html>
