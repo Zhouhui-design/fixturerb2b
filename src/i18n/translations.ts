@@ -325,6 +325,22 @@ export interface Translations {
     errorAgreeTerms: string
     errorSubmit: string
   }
+  comments?: {
+    title: string
+    subtitle: string
+    loginToComment: string
+    loginRegister: string
+    shareThoughts: string
+    post: string
+    uploading: string
+    reply: string
+    replyingTo: string
+    cancel: string
+    viewAttachment: string
+    anonymousUser: string
+    emptyList: string
+    loading: string
+  }
 }
 
 export const translations: Record<Language, Translations> = {
@@ -446,14 +462,14 @@ export const translations: Record<Language, Translations> = {
       brandStoryTitle: 'Brand Story',
       brandStoryP1: '<strong>I spent years inside the commercial furniture industry – not just selling, but designing, costing, sourcing, and quality-controlling real projects for retail stores, showrooms, and brand shops.</strong>',
       brandStoryP2: 'I saw the same problem again and again: a store needs 50 to 100+ different custom items – counters, display racks, mid-island stands, light boxes, fitting room mirrors, wall shelves… each with its own design, quantity (sometimes just one piece), and material requirement. Most suppliers either refuse such complex orders or hand them to junior coordinators who miss details and delay timelines.',
-      brandStoryP3: 'So I started <strong>Hangzhou Gouhui International Trade Co., Ltd.</strong> – a <strong>legally registered One-Person Company (OPC)</strong>. No board of directors. No sales team pushing quotas. Just me, a notebook full of supplier contacts, and a simple belief: <em>a complex store project deserves a single, responsible person who understands every detail.</em>',
+      brandStoryP3: 'So I started <strong>杭州苟辉国际商贸有限公司</strong> – a <strong>legally registered One-Person Company (OPC)</strong>. No board of directors. No sales team pushing quotas. Just me, a notebook full of supplier contacts, and a simple belief: <em>a complex store project deserves a single, responsible person who understands every detail.</em>',
       brandStoryP4: 'I personally review your store design and create a cost breakdown; match each item to the best-fit factory from my network of 10+ reliable commercial furniture suppliers; control quality, dimensions, finishes – because I used to do process deepening myself; coordinate shipping and delivery so you don\'t talk to five different people.',
       brandStoryP5: 'I don\'t have a huge factory. But I have something better: direct access to 10 specialized factories, and the personal drive to make your project right.',
       brandStoryP6: 'If you\'re a store owner or brand manager tired of being passed around, try me. One email, one person, one solution.',
       companyTitle: 'Company & Transparency',
-      companyName: 'Hangzhou Gouhui International Trade Co., Ltd.',
+      companyName: '杭州苟辉国际商贸有限公司',
       registeredOPC: '<strong>Registered OPC</strong> (One Person Company) – fully compliant with Chinese law.',
-      founder: '<strong>Founder:</strong> Gou Hui',
+      founder: '<strong>Founder:</strong> Zhou Hui',
       paidUpCapital: '<strong>Paid-up capital:</strong> RMB 100,000',
       specialization: '<strong>Specialization:</strong> Custom commercial furniture project coordination for retail stores, brand shops, and display spaces.',
       businessLicenseTitle: 'Public Business License',
@@ -482,11 +498,11 @@ export const translations: Record<Language, Translations> = {
       step6Title: '🚢 Shipping coordination & after-sales',
       step6Desc: 'I arrange sea/air/express shipping. You get one tracking summary, not ten different waybills. After delivery, if any hidden defect appears, email me – solution within 48 hours.',
       responsibility: 'One person, full responsibility. No hand-offs, no excuses.',
-      founderNoteTitle: 'A Word from Gou Hui (Founder)',
+      founderNoteTitle: 'A Word from Zhou Hui (Founder)',
       founderNoteP1: '"When you email me, you\'re not talking to a chatbot or a support ticket system. You\'re talking to the person who designs, costs, and coordinates your entire project. I reply within 24 hours on business days – not because I have to, but because that\'s how I\'d want to be treated.',
       founderNoteP2: 'I don\'t hide behind a \'team\' that doesn\'t exist. My company is small by design, so I can move fast, keep prices fair, and take full responsibility for every order. If something goes wrong, I fix it – personally."',
-      founderName: '— Gou Hui',
-      founderTitle: 'Founder, Hangzhou Gouhui International Trade Co., Ltd.',
+      founderName: '— Zhou Hui',
+      founderTitle: '创始人，杭州苟辉国际商贸有限公司',
       ctaTitle: 'Ready to equip your store?',
       ctaDescription: 'Send me your design or requirement list – I\'ll reply within 24 hours with a clear action plan.',
       getInTouch: 'Get in Touch →',
@@ -708,6 +724,22 @@ export const translations: Record<Language, Translations> = {
       contractInfo: '✓ Formal contract provided before payment',
       errorAgreeTerms: 'Please agree to the terms and conditions',
       errorSubmit: 'Failed to submit quote request. Please try again.'
+    },
+    comments: {
+      title: 'Business Community Discussion',
+      subtitle: 'Interact with customers and administrators',
+      loginToComment: 'Log in to participate in the discussion',
+      loginRegister: 'Login / Register',
+      shareThoughts: 'Share your thoughts...',
+      post: 'Post',
+      uploading: 'Uploading...',
+      reply: 'Reply',
+      replyingTo: 'Replying to comment...',
+      cancel: 'Cancel',
+      viewAttachment: 'View Attachment',
+      anonymousUser: 'Anonymous User',
+      emptyList: 'No comments yet',
+      loading: 'Loading...'
     }
   },
   zh: {
@@ -1034,6 +1066,22 @@ export const translations: Record<Language, Translations> = {
       errorAgreeTerms: '请同意条款和条件',
       errorSubmit: '提交报价请求失败。请重试。'
     },
+    comments: {
+      title: '商业圈讨论区',
+      subtitle: '与客户和管理员互动',
+      loginToComment: '登录后即可参与商业圈讨论',
+      loginRegister: '立即登录 / 注册',
+      shareThoughts: '分享您的想法...',
+      post: '发布',
+      uploading: '上传中...',
+      reply: '回复',
+      replyingTo: '正在回复评论...',
+      cancel: '取消',
+      viewAttachment: '查看附件',
+      anonymousUser: '匿名用户',
+      emptyList: '暂无评论',
+      loading: '加载中...'
+    },
     aboutPage: {
       heroBadge: '⚡ 注册的一人公司（OPC）',
       heroTitle: '从图纸到店铺<br />– 我来实现。',
@@ -1353,7 +1401,23 @@ export const translations: Record<Language, Translations> = {
       contractInfo: '✓ お支払い前に正式な契約書を提供',
       errorAgreeTerms: '利用規約に同意してください',
       errorSubmit: '見積もりリクエストの送信に失敗しました。もう一度お試しください。'
-    }
+    },
+    comments: {
+      title: 'ビジネスコミュニティディスカッション',
+      subtitle: '顧客や管理者と交流する',
+      loginToComment: 'ディスカッションに参加するにはログインしてください',
+      loginRegister: 'ログイン / 登録',
+      shareThoughts: '考えを共有...',
+      post: '投稿',
+      uploading: 'アップロード中...',
+      reply: '返信',
+      replyingTo: 'コメントに返信...',
+      cancel: 'キャンセル',
+      viewAttachment: '添付ファイルを表示',
+      anonymousUser: '匿名ユーザー',
+      emptyList: 'まだコメントはありません',
+      loading: '読み込み中...'
+    },
   },
   // Spanish translations
   es: {

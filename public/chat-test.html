@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Chat 消息测试工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            opacity: 0.9;
+            font-size: 14px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .section h2 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: transform 0.2s;
+            margin: 5px;
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+        }
+        
+        button:active {
+            transform: translateY(0);
+        }
+        
+        .result {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border: 1px solid #e0e0e0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .message-item {
+            padding: 10px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 4px;
+            border-left: 3px solid #667eea;
+        }
+        
+        .message-item strong {
+            color: #667eea;
+        }
+        
+        .info-box {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 6px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        
+        .info-box code {
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #d63384;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔍 Live Chat 消息测试工具</h1>
+            <p>快速诊断和验证聊天系统功能</p>
+        </div>
+        
+        <div class="content">
+            <!-- Section 1: Server Status -->
+            <div class="section">
+                <h2>1️⃣ 服务器状态</h2>
+                <button onclick="checkServerStatus()">检查服务器</button>
+                <div id="server-status" class="result" style="display:none;"></div>
+            </div>
+            
+            <!-- Section 2: Admin User -->
+            <div class="section">
+                <h2>2️⃣ 管理员用户信息</h2>
+                <button onclick="checkAdminUser()">检查管理员用户</button>
+                <div id="admin-user" class="result" style="display:none;"></div>
+            </div>
+            
+            <!-- Section 3: Messages -->
+            <div class="section">
+                <h2>3️⃣ 最近的消息</h2>
+                <button onclick="checkRecentMessages()">查看最近5条消息</button>
+                <div id="recent-messages" class="result" style="display:none;"></div>
+            </div>
+            
+            <!-- Section 4: Conversations API -->
+            <div class="section">
+                <h2>4️⃣ 对话列表API测试</h2>
+                <button onclick="testConversationsAPI()">测试API</button>
+                <div id="conversations-api" class="result" style="display:none;"></div>
+            </div>
+            
+            <!-- Section 5: LocalStorage Check -->
+            <div class="section">
+                <h2>5️⃣ 浏览器本地存储检查</h2>
+                <button onclick="checkLocalStorage()">检查localStorage</button>
+                <div id="local-storage" class="result" style="display:none;"></div>
+                
+                <div class="info-box">
+                    <strong>💡 提示：</strong>如果显示 <code>userId 不匹配</code>，请点击下面的按钮清除缓存：
+                    <br><br>
+                    <button onclick="clearLocalStorage()" style="background: #dc3545;">清除 localStorage 并刷新</button>
+                </div>
+            </div>
+            
+            <!-- Section 6: Quick Fix -->
+            <div class="section">
+                <h2>6️⃣ 快速修复</h2>
+                <div class="info-box">
+                    <strong>🚀 一键修复步骤：</strong>
+                    <ol style="margin-left: 20px; margin-top: 10px;">
+                        <li>点击"检查localStorage"按钮</li>
+                        <li>如果userId不匹配，点击"清除 localStorage 并刷新"</li>
+                        <li>或者按 <strong>Ctrl+Shift+R</strong> 强制刷新页面</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'https://chat.fixturerb2b.top';
+        const EXPECTED_ADMIN_ID = '69f5de9b3f1076ffbb845d19';
+        
+        // 1. Check Server Status
+        async function checkServerStatus() {
+            const resultDiv = document.getElementById('server-status');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div style="color: #666;">检查中...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/health`);
+                const data = await response.json();
+                
+                resultDiv.innerHTML = `
+                    <div><strong>状态:</strong> <span class="status success">${data.status}</span></div>
+                    <div><strong>时间戳:</strong> ${data.timestamp}</div>
+                    <div><strong>运行时长:</strong> ${(data.uptime / 3600).toFixed(2)} 小时</div>
+                    <div><strong>端口:</strong> ${data.port}</div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status error">连接失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 2. Check Admin User
+        async function checkAdminUser() {
+            const resultDiv = document.getElementById('admin-user');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div style="color: #666;">查询中...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/auth/admin?tenantId=fixturerb2b`);
+                const data = await response.json();
+                
+                const match = data.userId === EXPECTED_ADMIN_ID;
+                resultDiv.innerHTML = `
+                    <div><strong>用户名:</strong> ${data.username}</div>
+                    <div><strong>用户ID:</strong> ${data.userId}</div>
+                    <div><strong>期望ID:</strong> ${EXPECTED_ADMIN_ID}</div>
+                    <div><strong>匹配状态:</strong> <span class="status ${match ? 'success' : 'error'}">${match ? '✅ 匹配' : '❌ 不匹配'}</span></div>
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status error">查询失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 3. Check Recent Messages
+        async function checkRecentMessages() {
+            const resultDiv = document.getElementById('recent-messages');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div style="color: #666;">查询中...</div>';
+            
+            // This needs to be done via a server-side script, so we'll show instructions
+            resultDiv.innerHTML = `
+                <div class="info-box">
+                    <strong>📝 请在服务器上执行以下命令：</strong>
+                    <pre style="margin-top: 10px; background: #fff; padding: 10px; border-radius: 4px;">ssh root@167.99.134.217 "mongosh --quiet --eval \\"db.messages.find().sort({timestamp: -1}).limit(5).forEach(msg => { print('From: ' + msg.from + ', To: ' + msg.to + ', Content: ' + (msg.content || '[file]')); })\\" chat_system"</pre>
+                </div>
+                <div style="margin-top: 15px;">
+                    <strong>或者使用诊断脚本：</strong>
+                    <pre style="margin-top: 10px; background: #fff; padding: 10px; border-radius: 4px;">bash /tmp/check-chat-messages.sh</pre>
+                </div>
+            `;
+        }
+        
+        // 4. Test Conversations API
+        async function testConversationsAPI() {
+            const resultDiv = document.getElementById('conversations-api');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = '<div style="color: #666;">测试中...</div>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/api/user/conversations?userId=${EXPECTED_ADMIN_ID}&tenantId=fixturerb2b`);
+                const data = await response.json();
+                
+                if (data.conversations && data.conversations.length > 0) {
+                    let html = `<div><strong>对话数量:</strong> <span class="status success">${data.conversations.length}</span></div>`;
+                    html += '<div style="margin-top: 15px;"><strong>前5个对话:</strong></div>';
+                    
+                    data.conversations.slice(0, 5).forEach(conv => {
+                        html += `
+                            <div class="message-item">
+                                <div><strong>客户:</strong> ${conv.username}</div>
+                                <div><strong>最后消息:</strong> ${conv.lastMessage?.substring(0, 50) || '[文件]'}</div>
+                                <div><strong>未读数:</strong> ${conv.unreadCount}</div>
+                                <div><strong>时间:</strong> ${new Date(conv.lastTimestamp).toLocaleString()}</div>
+                            </div>
+                        `;
+                    });
+                    
+                    resultDiv.innerHTML = html;
+                } else {
+                    resultDiv.innerHTML = '<div class="status warning">没有找到对话</div>';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status error">API调用失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 5. Check LocalStorage
+        function checkLocalStorage() {
+            const resultDiv = document.getElementById('local-storage');
+            resultDiv.style.display = 'block';
+            
+            const adminUserStr = localStorage.getItem('admin_user');
+            
+            if (!adminUserStr) {
+                resultDiv.innerHTML = `
+                    <div class="status warning">localStorage 中没有 admin_user</div>
+                    <div style="margin-top: 10px; color: #666;">请点击"清除 localStorage 并刷新"按钮，然后重新登录</div>
+                `;
+                return;
+            }
+            
+            try {
+                const adminUser = JSON.parse(adminUserStr);
+                const match = adminUser.userId === EXPECTED_ADMIN_ID;
+                
+                resultDiv.innerHTML = `
+                    <div><strong>用户名:</strong> ${adminUser.username}</div>
+                    <div><strong>用户ID:</strong> ${adminUser.userId}</div>
+                    <div><strong>期望ID:</strong> ${EXPECTED_ADMIN_ID}</div>
+                    <div><strong>Token:</strong> ${adminUser.token ? adminUser.token.substring(0, 20) + '...' : '无'}</div>
+                    <div><strong>匹配状态:</strong> <span class="status ${match ? 'success' : 'error'}">${match ? '✅ 匹配' : '❌ userId 不匹配'}</span></div>
+                    ${!match ? '<div style="margin-top: 10px; color: #dc3545;"><strong>⚠️ 这就是问题所在！</strong>请清除localStorage并重新登录</div>' : ''}
+                `;
+            } catch (error) {
+                resultDiv.innerHTML = `<div class="status error">解析失败: ${error.message}</div>`;
+            }
+        }
+        
+        // 6. Clear LocalStorage
+        function clearLocalStorage() {
+            if (confirm('确定要清除 localStorage 并刷新页面吗？\n\n这将退出当前登录，需要重新登录管理员账号。')) {
+                localStorage.removeItem('admin_user');
+                alert('已清除 localStorage，页面即将刷新...');
+                location.reload();
+            }
+        }
+        
+        // Auto-check on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('🔍 Live Chat 消息测试工具已加载');
+            console.log('💡 提示：依次点击各个按钮进行检查');
+        });
+    </script>
+</body>
+</html>

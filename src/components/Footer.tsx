@@ -61,15 +61,17 @@ const Footer = () => {
             <div className="flex space-x-3">
               {[
                 { icon: TikTokIcon, href: siteConfig.social.tiktok, label: 'TikTok' },
-                { icon: YouTubeIcon, href: siteConfig.social.youtube, label: 'YouTube' }
-                // Instagram, LinkedIn, Twitter hidden due to account restrictions
+                { icon: YouTubeIcon, href: siteConfig.social.youtube, label: 'YouTube' },
+                { icon: Twitter, href: siteConfig.social.twitter, label: 'X (Twitter)' }
+                // Instagram and LinkedIn hidden due to account restrictions
                 // { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
-                // { icon: Linkedin, href: siteConfig.social.linkedin, label: 'LinkedIn' },
-                // { icon: Twitter, href: siteConfig.social.twitter, label: 'Twitter' }
+                // { icon: Linkedin, href: siteConfig.social.linkedin, label: 'LinkedIn' }
               ].map((social) => (
                 <a
                   key={social.label}
                   href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="w-10 h-10 bg-white/10 rounded-lg flex items-center justify-center hover:bg-wood transition-colors duration-300"
                   title={social.label}
                 >

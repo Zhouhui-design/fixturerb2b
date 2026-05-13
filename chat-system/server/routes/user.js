@@ -103,6 +103,7 @@ router.get('/conversations', async (req, res) => {
         $project: {
           userId: '$_id',
           username: '$user.username',
+          isRegistered: '$user.isRegistered',
           lastMessage: 1,
           lastTimestamp: 1,
           unreadCount: 1

@@ -583,14 +583,19 @@
                 if (savedAdmin) {
                     try {
                         const userData = JSON.parse(savedAdmin);
+                        console.log('[Admin] Found saved session:', userData);
                         // 直接进入管理员后台，跳过登录页面
                         document.getElementById('admin-login-screen').style.display = 'none';
                         document.getElementById('admin-dashboard').style.display = 'block';
                         this.loginAsAdmin(userData);
+                        console.log('[Admin] Auto-login successful');
                     } catch (e) {
                         console.error('[Admin] Parse saved session error:', e);
                         localStorage.removeItem('admin_user');
+                        console.log('[Admin] Cleared invalid session');
                     }
+                } else {
+                    console.log('[Admin] No saved session found, showing login screen');
                 }
             }
 
@@ -754,10 +759,15 @@
                     if (conversationsData.conversations && conversationsData.conversations.length > 0) {
                         listDiv.innerHTML = conversationsData.conversations.map(conv => {
                             const isOnline = onlineUserIds.includes(conv.userId);
+                            const isRegistered = conv.isRegistered ? 'registered' : 'guest';
+                            const typeLabel = conv.isRegistered ? '注册客户' : '游客客户';
                             return `
                             <div class="customer-item ${conv.userId === this.currentCustomer ? 'active' : ''}" 
                                  onclick="adminDashboard.startChat('${conv.userId}', '${conv.username}')">
-                                <div class="customer-name">${conv.username}</div>
+                                <div class="customer-name">
+                                    ${conv.username}
+                                    <span class="customer-type ${isRegistered}">${typeLabel}</span>
+                                </div>
                                 <div class="customer-last-message">${conv.lastMessage || '暂无消息'}</div>
                                 ${conv.unreadCount > 0 ? `<div class="unread-badge">${conv.unreadCount}</div>` : ''}
                                 <div class="online-indicator" style="background: ${isOnline ? '#4ade80' : '#9ca3af'};"></div>

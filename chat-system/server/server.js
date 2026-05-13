@@ -7,6 +7,9 @@ const mongoose = require('mongoose');
 const path = require('path');
 const cron = require('node-cron');
 const axios = require('axios');
+const mongoSanitize = require('express-mongo-sanitize');
+const xss = require('xss-clean');
+const hpp = require('hpp');
 
 // 导入安全模块
 const {
@@ -40,6 +43,10 @@ const { cleanupInactiveUsers } = require('./utils/cleanup');
 
 const app = express();
 const server = http.createServer(app);
+
+// ==================== Trust Proxy 配置 ====================
+// Nginx反向代理必须配置trust proxy，否则无法正确识别用户IP
+app.set('trust proxy', 1); // trust first proxy
 
 // ==================== 安全模块初始化 ====================
 
@@ -209,9 +216,22 @@ io.on('connection', (socket) => {
     try {
       const { to, content, originalLang, translatedLang, isFile, fileUrl, fileName, fileType, isAudio } = data;
       
+      // 如果to是'admin'，需要解析为实际的管理员用户ID
+      let targetUserId = to;
+      if (to === 'admin') {
+        const adminUser = await User.findOne({ username: 'Admin', tenantId: socket.tenantId, isAdmin: true });
+        if (!adminUser) {
+          console.error('[send_message] Admin user not found for tenant:', socket.tenantId);
+          socket.emit('message_error', { error: 'Admin not found' });
+          return;
+        }
+        targetUserId = adminUser._id.toString();
+        console.log(`[send_message] Resolved 'admin' to ${targetUserId}`);
+      }
+      
       const message = new Message({
         from: socket.userId,
-        to: to,
+        to: targetUserId,
         content: content,
         originalLang: originalLang || 'auto',
         translatedLang: translatedLang || 'en',
@@ -219,7 +239,7 @@ io.on('connection', (socket) => {
       });
       await message.save();
       
-      io.to(`user_${to}`).emit('receive_message', {
+      io.to(`user_${targetUserId}`).emit('receive_message', {
         id: message._id,
         from: socket.userId,
         fromUsername: socket.user.username,

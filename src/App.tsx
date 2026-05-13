@@ -17,6 +17,8 @@ import AdminLogin from './pages/AdminLogin'
 import MyInquiriesPage from './pages/MyInquiriesPage'
 import BlogPage from './pages/BlogPage'
 import BlogDetailPage from './pages/BlogDetailPage'
+import TermsPage from './pages/TermsPage'
+import PrivacyPage from './pages/PrivacyPage'
 import ChatWidget from './components/ChatWidget'
 import SalesmartlyChat from './components/SalesmartlyChat'
 import TidioChat from './components/TidioChat'
@@ -67,6 +69,8 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
           <Route path="/my-inquiries" element={<MyInquiriesPage />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:id" element={<BlogDetailPage />} />
+          <Route path="/terms" element={<TermsPage />} />
+          <Route path="/privacy" element={<PrivacyPage />} />
           {/* Admin routes with authentication */}
           <Route 
             path="/admin" 
@@ -82,7 +86,8 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
       </main>
       <Footer />
       <MobileBottomNav />
-      <ChatWidget />
+      {/* Live Chat Widget - Temporarily Hidden */}
+      {/* <ChatWidget /> */}
       {/* SaleSmartly Chat - Already registered */}
       <SalesmartlyChat projectId={import.meta.env.VITE_SALESMARTLY_PROJECT_ID || ''} />
       {/* Tidio -备用选项，暂时注释 */}

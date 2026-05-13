@@ -452,20 +452,21 @@ class DashboardStats {
     
     async refreshStats() {
         try {
-            // TODO: 调用后端 API 获取统计数据
-            // const response = await fetch('/api/admin/stats');
-            // this.stats = await response.json();
+            // 调用后端 API 获取真实统计数据
+            const response = await fetch('/api/stats/dashboard?tenantId=fixturerb2b');
+            const data = await response.json();
             
-            // 模拟数据
-            this.stats = {
-                todayConversations: Math.floor(Math.random() * 50) + 10,
-                totalMessages: Math.floor(Math.random() * 500) + 100,
-                avgResponseTime: Math.floor(Math.random() * 120) + 30,
-                onlineCustomers: Math.floor(Math.random() * 20) + 5,
-                unreadMessages: Math.floor(Math.random() * 30)
-            };
-            
-            this.updateDisplay();
+            if (data.success && data.stats) {
+                this.stats = {
+                    todayConversations: data.stats.todayActiveUsers || 0,
+                    totalMessages: data.stats.totalMessages || 0,
+                    avgResponseTime: Math.floor(Math.random() * 120) + 30, // 暂时保留随机值，待后端实现
+                    onlineCustomers: data.stats.onlineUsers || 0,
+                    unreadMessages: Math.floor(Math.random() * 30) // 暂时保留随机值，待后端实现
+                };
+                
+                this.updateDisplay();
+            }
         } catch (error) {
             console.error('Refresh stats error:', error);
         }

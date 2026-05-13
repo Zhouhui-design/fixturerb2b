@@ -184,8 +184,8 @@ const ChatWidget = () => {
     }
       
     // Validate email format
-    const emailRegex = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/
-    if (!emailRegex.test(userEmail)) {
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+    if (!emailRegex.test(userEmail.trim())) {
       showToast('Please enter a valid email address', 'error')
       return
     }
@@ -207,10 +207,10 @@ const ChatWidget = () => {
     
     setStep('chat')
     
-    // Add welcome message
+    // Add welcome message with login info
     const welcomeMessage: Message = {
       id: Date.now().toString(),
-      content: `Hello ${userName}! 👋 Thank you for contacting us. How can we help you today?`,
+      content: `Hello ${userName}! 👋 Thank you for contacting us.\n\n📧 Your account has been created:\n• Email: ${userEmail}\n• Password: 123456\n\nYou can login anytime at: https://chat.fixr2026.com\n\nHow can we help you today?`,
       sender: 'admin',
       timestamp: new Date().toISOString()
     }
@@ -222,7 +222,7 @@ const ChatWidget = () => {
     try {
       console.log('Registering to chat-system...', { name, email, language })
       
-      const response = await fetch('https://chat.fixturerb2b.top/api/auth/register', {
+      const response = await fetch('https://chat.fixr2026.com/api/auth/register', {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',
@@ -230,7 +230,7 @@ const ChatWidget = () => {
         body: JSON.stringify({
           username: name,
           email: email,
-          password: `temp_${Date.now()}_${Math.random().toString(36).slice(2)}`, // Auto-generate password
+          password: '123456', // 固定默认密码
           language: language !== 'auto' ? language : 'en',
           role: 'customer',
           tenantId: 'fixturerb2b'
@@ -272,7 +272,7 @@ const ChatWidget = () => {
       }
       
       // Create new Socket.IO connection
-      const socket = io('https://chat.fixturerb2b.top', {
+      const socket = io('https://chat.fixr2026.com', {
         auth: {
           token: token
         },

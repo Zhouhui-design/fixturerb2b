@@ -17,9 +17,9 @@ export const siteConfig = {
   social: {
     tiktok: 'https://www.tiktok.com/@huizhou56',
     youtube: 'https://www.youtube.com/channel/UC6ZzR9Ch5O_hHnJ9epPtTaw',
+    twitter: 'https://x.com/HuiZhou426236', // X (formerly Twitter)
     instagram: '#',
-    linkedin: '#',
-    twitter: '#'
+    linkedin: '#'
   },
   images: {
     hero: [

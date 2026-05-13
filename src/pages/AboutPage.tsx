@@ -116,7 +116,7 @@ const AboutPage = () => {
               >
                 <img 
                   src="/images/founder-photo-1.jpg" 
-                  alt="Gou Hui - Founder" 
+                  alt="Zhou Hui - Founder" 
                   className="w-full h-full object-cover transition-transform duration-300"
                   style={{ transform: `rotate(${imageRotation['/images/founder-photo-1.jpg'] || 0}deg)` }}
                   loading="lazy"
@@ -146,8 +146,8 @@ const AboutPage = () => {
                   </button>
                 </div>
               </div>
-              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">Gou Hui - Founder</p>
-              <p className="text-center text-slate-500 dark:text-slate-400 text-sm mt-2">Hangzhou Gouhui International Trade Co., Ltd.</p>
+              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">Zhou Hui - Founder</p>
+              <p className="text-center text-slate-500 dark:text-slate-400 text-sm mt-2">杭州苟辉国际商贸有限公司</p>
             </div>
 
             {/* Business License Card */}
@@ -159,7 +159,7 @@ const AboutPage = () => {
               >
                 <img 
                   src="/images/business-license.jpg" 
-                  alt="Business License - Hangzhou Gouhui International Trade Co., Ltd." 
+                  alt="营业执照 - 杭州苟辉国际商贸有限公司" 
                   className="w-full h-full object-contain p-4 transition-transform duration-300"
                   style={{ transform: `rotate(${imageRotation['/images/business-license.jpg'] || 0}deg)` }}
                   loading="lazy"
@@ -198,10 +198,10 @@ const AboutPage = () => {
             {/* Company Info Card */}
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
               <div className="text-4xl mb-4">🏢</div>
-              <h3 className="text-xl font-bold mb-4">{t.aboutPage?.companyName || 'Hangzhou Gouhui International Trade Co., Ltd.'}</h3>
+              <h3 className="text-xl font-bold mb-4">{t.aboutPage?.companyName || '杭州苟辉国际商贸有限公司'}</h3>
               <div className="space-y-3 text-slate-600 dark:text-slate-300">
                 <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.registeredOPC || '<strong>Registered OPC</strong> (One Person Company) – fully compliant with Chinese law.' }} />
-                <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.founder || '<strong>Founder:</strong> Gou Hui' }} />
+                <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.founder || '<strong>Founder:</strong> Zhou Hui' }} />
                 <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.paidUpCapital || '<strong>Paid-up capital:</strong> RMB 100,000' }} />
                 <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.specialization || '<strong>Specialization:</strong> Custom commercial furniture project coordination for retail stores, brand shops, and display spaces.' }} />
               </div>
@@ -306,7 +306,7 @@ const AboutPage = () => {
       {/* Founder's Note */}
       <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20">
         <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 border-l-4 border-blue-600 pl-6">{t.aboutPage?.founderNoteTitle || 'A Word from Gou Hui (Founder)'}</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-8 border-l-4 border-blue-600 pl-6">{t.aboutPage?.founderNoteTitle || 'A Word from Zhou Hui (Founder)'}</h2>
           <div className="max-w-4xl bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-12 shadow-xl border-l-8 border-blue-600">
             <blockquote className="text-lg md:text-xl leading-relaxed text-slate-700 dark:text-slate-300 space-y-4">
               <p>
@@ -317,8 +317,8 @@ const AboutPage = () => {
               </p>
             </blockquote>
             <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
-              <p className="font-bold text-lg text-slate-900 dark:text-white">{t.aboutPage?.founderName || '— Gou Hui'}</p>
-              <p className="text-slate-600 dark:text-slate-400">{t.aboutPage?.founderTitle || 'Founder, Hangzhou Gouhui International Trade Co., Ltd.'}</p>
+              <p className="font-bold text-lg text-slate-900 dark:text-white">{t.aboutPage?.founderName || '— Zhou Hui'}</p>
+              <p className="text-slate-600 dark:text-slate-400">{t.aboutPage?.founderTitle || '创始人，杭州苟辉国际商贸有限公司'}</p>
             </div>
           </div>
         </div>

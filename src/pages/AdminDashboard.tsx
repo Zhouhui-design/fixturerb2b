@@ -41,7 +41,7 @@ const AdminDashboard = () => {
   const [loading, setLoading] = useState(true)
   const [filter, setFilter] = useState('all')
   const [selectedQuote, setSelectedQuote] = useState<QuoteRequest | null>(null)
-  const [activeTab, setActiveTab] = useState<'contacts' | 'quotes' | 'chat' | 'users'>('contacts')
+  const [activeTab, setActiveTab] = useState<'contacts' | 'quotes' | 'chat' | 'users' | 'comments'>('contacts')
   const [showEmailCompose, setShowEmailCompose] = useState(false)
   const [emailComposeData, setEmailComposeData] = useState<{ to: string; subject: string; type: 'contact' | 'quote'; id: string } | null>(null)
   
@@ -54,6 +54,18 @@ const AdminDashboard = () => {
   const [chatLoading, setChatLoading] = useState(true)
   const [chatMessages, setChatMessages] = useState<any[]>([])
   const [chatUsers, setChatUsers] = useState<any[]>([])
+  const [comments, setComments] = useState<Comment[]>([])
+
+interface Comment {
+  id: string
+  user_id: string
+  content: string
+  media_urls: Array<{ type: string; url: string }>
+  parent_id: string | null
+  is_pinned: boolean
+  created_at: string
+  profiles?: { username: string; avatar_url: string }
+}
 
   useEffect(() => {
     loadContactSubmissions()
@@ -61,6 +73,7 @@ const AdminDashboard = () => {
     loadChatStats()
     loadChatMessages()
     loadChatUsers()
+    loadComments()
     
     // Subscribe to real-time updates
     const contactSubscription = supabase
@@ -95,10 +108,21 @@ const AdminDashboard = () => {
       )
       .subscribe()
 
+    const commentSubscription = supabase
+      .channel('public_comments_changes')
+      .on('postgres_changes', 
+        { event: '*', schema: 'public', table: 'comments' },
+        () => {
+          loadComments()
+        }
+      )
+      .subscribe()
+
     return () => {
       contactSubscription.unsubscribe()
       quoteSubscription.unsubscribe()
       chatSubscription.unsubscribe()
+      commentSubscription.unsubscribe()
     }
   }, [])
 
@@ -249,6 +273,41 @@ const AdminDashboard = () => {
       setChatUsers(uniqueUsers)
     } catch (error) {
       console.error('Error loading chat users:', error)
+    }
+  }
+
+  const loadComments = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('comments')
+        .select(`
+          *,
+          profiles (username, avatar_url)
+        `)
+        .order('created_at', { ascending: false })
+        .limit(100)
+
+      if (error) throw error
+      setComments(data || [])
+    } catch (error) {
+      console.error('Error loading comments:', error)
+    }
+  }
+
+  const deleteComment = async (id: string) => {
+    if (!confirm('确定要删除这条评论吗？')) return
+    
+    try {
+      const { error } = await supabase
+        .from('comments')
+        .delete()
+        .eq('id', id)
+
+      if (error) throw error
+      setComments(comments.filter(c => c.id !== id))
+    } catch (error) {
+      console.error('Error deleting comment:', error)
+      alert('删除失败')
     }
   }
 
@@ -468,6 +527,16 @@ const AdminDashboard = () => {
               }`}
             >
               Chat Users ({chatUsers.length})
+            </button>
+            <button
+              onClick={() => { setActiveTab('comments'); loadComments(); }}
+              className={`px-6 py-4 text-sm font-medium transition-colors whitespace-nowrap ${
+                activeTab === 'comments'
+                  ? 'border-b-2 border-primary text-primary'
+                  : 'text-gray-500 hover:text-gray-700'
+              }`}
+            >
+              商业圈评论 ({comments.length})
             </button>
           </div>
         </div>
@@ -835,6 +904,60 @@ const AdminDashboard = () => {
         )}
       </div>
 
+      {/* Comments Tab */}
+      {activeTab === 'comments' && (
+        <div className="bg-white rounded-lg shadow overflow-hidden">
+          <div className="p-6 border-b border-gray-200">
+            <h2 className="text-xl font-semibold text-gray-900">商业圈评论管理</h2>
+            <p className="text-sm text-gray-600 mt-1">管理用户发布的公开评论和互动内容</p>
+          </div>
+          {comments.length === 0 ? (
+            <div className="text-center py-12">
+              <MessageSquare className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <h3 className="text-lg font-medium text-gray-900">暂无评论</h3>
+              <p className="text-gray-500 mt-1">用户发布的评论将显示在这里</p>
+            </div>
+          ) : (
+            <div className="divide-y divide-gray-200 max-h-[600px] overflow-y-auto">
+              {comments.map((comment) => (
+                <div key={comment.id} className={`p-4 hover:bg-gray-50 transition-colors ${comment.parent_id ? 'ml-8 border-l-4 border-primary' : ''}`}>
+                  <div className="flex items-start justify-between mb-2">
+                    <div className="flex items-center space-x-3">
+                      <div className="w-8 h-8 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center text-white font-semibold text-xs">
+                        {(comment.profiles?.username || 'U')[0].toUpperCase()}
+                      </div>
+                      <div>
+                        <p className="text-sm font-medium text-gray-900">{comment.profiles?.username || '匿名用户'}</p>
+                        <p className="text-xs text-gray-500">{new Date(comment.created_at).toLocaleString()}</p>
+                      </div>
+                    </div>
+                    <button
+                      onClick={() => deleteComment(comment.id)}
+                      className="p-1 text-red-500 hover:bg-red-50 rounded transition-colors"
+                      title="删除评论"
+                    >
+                      <XCircle className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <div className="ml-11">
+                    <p className="text-sm text-gray-700 whitespace-pre-wrap">{comment.content}</p>
+                    {comment.media_urls && comment.media_urls.length > 0 && (
+                      <div className="mt-2 flex gap-2 flex-wrap">
+                        {comment.media_urls.map((media, idx) => (
+                          <a key={idx} href={media.url} target="_blank" rel="noreferrer" className="text-xs text-blue-600 hover:underline">
+                            附件 {idx + 1}
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+      
       {/* Email Compose Modal */}
       {showEmailCompose && emailComposeData && (
         <EmailCompose
