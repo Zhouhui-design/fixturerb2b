@@ -9,7 +9,7 @@
 ## 🎯 核心信息 (必读)
 
 ```
-服务器 IP: 139.59.108.156
+服务器 IP: 167.99.134.217
 SSH 用户: root (免密登录)
 线上路径: /var/www/chat-system/client/
 测试地址: https://chat.fixr2026.com/
@@ -26,12 +26,12 @@ SSH 用户: root (免密登录)
 cd /home/sardenesy/projects/chat-system/client
 
 # 上传前端文件 (HTML/CSS/JS)
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/
 ```
 
 **说明**:
 - `scp` = Secure Copy,用于传输文件
-- `root@139.59.108.156` = SSH 连接服务器
+- `root@167.99.134.217` = SSH 连接服务器
 - 最后的路径是服务器上的目标目录
 - **不需要输入密码**,会自动使用 SSH 密钥
 
@@ -40,7 +40,7 @@ scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
 ### 步骤 2: 更新文件时间戳 (强制刷新浏览器缓存)
 
 ```bash
-ssh root@139.59.108.156 '
+ssh root@167.99.134.217 '
 cd /var/www/chat-system/client
 timestamp=$(date +%s)
 sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html
@@ -69,22 +69,22 @@ echo "✅ 缓存已更新: $timestamp"
 
 ### 查看服务器文件
 ```bash
-ssh root@139.59.108.156 'ls -lh /var/www/chat-system/client/'
+ssh root@167.99.134.217 'ls -lh /var/www/chat-system/client/'
 ```
 
 ### 重启后端服务 (如果修改了后端代码)
 ```bash
-ssh root@139.59.108.156 'pm2 restart chat-system'
+ssh root@167.99.134.217 'pm2 restart chat-system'
 ```
 
 ### 查看服务状态
 ```bash
-ssh root@139.59.108.156 'pm2 status'
+ssh root@167.99.134.217 'pm2 status'
 ```
 
 ### 查看实时日志
 ```bash
-ssh root@139.59.108.156 'pm2 logs chat-system --lines 30'
+ssh root@167.99.134.217 'pm2 logs chat-system --lines 30'
 ```
 
 ---
@@ -105,7 +105,7 @@ ls -la ~/.ssh/
 # 原因: 浏览器缓存了旧文件
 # 解决: 执行步骤 2 更新文件时间戳
 
-ssh root@139.59.108.156 '
+ssh root@167.99.134.217 '
 cd /var/www/chat-system/client
 timestamp=$(date +%s)
 sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html
@@ -116,7 +116,7 @@ sed -i "s/app.js?v=[0-9]*/app.js?v=$timestamp/" index.html
 ### Q3: 后端代码修改后没生效?
 ```bash
 # 需要重启 Node.js 服务
-ssh root@139.59.108.156 'pm2 restart chat-system'
+ssh root@167.99.134.217 'pm2 restart chat-system'
 ```
 
 ---
@@ -146,7 +146,7 @@ ssh root@139.59.108.156 'pm2 restart chat-system'
 cd /home/sardenesy/projects/chat-system/client
 
 # 2. 上传文件
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/
 
 # 输出示例:
 # index.html                              100%  15KB  1.2MB/s   00:00
@@ -154,7 +154,7 @@ scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
 # app.js                                  100%  45KB  3.5MB/s   00:00
 
 # 3. 更新缓存
-ssh root@139.59.108.156 '
+ssh root@167.99.134.217 '
 cd /var/www/chat-system/client
 timestamp=$(date +%s)
 sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html
@@ -163,7 +163,7 @@ echo "✅ 缓存已更新: $timestamp"
 '
 
 # 4. 验证
-ssh root@139.59.108.156 'ls -lh /var/www/chat-system/client/'
+ssh root@167.99.134.217 'ls -lh /var/www/chat-system/client/'
 
 # 5. 测试
 # 打开浏览器: https://chat.fixr2026.com/
@@ -175,8 +175,8 @@ ssh root@139.59.108.156 'ls -lh /var/www/chat-system/client/'
 
 ```bash
 cd /home/sardenesy/projects/chat-system/client && \
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/ && \
-ssh root@139.59.108.156 'cd /var/www/chat-system/client && timestamp=$(date +%s) && sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html && sed -i "s/app.js?v=[0-9]*/app.js?v=$timestamp/" index.html && echo "✅ 部署完成: $timestamp"' && \
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/ && \
+ssh root@167.99.134.217 'cd /var/www/chat-system/client && timestamp=$(date +%s) && sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html && sed -i "s/app.js?v=[0-9]*/app.js?v=$timestamp/" index.html && echo "✅ 部署完成: $timestamp"' && \
 echo "🎉 部署成功! 访问: https://chat.fixr2026.com/"
 ```
 
@@ -186,15 +186,15 @@ echo "🎉 部署成功! 访问: https://chat.fixr2026.com/"
 
 如果部署遇到问题,检查:
 
-1. **SSH 连接**: `ssh root@139.59.108.156` (应该不需要密码)
-2. **服务状态**: `ssh root@139.59.108.156 'pm2 status'`
+1. **SSH 连接**: `ssh root@167.99.134.217` (应该不需要密码)
+2. **服务状态**: `ssh root@167.99.134.217 'pm2 status'`
 3. **文件路径**: 确认是 `/var/www/chat-system/client/`
 4. **测试地址**: https://chat.fixr2026.com/
 
 ---
 
 **记住**: 
-- 服务器 IP 是 `139.59.108.156`
+- 服务器 IP 是 `167.99.134.217`
 - SSH 用户是 `root`
 - **不需要密码** (SSH 密钥认证)
 - 部署后一定要**更新缓存**和**测试验证**

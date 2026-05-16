@@ -1,3 +1,31 @@
+# Yandex Bot (Russian search engine)
+User-agent: YandexBot
+Allow: /
+Crawl-delay: 2
+
+# Coc Coc Bot (Vietnam search engine - Chromium-based)
+User-agent: Coccocbot
+Allow: /
+Crawl-delay: 1
+
+# Qwant Bot (French privacy-focused search engine)
+User-agent: Qwantbot
+Allow: /
+
+# Goo & Infoseek (Japanese engines)
+User-agent: goo
+Allow: /
+User-agent: Infoseek
+Allow: /
+
+# Deusu (German engine)
+User-agent: Deusu
+Allow: /
+
+# Virgilio (Italian portal/search)
+User-agent: Virgilio
+Allow: /
+
 User-agent: *
 Allow: /
 Disallow: /admin

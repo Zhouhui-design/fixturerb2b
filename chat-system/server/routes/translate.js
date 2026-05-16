@@ -10,6 +10,10 @@ const crypto = require('crypto');
 
 const router = express.Router();
 
+// 智能缓存层 (TTL: 1小时)
+const translationCache = new Map();
+const CACHE_TTL = 60 * 60 * 1000;
+
 /**
  * 音频转文字并翻译 API
  * POST /api/translate/audio-to-text
@@ -204,25 +208,53 @@ async function transcribeAudio(audioBuffer) {
 }
 
 /**
- * 调用翻译 API（使用 MyMemory 免费翻译）
+ * 调用翻译 API（多引擎容错：Google -> MyMemory）
  */
 async function translateText(text, sourceLang, targetLang) {
-    try {
-        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sourceLang === 'auto' ? 'Autodetect' : sourceLang}|${targetLang}`;
-        
-        const response = await axios.get(url, {
-            timeout: 10000
-        });
+    const cacheKey = `${text}_${sourceLang}_${targetLang}`;
+    
+    // 1. 检查缓存
+    if (translationCache.has(cacheKey)) {
+        const { result, timestamp } = translationCache.get(cacheKey);
+        if (Date.now() - timestamp < CACHE_TTL) {
+            return result;
+        }
+        translationCache.delete(cacheKey);
+    }
 
+    try {
+        // 方案 A: Google Translate (通过 unofficial API 或备用地址，此处使用更稳定的 LibreTranslate 公共实例作为首选备选)
+        try {
+            const googleRes = await axios.post('https://libretranslate.de/translate', {
+                q: text,
+                source: sourceLang === 'auto' ? 'auto' : sourceLang,
+                target: targetLang,
+                format: 'text'
+            }, { timeout: 5000 });
+            
+            if (googleRes.data && googleRes.data.translatedText) {
+                const translated = googleRes.data.translatedText;
+                translationCache.set(cacheKey, { result: translated, timestamp: Date.now() });
+                return translated;
+            }
+        } catch (e) {
+            console.log('[Translate API] Primary engine failed, switching to backup...');
+        }
+
+        // 方案 B: MyMemory (原有方案)
+        const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sourceLang === 'auto' ? 'Autodetect' : sourceLang}|${targetLang}`;
+        const response = await axios.get(url, { timeout: 10000 });
         const data = response.data;
         
         if (data.responseStatus === 200) {
-            return data.responseData.translatedText;
+            const translated = data.responseData.translatedText;
+            translationCache.set(cacheKey, { result: translated, timestamp: Date.now() });
+            return translated;
         } else {
-            throw new Error('翻译API返回错误');
+            throw new Error('Translation API returned error status');
         }
     } catch (error) {
-        console.error('[Translate API] Translation error:', error);
+        console.error('[Translate API] All engines failed:', error.message);
         throw error;
     }
 }

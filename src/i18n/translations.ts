@@ -107,11 +107,16 @@ export interface Translations {
     brandStoryP6: string
     companyTitle: string
     companyName: string
+    founderPhotoAlt: string
+    businessLicenseAlt: string
     registeredOPC: string
     founder: string
     paidUpCapital: string
     specialization: string
     businessLicenseTitle: string
+    businessLicenseCardTitle: string
+    founderPhotoCardTitle: string
+    officialBusinessLicenseText: string
     registrationNo: string
     verification: string
     verificationLink: string
@@ -414,7 +419,7 @@ export const translations: Record<Language, Translations> = {
       learnMore: 'Learn More',
       items: [
         {
-          name: 'Shirt Display Rack',
+          name: 'Glazed Stainless Steel Cabinet',
           description: 'Customizable with logo application',
           specs: 'Steel / Customizable / Logo printing'
         },
@@ -453,7 +458,7 @@ export const translations: Record<Language, Translations> = {
       getInTouch: 'Get in Touch'
     },
     aboutPage: {
-      heroBadge: '⚡ Registered OPC (One Person Company)',
+      heroBadge: '',
       heroTitle: 'From blueprint to store<br />– I make it happen.',
       heroSubtitle: 'Your commercial furniture. One person, full control.',
       heroDescription: 'Direct coordination for custom store interiors. 10+ vetted factories, one responsible founder. No layers, no excuses.',
@@ -467,8 +472,13 @@ export const translations: Record<Language, Translations> = {
       brandStoryP5: 'I don\'t have a huge factory. But I have something better: direct access to 10 specialized factories, and the personal drive to make your project right.',
       brandStoryP6: 'If you\'re a store owner or brand manager tired of being passed around, try me. One email, one person, one solution.',
       companyTitle: 'Company & Transparency',
-      companyName: '杭州苟辉国际商贸有限公司',
-      registeredOPC: '<strong>Registered OPC</strong> (One Person Company) – fully compliant with Chinese law.',
+      companyName: 'Hangzhou Gouhui International Trade Co., Ltd.',
+      founderPhotoAlt: 'Zhou Hui - Founder',
+      businessLicenseCardTitle: 'Business License',
+      founderPhotoCardTitle: 'Founder Photo',
+      officialBusinessLicenseText: 'Official Business License',
+      businessLicenseAlt: 'Business License - Hangzhou Gouhui International Trade Co., Ltd.',
+      registeredOPC: '',
       founder: '<strong>Founder:</strong> Zhou Hui',
       paidUpCapital: '<strong>Paid-up capital:</strong> RMB 100,000',
       specialization: '<strong>Specialization:</strong> Custom commercial furniture project coordination for retail stores, brand shops, and display spaces.',
@@ -579,7 +589,7 @@ export const translations: Record<Language, Translations> = {
         { name: 'American Fashion Womenswear', result: 'Display SKU count +40%' },
         { name: 'EVE New York', result: 'Customer dwell time +35%' },
         { name: 'Korean Art Fashion Brand', result: 'Sales conversion +25%' },
-        { name: 'Display Cabinet Collection', result: 'Space utilization +50%' },
+        { name: 'Single Head Forward Hanging', result: 'Space utilization +50%' },
         { name: 'Hangzhou Womenswear', result: 'Brand perception elevated' }
       ]
     },
@@ -812,7 +822,7 @@ export const translations: Record<Language, Translations> = {
       learnMore: '了解更多',
       items: [
         {
-          name: '衬衣展示架',
+          name: '封釉不锈钢柜子',
           description: '可定制，贴logo',
           specs: '钢材 / 可定制 / Logo印刷'
         },
@@ -920,7 +930,7 @@ export const translations: Record<Language, Translations> = {
         { name: '美国时尚女装', result: '陈列SKU数量 +40%' },
         { name: 'EVE New York', result: '顾客停留时间 +35%' },
         { name: '韩国艺术潮牌', result: '销售转化率 +25%' },
-        { name: '展柜类', result: '空间利用率 +50%' },
+        { name: '单头正挂', result: '空间利用率 +50%' },
         { name: '杭州女装', result: '品牌形象提升' }
       ]
     },
@@ -1083,7 +1093,7 @@ export const translations: Record<Language, Translations> = {
       loading: '加载中...'
     },
     aboutPage: {
-      heroBadge: '⚡ 注册的一人公司（OPC）',
+      heroBadge: '',
       heroTitle: '从图纸到店铺<br />– 我来实现。',
       heroSubtitle: '您的商业家具。一人负责，全程掌控。',
       heroDescription: '定制店铺室内设计的直接协调。10+经过审核的工厂，一位负责任的创始人。没有层级，没有借口。',
@@ -1092,14 +1102,19 @@ export const translations: Record<Language, Translations> = {
       brandStoryTitle: '品牌故事',
       brandStoryP1: '<strong>我在商业家具行业深耕多年——不仅仅是销售，还包括为零售店、展厅和品牌店设计、成本核算、采购和质量控制真实项目。</strong>',
       brandStoryP2: '我一次又一次看到同样的问题：一家店铺需要50到100多种不同的定制物品——柜台、展示架、中岛台、灯箱、试衣间镜子、墙面货架……每件都有自己的设计、数量（有时只有一件）和材料要求。大多数供应商要么拒绝这种复杂订单，要么交给初级协调员，导致细节遗漏和时间延误。',
-      brandStoryP3: '所以我创立了<strong>杭州购汇国际贸易有限公司</strong>——一家<strong>合法注册的一人公司（OPC）</strong>。没有董事会。没有推销配额的销售团队。只有我，一本装满供应商联系方式的笔记本，以及一个简单的信念：<em>复杂的店铺项目值得一个了解每个细节的负责任的人。</em>',
+      brandStoryP3: '所以我创立了<strong>杭州苟辉国际贸易有限公司</strong>——一家<strong>合法注册的一人公司（OPC）</strong>。没有董事会。没有推销配额的销售团队。只有我，一本装满供应商联系方式的笔记本，以及一个简单的信念：<em>复杂的店铺项目值得一个了解每个细节的负责任的人。</em>',
       brandStoryP4: '我亲自审核您的店铺设计并创建成本明细；将每件物品匹配到我10+可靠商业家具供应商网络中最合适的工厂；控制质量、尺寸、表面处理——因为我曾经自己做工艺深化；协调运输和交付，这样您就不必与五个不同的人交谈。',
       brandStoryP5: '我没有巨大的工厂。但我有更好的东西：直接接触10家专业工厂，以及让您的项目正确的个人动力。',
       brandStoryP6: '如果您是一位厌倦了被推来推去的店主或品牌经理，试试我。一封邮件，一个人，一个解决方案。',
       companyTitle: '公司与透明度',
-      companyName: '杭州购汇国际贸易有限公司',
-      registeredOPC: '<strong>注册的一人公司（OPC）</strong>——完全符合中国法律。',
-      founder: '<strong>创始人：</strong>勾辉',
+      companyName: '杭州苟辉国际贸易有限公司',
+      founderPhotoAlt: '周辉 - 创始人',
+      businessLicenseCardTitle: '营业执照',
+      founderPhotoCardTitle: '创始人照片',
+      officialBusinessLicenseText: '官方营业执照',
+      businessLicenseAlt: '营业执照 - 杭州苟辉国际贸易有限公司',
+      registeredOPC: '',
+      founder: '<strong>创始人：</strong>周辉',
       paidUpCapital: '<strong>实缴资本：</strong>人民币10万元',
       specialization: '<strong>专业化：</strong>为零售店、品牌店和展示空间提供定制商业家具项目协调。',
       businessLicenseTitle: '公开营业执照',
@@ -1128,11 +1143,11 @@ export const translations: Record<Language, Translations> = {
       step6Title: '🚢 运输协调和售后',
       step6Desc: '我安排海运/空运/快递运输。您得到一个跟踪摘要，而不是十个不同的运单。交付后，如果出现任何隐藏缺陷，给我发邮件——48小时内解决。',
       responsibility: '一人负责，全程责任。没有交接，没有借口。',
-      founderNoteTitle: '勾辉（创始人）的话',
+      founderNoteTitle: '周辉（创始人）的话',
       founderNoteP1: '"当您给我发邮件时，您不是在聊天机器人或支持工单系统交谈。您在与设计、成本核算和协调整个项目的人交谈。我在工作日24小时内回复——不是因为我必须这样做，而是因为这就是我希望被对待的方式。',
       founderNoteP2: '我不躲在不存在\'团队\'后面。我的公司规模小是有意为之，所以我可以快速行动，保持价格公平，并对每个订单承担全部责任。如果出现问题，我 personally 修复它。"',
-      founderName: '— 勾辉',
-      founderTitle: '创始人，杭州购汇国际贸易有限公司',
+      founderName: '— 周辉',
+      founderTitle: '创始人，杭州苟辉国际贸易有限公司',
       ctaTitle: '准备好装备您的店铺了吗？',
       ctaDescription: '发送您的设计或需求清单——我将在24小时内回复清晰的行动计划。',
       getInTouch: '联系我们 →',
@@ -1294,7 +1309,7 @@ export const translations: Record<Language, Translations> = {
         { name: 'アメリカファッション婦人服', result: '陳列SKU数 +40%' },
         { name: 'EVE New York', result: '顧客滞在時間 +35%' },
         { name: '韓国アートファッションブランド', result: '販売転換率 +25%' },
-        { name: '展示キャビネットコレクション', result: '空間利用率 +50%' },
+        { name: '単頭正掛', result: '空間利用率 +50%' },
         { name: '杭州婦人服', result: 'ブランドイメージ向上' }
       ]
     },
@@ -1587,7 +1602,7 @@ export const translations: Record<Language, Translations> = {
         { name: 'Moda Femenina Americana', result: 'SKU en exhibición +40%' },
         { name: 'EVE New York', result: 'Tiempo de permanencia +35%' },
         { name: 'Marca de Moda Artística Coreana', result: 'Conversión de ventas +25%' },
-        { name: 'Colección de Vitrinas', result: 'Utilización del espacio +50%' },
+        { name: 'Colgador Frontal Individual', result: 'Utilización del espacio +50%' },
         { name: 'Moda Femenina Hangzhou', result: 'Percepción de marca elevada' }
       ]
     },
@@ -1862,7 +1877,7 @@ export const translations: Record<Language, Translations> = {
         { name: 'Mode Féminine Américaine', result: 'SKU en affichage +40%' },
         { name: 'EVE New York', result: 'Temps de séjour client +35%' },
         { name: 'Marque de Mode Artistique Coréenne', result: 'Conversion des ventes +25%' },
-        { name: 'Collection de Vitrines', result: 'Utilisation de l\'espace +50%' },
+        { name: 'Cintre Frontal Simple', result: 'Utilisation de l\'espace +50%' },
         { name: 'Mode Féminine Hangzhou', result: 'Perception de la marque élevée' }
       ]
     },
@@ -2902,6 +2917,67 @@ export const translations: Record<Language, Translations> = {
       customSolutionTitle: 'Нужно индивидуальное решение?',
       customSolutionSubtitle: 'Свяжитесь с нами, чтобы обсудить ваши конкретные требования',
       getInTouch: 'Связаться'
+    },
+    aboutPage: {
+      heroBadge: '',
+      heroTitle: 'От чертежа до магазина<br />– я воплощаю в жизнь.',
+      heroSubtitle: 'Ваша коммерческая мебель. Один человек, полный контроль.',
+      heroDescription: 'Прямая координация индивидуальных интерьеров магазинов. 10+ проверенных фабрик, один ответственный основатель. Без посредников, без оправданий.',
+      startProject: 'Начать проект →',
+      viewProcess: 'Посмотреть процесс',
+      brandStoryTitle: 'История бренда',
+      brandStoryP1: '<strong>Я провел годы внутри индустрии коммерческой мебели – не только продавая, но и проектируя, рассчитывая стоимость, закупая и контролируя качество реальных проектов для розничных магазинов, выставочных залов и брендовых магазинов.</strong>',
+      brandStoryP2: 'Я видел одну и ту же проблему снова и снова: магазину нужно 50-100+ различных индивидуальных предметов – прилавки, стеллажи, центральные островные стенды, световые короба, зеркала примерочных, настенные полки… каждый со своим дизайном, количеством (иногда всего одна штука) и требованиями к материалам. Большинство поставщиков либо отказываются от таких сложных заказов, либо передают их младшим координаторам, которые упускают детали и задерживают сроки.',
+      brandStoryP3: 'Поэтому я основал <strong>杭州苟辉国际商贸有限公司</strong> – <strong>юридически зарегистрированную компанию одного лица (OPC)</strong>. Нет совета директоров. Нет команды продаж, подталкивающей квоты. Только я, блокнот с контактами поставщиков и простая вера: <em>сложный магазинный проект заслуживает одного ответственного человека, который понимает каждую деталь.</em>',
+      brandStoryP4: 'Я лично просматриваю дизайн вашего магазина и создаю разбивку затрат; подбираю каждый предмет к наиболее подходящей фабрике из моей сети из 10+ надежных поставщиков коммерческой мебели; контролирую качество, размеры, отделку – потому что раньше я сам занимался углублением процессов; координирую доставку, чтобы вам не приходилось общаться с пятью разными людьми.',
+      brandStoryP5: 'У меня нет огромной фабрики. Но у меня есть кое-что получше: прямой доступ к 10 специализированным фабрикам и личная мотивация сделать ваш проект правильно.',
+      brandStoryP6: 'Если вы владелец магазина или менеджер бренда, уставший от передачи между людьми, попробуйте меня. Одно письмо, один человек, одно решение.',
+      companyTitle: 'Компания и прозрачность',
+      companyName: 'Hangzhou Gouhui International Trade Co., Ltd.',
+      founderPhotoAlt: 'Чжоу Хуэй - Основатель',
+      businessLicenseCardTitle: 'Лицензия на ведение бизнеса',
+      founderPhotoCardTitle: 'Фото основателя',
+      officialBusinessLicenseText: 'Официальная лицензия на ведение бизнеса',
+      businessLicenseAlt: 'Лицензия на ведение бизнеса - Hangzhou Gouhui International Trade Co., Ltd.',
+      registeredOPC: '',
+      founder: '<strong>Основатель:</strong> Чжоу Хуэй',
+      paidUpCapital: '<strong>Оплаченный капитал:</strong> 100 000 юаней',
+      specialization: '<strong>Специализация:</strong> Координация проектов индивидуальной коммерческой мебели для розничных магазинов, брендовых магазинов и выставочных пространств.',
+      businessLicenseTitle: 'Публичная лицензия на ведение бизнеса',
+      registrationNo: '<strong>Регистрационный номер:</strong>',
+      verification: '<strong>Проверка:</strong> Вы можете проверить наш статус в Национальной системе кредитной информации Китая',
+      verificationLink: 'www.gsxt.gov.cn',
+      transparent: '✅ Полностью прозрачно – то, что вы видите, это то, кем мы являемся.',
+      whatWeDoTitle: 'Что мы делаем по-другому',
+      whatWeDo1: 'Одна точка контакта – основатель',
+      whatWeDo2: '10+ проверенных мебельных фабрик',
+      whatWeDo3: 'От начала до конца: обзор дизайна → расчет стоимости → закупка → контроль качества → доставка',
+      whatWeDo4: 'Нет скрытых фотографий команды, нет фальшивых заявлений "мы"',
+      ourPromise: 'Наше обещание: 50 или 500 индивидуальных предметов, я лично гарантирую, что каждый из них соответствует вашим спецификациям.',
+      howWeWorkTitle: 'Как мы работаем',
+      howWeWorkSubtitle: 'От плана вашего магазина до готовой установки',
+      step1Title: '📐 Поделитесь дизайном и потребностями вашего магазина',
+      step1Desc: 'Отправьте планы этажей, справочные фотографии или простой список необходимых предметов (прилавки, стеллажи, световые короба, зеркала и т.д.). Я помогу уточнить.',
+      step2Title: '💰 Подробная разбивка затрат',
+      step2Desc: 'Основываясь на моем отраслевом опыте (проектирование, расчет стоимости, закупка), я разбиваю каждый предмет: варианты материалов, ориентировочная цена за единицу, общая стоимость и срок выполнения.',
+      step3Title: '🏭 Подбор каждого предмета к лучшей фабрике',
+      step3Desc: 'Я работаю с 10+ специализированными поставщиками. Я назначаю каждый продукт фабрике, которая дает вам лучший баланс качества, цены и сроков доставки.',
+      step4Title: '🔍 Образцы и сопровождение производства',
+      step4Desc: 'Образцы организуются для ключевых предметов. Во время массового производства я лично проверяю размеры, отделку и детали сборки.',
+      step5Title: '✅ Контроль качества перед отправкой',
+      step5Desc: 'Прежде чем что-либо покинет фабрику, я проверяю представительную партию. Если что-то не соответствует спецификациям, я останавливаю процесс и исправляю.',
+      step6Title: '🚢 Координация доставки и послепродажное обслуживание',
+      step6Desc: 'Я организую морскую/воздушную/экспресс-доставку. Вы получаете одну сводку отслеживания, а не десять разных накладных. После доставки, если появляется какой-либо скрытый дефект, напишите мне – решение в течение 48 часов.',
+      responsibility: 'Один человек, полная ответственность. Никаких передач, никаких оправданий.',
+      founderNoteTitle: 'Слово от Чжоу Хуэя (Основателя)',
+      founderNoteP1: '"Когда вы пишете мне, вы общаетесь не с чат-ботом или системой поддержки. Вы общаетесь с человеком, который проектирует, рассчитывает стоимость и координирует весь ваш проект. Я отвечаю в течение 24 часов в рабочие дни – не потому что должен, а потому что так бы я хотел, чтобы относились ко мне.',
+      founderNoteP2: 'Я не прячусь за "командой", которой не существует. Моя компания мала по замыслу, поэтому я могу быстро двигаться, поддерживать справедливые цены и брать на себя полную ответственность за каждый заказ. Если что-то пойдет не так, я исправлю это – лично."',
+      founderName: '— Чжоу Хуэй',
+      founderTitle: '创始人，杭州苟辉国际商贸有限公司',
+      ctaTitle: 'Готовы оснастить свой магазин?',
+      ctaDescription: 'Отправьте мне свой дизайн или список требований – я отвечу в течение 24 часов с четким планом действий.',
+      getInTouch: 'Связаться →',
+      contactNote: '📧 Свяжитесь с нами через форму | WeChat / WhatsApp доступны по запросу'
     },
     productDetail: {
       backToProducts: '← Вернуться к продуктам',

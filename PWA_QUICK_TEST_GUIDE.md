@@ -98,7 +98,7 @@ navigator.serviceWorker.getRegistration()
 curl -I https://chat.fixr2026.com/sw.js
 
 # 查看 Nginx 日志
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 tail -f /var/log/nginx/error.log
 ```
 

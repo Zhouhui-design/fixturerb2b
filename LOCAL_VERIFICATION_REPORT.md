@@ -7,7 +7,7 @@
 
 ## DNS 解析
 - fixr2026.com: 2606:4700:3037::6815:2a37
-- chat.fixturerb2b.top: 139.59.108.156
+- chat.fixturerb2b.top: 167.99.134.217
 
 ## HTTP 状态
 - 主站: HTTP 200

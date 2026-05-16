@@ -2,7 +2,7 @@
 
 # 聊天系统移动端 UI 优化 - 部署脚本
 
-SERVER_IP="139.59.108.156"
+SERVER_IP="167.99.134.217"
 SERVER_USER="root"
 REMOTE_PATH="/var/www/chat-system"
 

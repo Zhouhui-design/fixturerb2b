@@ -70,7 +70,7 @@
 
 ```bash
 # SSH 登录服务器
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 安装 Redis
 sudo apt-get update
@@ -456,7 +456,7 @@ ab -n 1000 -c 10 http://localhost:3000/api/stats/dashboard?tenantId=fixturerb2b
 
 ```bash
 # 检查当前资源
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 free -h          # 内存使用情况
 df -h            # 磁盘使用情况
 top              # CPU 使用情况

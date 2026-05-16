@@ -1,9 +1,35 @@
 import { useState, useEffect, useRef } from 'react'
+import { Helmet } from 'react-helmet-async'
 import { RotateCw, ZoomIn, X } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 
 const AboutPage = () => {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
+
+  // Dynamic title and meta tags based on language
+  const pageTitle = language === 'ru' 
+    ? 'О нас - FixtureRB2B | Профессиональные торговые витрины'
+    : language === 'zh'
+    ? '关于我们 - FixtureRB2B | 专业商店展示解决方案'
+    : language === 'es'
+    ? 'Sobre Nosotros - FixtureRB2B | Soluciones Profesionales para Tiendas'
+    : language === 'fr'
+    ? 'À Propos - FixtureRB2B | Solutions Professionnelles pour Magasins'
+    : language === 'de'
+    ? 'Über Uns - FixtureRB2B | Professionelle Ladeneinrichtungen'
+    : language === 'ja'
+    ? '会社概要 - FixtureRB2B | プロフェッショナルな店舗ディスプレイ'
+    : language === 'ko'
+    ? '회사 소개 - FixtureRB2B | 전문 매장 디스플레이 솔루션'
+    : language === 'ar'
+    ? 'من نحن - FixtureRB2B | حلول عرض المتاجر الاحترافية'
+    : language === 'pt'
+    ? 'Sobre Nós - FixtureRB2B | Soluções Profissionais para Lojas'
+    : 'About Us - FixtureRB2B | Professional Store Fixtures & Display Solutions'
+
+  const pageDescription = language === 'ru'
+    ? 'FixtureRB2B - ваш надежный партнер по производству коммерческой мебели в Китае. От чертежа к реальности - индивидуальные решения для розничных магазинов.'
+    : 'FixtureRB2B - Your trusted Chinese manufacturing partner for commercial furniture. From blueprint to reality - custom solutions for retail stores.'
 
   // Image viewer state
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
@@ -60,7 +86,17 @@ const AboutPage = () => {
   }
 
   return (
-    <div className="min-h-screen">
+    <>
+      {/* SEO Meta Tags */}
+      <Helmet>
+        <title>{pageTitle}</title>
+        <meta name="description" content={pageDescription} />
+        <meta property="og:title" content={pageTitle} />
+        <meta property="og:description" content={pageDescription} />
+        {language === 'ru' && <link rel="canonical" href="https://fixr2026.com/ru/about" />}
+      </Helmet>
+      
+      <div className="min-h-screen">
       {/* Hero Section */}
       <div className="bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 py-20 border-b">
         <div className="container-custom text-center">
@@ -109,14 +145,14 @@ const AboutPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
             {/* Founder Photo Card */}
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
-              <h3 className="text-2xl font-bold mb-6 text-center">Founder Photo</h3>
+              <h3 className="text-2xl font-bold mb-6 text-center">{t.aboutPage?.founderPhotoCardTitle || 'Founder Photo'}</h3>
               <div 
                 className="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600 rounded-xl flex items-center justify-center mb-4 overflow-hidden relative group cursor-pointer"
                 onDoubleClick={() => handleDoubleClick('/images/founder-photo-1.jpg')}
               >
                 <img 
                   src="/images/founder-photo-1.jpg" 
-                  alt="Zhou Hui - Founder" 
+                  alt={t.aboutPage?.founderPhotoAlt || 'Zhou Hui - Founder'} 
                   className="w-full h-full object-cover transition-transform duration-300"
                   style={{ transform: `rotate(${imageRotation['/images/founder-photo-1.jpg'] || 0}deg)` }}
                   loading="lazy"
@@ -146,20 +182,20 @@ const AboutPage = () => {
                   </button>
                 </div>
               </div>
-              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">Zhou Hui - Founder</p>
-              <p className="text-center text-slate-500 dark:text-slate-400 text-sm mt-2">杭州苟辉国际商贸有限公司</p>
+              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">{t.aboutPage?.founderName || 'Zhou Hui - Founder'}</p>
+              <p className="text-center text-slate-500 dark:text-slate-400 text-sm mt-2">{t.aboutPage?.companyName || 'Hangzhou Gouhui International Trade Co., Ltd.'}</p>
             </div>
 
             {/* Business License Card */}
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
-              <h3 className="text-2xl font-bold mb-6 text-center">Business License</h3>
+              <h3 className="text-2xl font-bold mb-6 text-center">{t.aboutPage?.businessLicenseCardTitle || 'Business License'}</h3>
               <div 
                 className="aspect-[3/4] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600 rounded-xl flex items-center justify-center mb-4 overflow-hidden relative group cursor-pointer"
                 onDoubleClick={() => handleDoubleClick('/images/business-license.jpg')}
               >
                 <img 
                   src="/images/business-license.jpg" 
-                  alt="营业执照 - 杭州苟辉国际商贸有限公司" 
+                  alt={t.aboutPage?.businessLicenseAlt || 'Business License - Hangzhou Gouhui International Trade Co., Ltd.'} 
                   className="w-full h-full object-contain p-4 transition-transform duration-300"
                   style={{ transform: `rotate(${imageRotation['/images/business-license.jpg'] || 0}deg)` }}
                   loading="lazy"
@@ -189,7 +225,7 @@ const AboutPage = () => {
                   </button>
                 </div>
               </div>
-              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">Official Business License</p>
+              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">{t.aboutPage?.officialBusinessLicenseText || 'Official Business License'}</p>
               <p className="text-center text-slate-500 dark:text-slate-400 text-sm mt-2">Registration No.: 91330102MA7YAL1L8G</p>
             </div>
           </div>
@@ -198,7 +234,7 @@ const AboutPage = () => {
             {/* Company Info Card */}
             <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
               <div className="text-4xl mb-4">🏢</div>
-              <h3 className="text-xl font-bold mb-4">{t.aboutPage?.companyName || '杭州苟辉国际商贸有限公司'}</h3>
+              <h3 className="text-xl font-bold mb-4">{t.aboutPage?.companyName || 'Hangzhou Gouhui International Trade Co., Ltd.'}</h3>
               <div className="space-y-3 text-slate-600 dark:text-slate-300">
                 <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.registeredOPC || '<strong>Registered OPC</strong> (One Person Company) – fully compliant with Chinese law.' }} />
                 <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.founder || '<strong>Founder:</strong> Zhou Hui' }} />
@@ -318,7 +354,7 @@ const AboutPage = () => {
             </blockquote>
             <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
               <p className="font-bold text-lg text-slate-900 dark:text-white">{t.aboutPage?.founderName || '— Zhou Hui'}</p>
-              <p className="text-slate-600 dark:text-slate-400">{t.aboutPage?.founderTitle || '创始人，杭州苟辉国际商贸有限公司'}</p>
+              <p className="text-slate-600 dark:text-slate-400">{t.aboutPage?.founderTitle || 'Founder, Hangzhou Gouhui International Trade Co., Ltd.'}</p>
             </div>
           </div>
         </div>
@@ -392,6 +428,7 @@ const AboutPage = () => {
         </div>
       )}
     </div>
+    </>
   )
 }
 

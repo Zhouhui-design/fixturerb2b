@@ -12,7 +12,7 @@
 
 | 项目 | 状态 | 详情 |
 |------|------|------|
-| **服务器** | ✅ 运行中 | DigitalOcean Singapore (139.59.108.156) |
+| **服务器** | ✅ 运行中 | DigitalOcean Singapore (167.99.134.217) |
 | **Node.js 服务** | ✅ 运行中 | PM2 管理，运行 19+ 分钟 |
 | **MongoDB** | ✅ 已连接 | 数据库正常工作 |
 | **Nginx** | ✅ 配置完成 | 反向代理 + WebSocket 支持 |
@@ -40,7 +40,7 @@
 
 3. **直接 IP 访问**: 
    ```
-   http://139.59.108.156:3000
+   http://167.99.134.217:3000
    ```
    （用于测试，不建议生产使用）
 
@@ -170,7 +170,7 @@ function toggleChat() {
 ### 查看服务状态
 
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 查看所有服务
 pm2 status
@@ -285,7 +285,7 @@ pm2 list
 创建自动备份脚本：
 
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 创建备份目录
 mkdir -p /var/backups/mongodb
@@ -351,12 +351,12 @@ systemctl restart mongod
 
 ### SSH 登录
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 ```
 
 ### 访问地址
 - **生产环境**: https://chat.fixturerb2b.top
-- **测试环境**: http://139.59.108.156:3000
+- **测试环境**: http://167.99.134.217:3000
 
 ### 文档位置
 ```
@@ -439,7 +439,7 @@ ssh root@139.59.108.156
 ---
 
 **部署完成时间**: 2026-04-23 09:58 UTC  
-**服务器**: DigitalOcean Singapore (139.59.108.156)  
+**服务器**: DigitalOcean Singapore (167.99.134.217)  
 **应用**: Cross-Border Chat System v1.0.0  
 **SSL 证书**: Let's Encrypt (有效期至 2026-07-22)  
 

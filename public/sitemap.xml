@@ -1,70 +1,205 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <!-- Homepage -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <!-- Homepage with all language variants -->
   <url>
     <loc>https://fixr2026.com/</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://fixr2026.com/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://fixr2026.com/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="fr" href="https://fixr2026.com/?lang=fr" />
+    <xhtml:link rel="alternate" hreflang="de" href="https://fixr2026.com/?lang=de" />
+    <xhtml:link rel="alternate" hreflang="ja" href="https://fixr2026.com/?lang=ja" />
+    <xhtml:link rel="alternate" hreflang="ko" href="https://fixr2026.com/?lang=ko" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://fixr2026.com/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/?lang=ru" />
+    <xhtml:link rel="alternate" hreflang="ar" href="https://fixr2026.com/?lang=ar" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fixr2026.com/" />
   </url>
   
-  <!-- Products Page -->
+  <!-- Russian Homepage -->
+  <url>
+    <loc>https://fixr2026.com/ru</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fixr2026.com/" />
+  </url>
+  
+  <!-- Products Page with Russian variant -->
   <url>
     <loc>https://fixr2026.com/products</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fixr2026.com/products" />
   </url>
   
-  <!-- Individual Product Pages -->
+  <!-- Russian Products Page -->
   <url>
-    <loc>https://fixr2026.com/products/1</loc>
-    <lastmod>2026-05-04</lastmod>
+    <loc>https://fixr2026.com/ru/products</loc>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://fixr2026.com/products" />
+  </url>
+  
+  <!-- Individual Product Pages with Russian variants -->
+  <url>
+    <loc>https://fixr2026.com/products/1</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products/1" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products/1" />
+  </url>
+  <url>
+    <loc>https://fixr2026.com/ru/products/1</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products/1" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products/1" />
   </url>
   <url>
     <loc>https://fixr2026.com/products/2</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products/2" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products/2" />
+  </url>
+  <url>
+    <loc>https://fixr2026.com/ru/products/2</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products/2" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products/2" />
   </url>
   <url>
     <loc>https://fixr2026.com/products/3</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products/3" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products/3" />
+  </url>
+  <url>
+    <loc>https://fixr2026.com/ru/products/3</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/products/3" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/products/3" />
   </url>
   
-  <!-- Cases Page -->
+  <!-- Cases Page with Russian variant -->
   <url>
     <loc>https://fixr2026.com/cases</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/cases" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/cases" />
   </url>
   
-  <!-- Services Page -->
+  <!-- Russian Cases Page -->
+  <url>
+    <loc>https://fixr2026.com/ru/cases</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/cases" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/cases" />
+  </url>
+  
+  <!-- Services Page with Russian variant -->
   <url>
     <loc>https://fixr2026.com/services</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/services" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/services" />
   </url>
   
-  <!-- About Page -->
+  <!-- Russian Services Page -->
   <url>
-    <loc>https://fixr2026.com/about</loc>
-    <lastmod>2026-05-04</lastmod>
+    <loc>https://fixr2026.com/ru/services</loc>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/services" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/services" />
   </url>
   
-  <!-- Contact Page -->
+  <!-- About Page with Russian variant -->
+  <url>
+    <loc>https://fixr2026.com/about</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/about" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/about" />
+  </url>
+  
+  <!-- Russian About Page -->
+  <url>
+    <loc>https://fixr2026.com/ru/about</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/about" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/about" />
+  </url>
+  
+  <!-- Contact Page with Russian variant -->
   <url>
     <loc>https://fixr2026.com/contact</loc>
-    <lastmod>2026-05-04</lastmod>
+    <lastmod>2026-05-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/contact" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/contact" />
+  </url>
+  
+  <!-- Russian Contact Page -->
+  <url>
+    <loc>https://fixr2026.com/ru/contact</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/contact" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/contact" />
+  </url>
+  
+  <!-- Blog Page with Russian variant -->
+  <url>
+    <loc>https://fixr2026.com/blog</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/blog" />
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/blog" />
+  </url>
+  
+  <!-- Russian Blog Page -->
+  <url>
+    <loc>https://fixr2026.com/ru/blog</loc>
+    <lastmod>2026-05-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/blog" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/blog" />
   </url>
 </urlset>

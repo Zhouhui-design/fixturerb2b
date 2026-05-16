@@ -82,7 +82,7 @@ FROM_EMAIL=noreply@fixr2026.com
 
 1. **检查服务日志**
    ```bash
-   ssh root@139.59.108.156
+   ssh root@167.99.134.217
    pm2 logs chat-system --lines 50 | grep -i email
    ```
 

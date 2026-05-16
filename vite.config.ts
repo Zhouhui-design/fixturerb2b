@@ -55,6 +55,10 @@ export default defineConfig({
     reportCompressedSize: true,
     // Enable gzip compression size reporting
     cssMinify: true,
+    
+    // Additional Performance Optimizations
+    assetsInlineLimit: 4096, // Inline assets smaller than 4KB as base64
+    cssTarget: 'chrome61', // Optimize CSS for modern browsers
   },
   server: {
     port: 8090,

@@ -136,5 +136,5 @@ curl 'http://localhost:3000/api/user/conversations?userId=69f5de9b3f1076ffbb845d
 ---
 
 **修复完成时间**: 2026-05-03
-**服务器**: 139.59.108.156
+**服务器**: 167.99.134.217
 **部署地址**: https://chat.fixturerb2b.top

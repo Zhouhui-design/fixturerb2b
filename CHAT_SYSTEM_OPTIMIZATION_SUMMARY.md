@@ -221,7 +221,7 @@
 - PM2 进程管理
 
 ### 服务器
-- DigitalOcean VPS (139.59.108.156)
+- DigitalOcean VPS (167.99.134.217)
 - Ubuntu 24.04
 - Nginx 反向代理
 - SSL 证书 (Let's Encrypt)
@@ -253,13 +253,13 @@
 ### 快速部署
 ```bash
 # 1. 上传文件到服务器
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/
 
 # 2. 更新数据库
 mongosh fixturerb2b_chat --eval 'db.users.updateOne({username: "Admin"}, {$set: {username: "客服"}})'
 
 # 3. 重启服务
-ssh root@139.59.108.156 'systemctl reload nginx && pm2 restart chat-system'
+ssh root@167.99.134.217 'systemctl reload nginx && pm2 restart chat-system'
 ```
 
 ---
@@ -267,7 +267,7 @@ ssh root@139.59.108.156 'systemctl reload nginx && pm2 restart chat-system'
 ## 📞 联系信息
 
 - 域名: chat.fixr2026.com
-- 服务器: 139.59.108.156 (DigitalOcean)
+- 服务器: 167.99.134.217 (DigitalOcean)
 - 数据库: MongoDB (fixturerb2b_chat)
 - 进程管理: PM2 (chat-system)
 

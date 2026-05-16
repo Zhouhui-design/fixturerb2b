@@ -18,7 +18,8 @@ export const siteConfig = {
     tiktok: 'https://www.tiktok.com/@huizhou56',
     youtube: 'https://www.youtube.com/channel/UC6ZzR9Ch5O_hHnJ9epPtTaw',
     twitter: 'https://x.com/HuiZhou426236', // X (formerly Twitter)
-    instagram: '#',
+    instagram: 'https://www.instagram.com/sardenesy/',
+    facebook: 'https://www.facebook.com/profile.php?id=61589470804425',
     linkedin: '#'
   },
   images: {

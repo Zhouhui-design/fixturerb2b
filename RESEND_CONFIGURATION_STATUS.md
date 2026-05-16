@@ -109,7 +109,7 @@ curl --request POST \
 6. 更新服务器配置：
 
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 nano /var/www/chat-system/server/.env
 
 # 修改这一行：

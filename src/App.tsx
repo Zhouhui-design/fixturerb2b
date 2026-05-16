@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, useLocation, useParams } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
-import { LanguageProvider } from './contexts/LanguageContext'
+import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
@@ -26,9 +26,39 @@ import WhatsAppCallback from './components/WhatsAppCallback'
 import TrustBanner from './components/sections/TrustBanner'
 import MobileBottomNav from './components/MobileBottomNav'
 import GA4Tracker from './components/analytics/GA4Tracker'
+import { initAutoTracking } from './utils/yandexMetrica'
 
 function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean; handleLogin: () => void }) {
   const [showBanner, setShowBanner] = useState(true)
+  const location = useLocation()
+  const params = useParams()
+  const { language, setLanguage } = useLanguage()
+
+  // Set language based on URL prefix (e.g., /ru/ sets language to Russian)
+  useEffect(() => {
+    const pathParts = location.pathname.split('/').filter(Boolean)
+    if (pathParts.length > 0) {
+      const firstPart = pathParts[0]
+      const supportedLanguages = ['en', 'zh', 'es', 'fr', 'de', 'ja', 'ko', 'ar', 'pt', 'ru']
+      if (supportedLanguages.includes(firstPart) && firstPart !== language) {
+        setLanguage(firstPart as any)
+        console.log(`[i18n] Language set from URL: ${firstPart}`)
+      }
+    }
+  }, [location.pathname, setLanguage, language])
+
+  // Yandex Metrica SPA route tracking
+  useEffect(() => {
+    if (typeof window !== 'undefined' && (window as any).ym) {
+      (window as any).ym(109217630, 'hit', location.pathname + location.search)
+    }
+  }, [location])
+
+  // Initialize Yandex Metrica auto-tracking
+  useEffect(() => {
+    initAutoTracking()
+    console.log('[Yandex Metrica] Auto-tracking initialized')
+  }, [])
 
   useEffect(() => {
     const bannerClosed = localStorage.getItem('bannerClosed')
@@ -57,6 +87,7 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
       <Navbar />
       <main className="pt-0">
         <Routes>
+          {/* Main routes */}
           <Route path="/" element={<CasesPage />} />
           <Route path="/home" element={<HomePage />} />
           <Route path="/products" element={<ProductsPage />} />
@@ -71,6 +102,19 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
           <Route path="/blog/:id" element={<BlogDetailPage />} />
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
+          
+          {/* Russian language routes */}
+          <Route path="/ru" element={<CasesPage />} />
+          <Route path="/ru/home" element={<HomePage />} />
+          <Route path="/ru/products" element={<ProductsPage />} />
+          <Route path="/ru/products/:id" element={<ProductDetailPage />} />
+          <Route path="/ru/cases" element={<CasesPage />} />
+          <Route path="/ru/cases/:id" element={<CaseDetailPage />} />
+          <Route path="/ru/services" element={<ServicesPage />} />
+          <Route path="/ru/about" element={<AboutPage />} />
+          <Route path="/ru/contact" element={<ContactPage />} />
+          <Route path="/ru/blog" element={<BlogPage />} />
+          <Route path="/ru/blog/:id" element={<BlogDetailPage />} />
           {/* Admin routes with authentication */}
           <Route 
             path="/admin" 

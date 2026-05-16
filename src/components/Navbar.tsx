@@ -184,6 +184,7 @@ const Navbar = () => {
               { label: t.nav.solutions, path: '/services' },
               { label: t.nav.products, path: '/products' },
               { label: t.nav.cases, path: '/cases' },
+              { label: 'Blog', path: '/blog' },
               { label: t.nav.about, path: '/about' },
               { label: t.nav.contact, path: '/contact' }
             ].map((item) => (

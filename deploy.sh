@@ -6,7 +6,7 @@ set -e
 # User: root (SSH key authentication)
 
 # 配置
-SERVER="root@fixr2026.com"
+SERVER="${1:-root@fixr2026.com}"
 REMOTE_PATH="/var/www/fixr2026.com"
 BACKUP_PATH="/var/www/fixr2026.com_backup_$(date +%Y%m%d_%H%M%S)"
 

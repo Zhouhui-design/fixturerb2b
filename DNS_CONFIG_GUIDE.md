@@ -6,7 +6,7 @@
 
 ## 🎯 服务器信息
 
-- **服务器 IP**：`139.59.108.156`
+- **服务器 IP**：`167.99.134.217`
 - **聊天系统端口**：`3000`（通过 Nginx 代理到 80 端口）
 - **域名**：`chat.fixr2026.com`
 
@@ -40,7 +40,7 @@
 |------|-----|
 | **类型（Type）** | A |
 | **主机记录（Name/Host）** | chat |
-| **记录值（Value/Points to）** | 139.59.108.156 |
+| **记录值（Value/Points to）** | 167.99.134.217 |
 | **TTL** | 默认（通常是 3600 或自动） |
 
 **完整域名**：`chat.fixr2026.com`
@@ -71,7 +71,7 @@ ping chat.fixr2026.com
 2. 点击 "Networking" → "Domains"
 3. 点击 "Add Domain"
 4. 输入 `fixr2026.com`
-5. 选择服务器 `139.59.108.156`
+5. 选择服务器 `167.99.134.217`
 
 ### 步骤 2：修改 Name Server
 
@@ -91,18 +91,18 @@ ns3.digitalocean.com
 ```
 类型：A
 主机：@
-指向：139.59.108.156
+指向：167.99.134.217
 
 类型：A
 主机：www
-指向：139.59.108.156
+指向：167.99.134.217
 ```
 
 **聊天系统记录**：
 ```
 类型：A
 主机：chat
-指向：139.59.108.156
+指向：167.99.134.217
 ```
 
 ---
@@ -113,10 +113,10 @@ ns3.digitalocean.com
 
 ```bash
 # 复制 Nginx 配置
-scp nginx.conf root@139.59.108.156:/etc/nginx/sites-available/chat-system
+scp nginx.conf root@167.99.134.217:/etc/nginx/sites-available/chat-system
 
 # SSH 到服务器
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 启用配置
 ln -s /etc/nginx/sites-available/chat-system /etc/nginx/sites-enabled/
@@ -216,5 +216,5 @@ A: 检查 PM2 进程：`pm2 status`，查看日志：`pm2 logs chat-system`
 ---
 
 **创建时间**: 2026-04-23
-**服务器 IP**: 139.59.108.156
+**服务器 IP**: 167.99.134.217
 **域名**: chat.fixr2026.com

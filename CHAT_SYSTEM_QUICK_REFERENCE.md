@@ -28,7 +28,7 @@
 ### 服务器管理
 ```bash
 # SSH 登录
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 查看服务状态
 pm2 status
@@ -65,11 +65,11 @@ db.users.countDocuments({tenantId: 'fixturerb2b'})
 ```bash
 # 从本地同步到服务器
 cd /home/sardenesy/projects/chat-system
-scp client/* root@139.59.108.156:/usr/share/nginx/html/chat/
-scp -r server/* root@139.59.108.156:/var/www/chat-system/server/
+scp client/* root@167.99.134.217:/usr/share/nginx/html/chat/
+scp -r server/* root@167.99.134.217:/var/www/chat-system/server/
 
 # 重启服务
-ssh root@139.59.108.156 "pm2 restart chat-system"
+ssh root@167.99.134.217 "pm2 restart chat-system"
 ```
 
 ---
@@ -81,7 +81,7 @@ ssh root@139.59.108.156 "pm2 restart chat-system"
 需要在服务器上设置环境变量：
 
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 nano /var/www/chat-system/server/.env
 ```
 

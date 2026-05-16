@@ -112,7 +112,7 @@ class RealtimeCallTranslation {
      */
     async startTranslation() {
         try {
-            console.log('[RealtimeTranslation] Starting real-time translation...');
+            console.log('[RealtimeTranslation] Starting real-time translation with VAD...');
             
             // 检查浏览器支持
             if (!('SpeechRecognition' in window || 'webkitSpeechRecognition' in window)) {
@@ -142,7 +142,7 @@ class RealtimeCallTranslation {
                     }
                 }
                 
-                // 显示临时字幕
+                // 显示临时字幕（VAD：仅在有内容时显示）
                 if (interimTranscript) {
                     this.showSubtitle(interimTranscript, '', true);
                 }
@@ -155,21 +155,16 @@ class RealtimeCallTranslation {
             
             this.recognition.onerror = (event) => {
                 console.error('[RealtimeTranslation] Recognition error:', event.error);
-                if (event.error === 'no-speech') {
-                    // 没有检测到语音，忽略
-                    return;
-                }
+                if (event.error === 'no-speech') return; // 忽略无语音错误
                 window.toast?.error('语音识别错误: ' + event.error);
             };
             
             this.recognition.onend = () => {
-                // 如果仍在通话中，重新启动识别
+                // VAD 逻辑：如果仍在通话中且正在翻译，自动重启以捕捉下一段语音
                 if (this.isTranslating && this.callManager.isCallActive) {
                     try {
                         this.recognition.start();
-                    } catch (e) {
-                        // 忽略重复启动错误
-                    }
+                    } catch (e) { /* 忽略重复启动 */ }
                 }
             };
             
@@ -179,7 +174,7 @@ class RealtimeCallTranslation {
             
             // 更新UI
             this.updateTranslationUI(true);
-            window.toast?.success('实时翻译已开启');
+            window.toast?.success('✅ 实时翻译已开启 (双语字幕模式)');
             
         } catch (error) {
             console.error('[RealtimeTranslation] Start error:', error);

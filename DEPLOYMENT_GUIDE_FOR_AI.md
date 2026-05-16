@@ -11,7 +11,7 @@
 
 ### 服务器详情
 ```
-服务器 IP: 139.59.108.156
+服务器 IP: 167.99.134.217
 操作系统: Ubuntu 24.04
 SSH 用户: root
 SSH 端口: 22
@@ -37,10 +37,10 @@ SSH 端口: 22
 cd /home/sardenesy/projects/chat-system/client
 
 # 2. 上传前端文件到服务器
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/
 
 # 3. 验证文件已上传
-ssh root@139.59.108.156 'ls -lh /var/www/chat-system/client/'
+ssh root@167.99.134.217 'ls -lh /var/www/chat-system/client/'
 ```
 
 **注意事项**:
@@ -60,10 +60,10 @@ cd /home/sardenesy/projects/chat-system
 tar -czf chat-system.tar.gz --exclude='node_modules' --exclude='.git' .
 
 # 2. 上传到服务器
-scp chat-system.tar.gz root@139.59.108.156:/tmp/
+scp chat-system.tar.gz root@167.99.134.217:/tmp/
 
 # 3. SSH 登录服务器并解压
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 cd /var/www/
 tar -xzf /tmp/chat-system.tar.gz
 rm /tmp/chat-system.tar.gz
@@ -83,7 +83,7 @@ exit
 
 ```bash
 # 在服务器上执行
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 cd /var/www/chat-system
 git pull origin main
 npm install
@@ -106,20 +106,20 @@ ls -lh     # 查看文件
 ### 步骤 2: 上传文件到服务器
 ```bash
 # 上传所有前端文件
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/
 ```
 
 ### 步骤 3: 验证部署
 ```bash
 # 检查文件时间戳
-ssh root@139.59.108.156 'ls -lh /var/www/chat-system/client/'
+ssh root@167.99.134.217 'ls -lh /var/www/chat-system/client/'
 ```
 
 ### 步骤 4: 清除浏览器缓存
 在 index.html 中更新文件时间戳:
 ```bash
 # 在服务器上执行
-ssh root@139.59.108.156 '
+ssh root@167.99.134.217 '
 cd /var/www/chat-system/client
 timestamp=$(date +%s)
 sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html
@@ -129,7 +129,7 @@ sed -i "s/app.js?v=[0-9]*/app.js?v=$timestamp/" index.html
 
 ### 步骤 5: 重启服务 (如果修改了后端)
 ```bash
-ssh root@139.59.108.156 'pm2 restart chat-system'
+ssh root@167.99.134.217 'pm2 restart chat-system'
 ```
 
 ### 步骤 6: 测试验证
@@ -145,13 +145,13 @@ ssh root@139.59.108.156 'pm2 restart chat-system'
 ### 快速部署前端文件
 ```bash
 cd /home/sardenesy/projects/chat-system/client && \
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/ && \
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/ && \
 echo "✅ 部署完成!"
 ```
 
 ### 更新文件时间戳 (强制刷新缓存)
 ```bash
-ssh root@139.59.108.156 '
+ssh root@167.99.134.217 '
 cd /var/www/chat-system/client
 timestamp=$(date +%s)
 sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html
@@ -162,19 +162,19 @@ echo "✅ 缓存已更新: $timestamp"
 
 ### 重启后端服务
 ```bash
-ssh root@139.59.108.156 'pm2 restart chat-system && pm2 status'
+ssh root@167.99.134.217 'pm2 restart chat-system && pm2 status'
 ```
 
 ### 查看服务状态
 ```bash
 # 查看 PM2 状态
-ssh root@139.59.108.156 'pm2 status'
+ssh root@167.99.134.217 'pm2 status'
 
 # 查看实时日志
-ssh root@139.59.108.156 'pm2 logs chat-system --lines 50'
+ssh root@167.99.134.217 'pm2 logs chat-system --lines 50'
 
 # 查看 Nginx 状态
-ssh root@139.59.108.156 'systemctl status nginx'
+ssh root@167.99.134.217 'systemctl status nginx'
 ```
 
 ---
@@ -187,7 +187,7 @@ ssh root@139.59.108.156 'systemctl status nginx'
 # 解决方法: 确认 SSH 密钥已配置
 
 # 测试连接
-ssh -v root@139.59.108.156
+ssh -v root@167.99.134.217
 ```
 
 ### 问题 2: 文件上传后页面没变化
@@ -195,7 +195,7 @@ ssh -v root@139.59.108.156
 # 原因: 浏览器缓存
 # 解决方法: 更新文件时间戳
 
-ssh root@139.59.108.156 '
+ssh root@167.99.134.217 '
 cd /var/www/chat-system/client
 timestamp=$(date +%s)
 sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html
@@ -208,16 +208,16 @@ sed -i "s/app.js?v=[0-9]*/app.js?v=$timestamp/" index.html
 # 原因: Node.js 进程未重启
 # 解决方法: 重启 PM2 服务
 
-ssh root@139.59.108.156 'pm2 restart chat-system'
+ssh root@167.99.134.217 'pm2 restart chat-system'
 ```
 
 ### 问题 4: Nginx 配置错误
 ```bash
 # 检查配置语法
-ssh root@139.59.108.156 'nginx -t'
+ssh root@167.99.134.217 'nginx -t'
 
 # 重新加载 Nginx
-ssh root@139.59.108.156 'systemctl reload nginx'
+ssh root@167.99.134.217 'systemctl reload nginx'
 
 # 查看 Nginx 日志
 ssh root@139.108.156 'tail -f /var/log/nginx/error.log'
@@ -226,13 +226,13 @@ ssh root@139.108.156 'tail -f /var/log/nginx/error.log'
 ### 问题 5: MongoDB 数据库操作
 ```bash
 # 连接数据库
-ssh root@139.59.108.156 'mongosh fixturerb2b_chat'
+ssh root@167.99.134.217 'mongosh fixturerb2b_chat'
 
 # 查看用户列表
-ssh root@139.59.108.156 'mongosh fixturerb2b_chat --eval "db.users.find().pretty()"'
+ssh root@167.99.134.217 'mongosh fixturerb2b_chat --eval "db.users.find().pretty()"'
 
 # 更新用户名
-ssh root@139.59.108.156 'mongosh fixturerb2b_chat --eval "db.users.updateOne({username: \"Admin\"}, {$set: {username: \"客服\"}})"'
+ssh root@167.99.134.217 'mongosh fixturerb2b_chat --eval "db.users.updateOne({username: \"Admin\"}, {$set: {username: \"客服\"}})"'
 ```
 
 ---
@@ -274,13 +274,13 @@ ssh root@139.59.108.156 'mongosh fixturerb2b_chat --eval "db.users.updateOne({us
 ### 免密登录已配置
 ```bash
 # 直接连接,不需要密码
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 执行远程命令
-ssh root@139.59.108.156 '命令'
+ssh root@167.99.134.217 '命令'
 
 # 传输文件
-scp 本地文件 root@139.59.108.156:远程路径
+scp 本地文件 root@167.99.134.217:远程路径
 ```
 
 ### 如果提示需要密码
@@ -303,43 +303,43 @@ ssh-add ~/.ssh/id_ed25519
 ### PM2 进程管理
 ```bash
 # 查看所有进程
-ssh root@139.59.108.156 'pm2 list'
+ssh root@167.99.134.217 'pm2 list'
 
 # 启动服务
-ssh root@139.59.108.156 'pm2 start server/server.js --name chat-system'
+ssh root@167.99.134.217 'pm2 start server/server.js --name chat-system'
 
 # 停止服务
-ssh root@139.59.108.156 'pm2 stop chat-system'
+ssh root@167.99.134.217 'pm2 stop chat-system'
 
 # 重启服务
-ssh root@139.59.108.156 'pm2 restart chat-system'
+ssh root@167.99.134.217 'pm2 restart chat-system'
 
 # 删除服务
-ssh root@139.59.108.156 'pm2 delete chat-system'
+ssh root@167.99.134.217 'pm2 delete chat-system'
 
 # 查看日志
-ssh root@139.59.108.156 'pm2 logs chat-system'
+ssh root@167.99.134.217 'pm2 logs chat-system'
 
 # 监控
-ssh root@139.59.108.156 'pm2 monit'
+ssh root@167.99.134.217 'pm2 monit'
 ```
 
 ### Nginx 服务管理
 ```bash
 # 检查配置
-ssh root@139.59.108.156 'nginx -t'
+ssh root@167.99.134.217 'nginx -t'
 
 # 重新加载
-ssh root@139.59.108.156 'systemctl reload nginx'
+ssh root@167.99.134.217 'systemctl reload nginx'
 
 # 重启
-ssh root@139.59.108.156 'systemctl restart nginx'
+ssh root@167.99.134.217 'systemctl restart nginx'
 
 # 查看状态
-ssh root@139.59.108.156 'systemctl status nginx'
+ssh root@167.99.134.217 'systemctl status nginx'
 
 # 查看访问日志
-ssh root@139.59.108.156 'tail -f /var/log/nginx/access.log'
+ssh root@167.99.134.217 'tail -f /var/log/nginx/access.log'
 ```
 
 ---
@@ -388,7 +388,7 @@ ssh root@139.59.108.156 'tail -f /var/log/nginx/access.log'
 - client/app.js
 
 部署命令:
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/
 
 测试结果:
 ✅ 所有功能正常
@@ -413,11 +413,11 @@ cd /home/sardenesy/projects/chat-system/client
 
 # 2. 上传文件
 echo "📤 上传文件到服务器..."
-scp index.html style.css app.js root@139.59.108.156:/var/www/chat-system/client/
+scp index.html style.css app.js root@167.99.134.217:/var/www/chat-system/client/
 
 # 3. 更新时间戳
 echo "⏰ 更新文件时间戳..."
-ssh root@139.59.108.156 '
+ssh root@167.99.134.217 '
 cd /var/www/chat-system/client
 timestamp=$(date +%s)
 sed -i "s/style.css?v=[0-9]*/style.css?v=$timestamp/" index.html
@@ -426,7 +426,7 @@ sed -i "s/app.js?v=[0-9]*/app.js?v=$timestamp/" index.html
 
 # 4. 验证
 echo "✅ 验证部署..."
-ssh root@139.59.108.156 'ls -lh /var/www/chat-system/client/*.html /var/www/chat-system/client/*.css /var/www/chat-system/client/*.js'
+ssh root@167.99.134.217 'ls -lh /var/www/chat-system/client/*.html /var/www/chat-system/client/*.css /var/www/chat-system/client/*.js'
 
 echo "🎉 部署完成!"
 echo "📱 测试地址: https://chat.fixr2026.com/"
@@ -447,14 +447,14 @@ chmod +x deploy.sh
 ─────────────────────────────────────────────┐
 │          聊天系统部署速查卡                  │
 ├─────────────────────────────────────────────┤
-│ 服务器 IP: 139.59.108.156                   │
+│ 服务器 IP: 167.99.134.217                   │
 │ SSH 用户: root (免密)                       │
 │ 项目路径: /var/www/chat-system/             │
 │ 本地路径: /home/sardenesy/projects/         │
 │                                              │
 │ 快速部署:                                    │
 │ scp *.html *.css *.js \                      │
-│   root@139.59.108.156:                      │
+│   root@167.99.134.217:                      │
 │   /var/www/chat-system/client/              │
 │                                              │
 │ 更新缓存:                                    │
@@ -477,10 +477,10 @@ chmod +x deploy.sh
 
 如果部署遇到问题:
 
-1. **检查 SSH 连接**: `ssh root@139.59.108.156`
-2. **查看服务状态**: `ssh root@139.59.108.156 'pm2 status'`
-3. **查看日志**: `ssh root@139.59.108.156 'pm2 logs chat-system'`
-4. **检查 Nginx**: `ssh root@139.59.108.156 'nginx -t'`
+1. **检查 SSH 连接**: `ssh root@167.99.134.217`
+2. **查看服务状态**: `ssh root@167.99.134.217 'pm2 status'`
+3. **查看日志**: `ssh root@167.99.134.217 'pm2 logs chat-system'`
+4. **检查 Nginx**: `ssh root@167.99.134.217 'nginx -t'`
 
 ---
 

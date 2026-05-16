@@ -9,6 +9,10 @@ dist/
 .env.local
 .env.*.local
 
+# Service Account Keys
+google-service-account.json
+*.json.key
+
 # IDE
 .vscode/
 .idea/

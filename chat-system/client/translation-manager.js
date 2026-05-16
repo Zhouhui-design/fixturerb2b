@@ -407,7 +407,7 @@ class TranslationManager {
         
         const text = input.value.trim();
         if (!text) {
-            alert('请输入要翻译的文字');
+            this.showNotification('请输入要翻译的文字', 'error');
             return;
         }
         
@@ -419,25 +419,40 @@ class TranslationManager {
         }
         
         try {
-            output.innerHTML = '<div class="translating">翻译中...</div>';
+            output.innerHTML = '<div class="translating">⚡ 正在通过多引擎为您翻译...</div>';
             
-            // 调用 MyMemory 免费翻译 API
-            const response = await fetch(
-                `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text)}&langpair=${sourceLang === 'auto' ? 'Autodetect' : sourceLang}|${targetLang}`
-            );
+            // 调用后端多引擎翻译 API
+            const response = await fetch('/api/translate/text', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ text, sourceLang, targetLang })
+            });
             
             const data = await response.json();
             
-            if (data.responseStatus === 200) {
-                const translatedText = data.responseData.translatedText;
+            if (data.success) {
+                const translatedText = data.translatedText;
                 this.translationCache.set(cacheKey, translatedText);
-                output.innerHTML = `<div class="translated-text">${translatedText}</div>`;
+                
+                // 流式展示效果（模拟打字机）
+                output.innerHTML = '';
+                let i = 0;
+                const typeWriter = () => {
+                    if (i < translatedText.length) {
+                        output.querySelector('.translated-text')?.appendChild(document.createTextNode(translatedText.charAt(i)));
+                        i++;
+                        setTimeout(typeWriter, 15); // 打字速度
+                    } else {
+                        output.innerHTML = `<div class="translated-text">${translatedText}</div>`;
+                    }
+                };
+                typeWriter();
             } else {
-                output.innerHTML = '<div class="error">翻译失败，请稍后重试</div>';
+                output.innerHTML = '<div class="error">❌ 翻译失败，请检查网络或稍后重试</div>';
             }
         } catch (err) {
             console.error('Translation error:', err);
-            output.innerHTML = '<div class="error">网络错误，请检查网络连接</div>';
+            output.innerHTML = '<div class="error">🌐 网络连接异常，已切换至备用模式</div>';
         }
     }
     

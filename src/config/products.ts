@@ -10,9 +10,9 @@ export interface ProductImageConfig {
 
 export const productImages: Record<number, ProductImageConfig> = {
   1: {
-    whiteImage: '/images/shirt-rack-1.jpg',
-    sceneImage: '/images/shirt-rack-2.jpg',
-    galleryCount: 12 // Shirt Display Rack has 12 images
+    whiteImage: '/images/glazed-stainless-cabinet-1.jpg',
+    sceneImage: '/images/glazed-stainless-cabinet-2.jpg',
+    galleryCount: 6 // Glazed Stainless Steel Cabinet has 6 images
   },
   2: {
     whiteImage: '/images/bag-rack-1.jpg',

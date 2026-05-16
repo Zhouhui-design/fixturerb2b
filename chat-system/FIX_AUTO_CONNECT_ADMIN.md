@@ -56,23 +56,23 @@
 
 ```bash
 # 方式 1: 使用 scp 上传
-scp client/app.js root@139.59.108.156:/var/www/chat-system/client/
-scp client/index.html root@139.59.108.156:/var/www/chat-system/client/
-scp client/sw.js root@139.59.108.156:/var/www/chat-system/client/
-scp server/models/User.js root@139.59.108.156:/var/www/chat-system/server/models/
-scp server/routes/auth.js root@139.59.108.156:/var/www/chat-system/server/routes/
+scp client/app.js root@167.99.134.217:/var/www/chat-system/client/
+scp client/index.html root@167.99.134.217:/var/www/chat-system/client/
+scp client/sw.js root@167.99.134.217:/var/www/chat-system/client/
+scp server/models/User.js root@167.99.134.217:/var/www/chat-system/server/models/
+scp server/routes/auth.js root@167.99.134.217:/var/www/chat-system/server/routes/
 
 # 方式 2: 重新打包上传
 cd /home/sardenesy/projects/chat-system
 tar -czf chat-system-fix-v3.tar.gz client/ server/
-scp chat-system-fix-v3.tar.gz root@139.59.108.156:/tmp/
-ssh root@139.59.108.156 "cd /var/www/chat-system && tar -xzf /tmp/chat-system-fix-v3.tar.gz"
+scp chat-system-fix-v3.tar.gz root@167.99.134.217:/tmp/
+ssh root@167.99.134.217 "cd /var/www/chat-system && tar -xzf /tmp/chat-system-fix-v3.tar.gz"
 ```
 
 ### 2. 重启后端服务
 
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 cd /var/www/chat-system/server
 pm2 restart chat-server
 # 或者

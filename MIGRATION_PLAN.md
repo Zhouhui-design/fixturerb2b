@@ -1,7 +1,7 @@
 #  项目迁移方案
 
 > 目标：将所有项目从旧服务器迁移到新服务器
-> 旧服务器: 139.59.108.156 (DigitalOcean)
+> 旧服务器: 167.99.134.217 (DigitalOcean)
 > 新服务器: 167.99.134.217 (DigitalOcean)
 
 ---
@@ -28,7 +28,7 @@
 
 ---
 
-## 📊 旧服务器状态 (139.59.108.156)
+## 📊 旧服务器状态 (167.99.134.217)
 
 ### 已部署项目
 1. ✅ Chat System (聊天系统)
@@ -94,8 +94,8 @@ mkdir -p /var/www/chinahuib2b.top
 
 #### 1. 备份旧服务器数据
 ```bash
-# 在旧服务器 (139.59.108.156) 执行
-ssh root@139.59.108.156
+# 在旧服务器 (167.99.134.217) 执行
+ssh root@167.99.134.217
 
 # 备份 MongoDB 数据
 mongodump --db fixturerb2b_chat --out /tmp/mongodb-backup
@@ -106,8 +106,8 @@ tar -czf /tmp/chat-system-backup.tar.gz --exclude='node_modules' .
 
 # 导出备份文件
 exit
-scp root@139.59.108.156:/tmp/mongodb-backup.tar.gz /tmp/
-scp root@139.59.108.156:/tmp/chat-system-backup.tar.gz /tmp/
+scp root@167.99.134.217:/tmp/mongodb-backup.tar.gz /tmp/
+scp root@167.99.134.217:/tmp/chat-system-backup.tar.gz /tmp/
 ```
 
 #### 2. 迁移到新服务器
@@ -300,7 +300,7 @@ certbot --nginx -d chinahuib2b.top
 
 #### 确认新服务器运行正常后
 ```bash
-# 在旧服务器 (139.59.108.156) 执行
+# 在旧服务器 (167.99.134.217) 执行
 pm2 stop all
 pm2 delete all
 
@@ -450,9 +450,9 @@ certbot --nginx -d chinahuib2b.top -d www.chinahuib2b.top
 
 | 域名 | 当前 IP | 新 IP |
 |------|---------|-------|
-| fixr2026.com | 139.59.108.156 | 167.99.134.217 |
-| chat.fixturerb2b.top | 139.59.108.156 | 167.99.134.217 |
-| chinahuib2b.top | 139.59.108.156 | 167.99.134.217 |
+| fixr2026.com | 167.99.134.217 | 167.99.134.217 |
+| chat.fixturerb2b.top | 167.99.134.217 | 167.99.134.217 |
+| chinahuib2b.top | 167.99.134.217 | 167.99.134.217 |
 
 ### 6. 测试验证
 

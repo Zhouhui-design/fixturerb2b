@@ -9,7 +9,7 @@
 ## 📊 部署信息
 
 ### 服务器信息
-- **服务器 IP**: 139.59.108.156
+- **服务器 IP**: 167.99.134.217
 - **位置**: DigitalOcean Singapore
 - **操作系统**: Ubuntu
 - **域名**: fixturerb2b.top
@@ -21,7 +21,7 @@
 - ✅ **防火墙**: 已配置 (端口 80, 443, 22)
 
 ### 访问地址
-- **当前可用**: http://139.59.108.156:3000
+- **当前可用**: http://167.99.134.217:3000
 - **目标域名**: http://chat.fixturerb2b.top (需要 DNS 配置)
 - **HTTPS**: 待配置 SSL 证书
 
@@ -38,7 +38,7 @@
 ```
 类型: A
 名称: chat
-值/目标: 139.59.108.156
+值/目标: 167.99.134.217
 TTL: 3600 (或默认)
 ```
 
@@ -47,7 +47,7 @@ TTL: 3600 (或默认)
 **验证 DNS 是否生效：**
 ```bash
 ping chat.fixturerb2b.top
-# 应该返回 139.59.108.156
+# 应该返回 167.99.134.217
 ```
 
 ---
@@ -57,7 +57,7 @@ ping chat.fixturerb2b.top
 DNS 生效后，运行以下命令启用 HTTPS：
 
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 安装 Certbot
 apt-get install -y certbot python3-certbot-nginx
@@ -77,7 +77,7 @@ certbot --nginx -d chat.fixturerb2b.top
 
 #### 方法 1: 直接访问（当前可用）
 ```
-http://139.59.108.156:3000
+http://167.99.134.217:3000
 ```
 
 #### 方法 2: 通过域名（DNS 生效后）
@@ -156,7 +156,7 @@ function toggleChat() {
 
 ### 查看服务状态
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 查看 PM2 状态
 pm2 status
@@ -254,7 +254,7 @@ pm2 list
 创建备份脚本：
 
 ```bash
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 cat > /usr/local/bin/backup-chat-db.sh << 'EOF'
 #!/bin/bash
@@ -321,7 +321,7 @@ tail -f /var/log/mongodb/mongod.log
 
 ```bash
 # SSH 登录
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 
 # 查看服务状态
 pm2 status
@@ -365,7 +365,7 @@ nginx -t
 - [x] 启动 Node.js 服务 (PM2)
 - [x] 配置 Nginx 反向代理
 - [x] 配置防火墙
-- [ ] 配置 DNS 记录 (chat.fixturerb2b.top → 139.59.108.156)
+- [ ] 配置 DNS 记录 (chat.fixturerb2b.top → 167.99.134.217)
 - [ ] 等待 DNS 生效
 - [ ] 配置 SSL 证书 (Let's Encrypt)
 - [ ] 测试所有功能
@@ -414,7 +414,7 @@ nginx -t
 **预计总耗时**: 2-3 小时（包括 DNS 传播时间）
 
 **立即可以做的**:
-1. 访问 http://139.59.108.156:3000 测试功能
+1. 访问 http://167.99.134.217:3000 测试功能
 2. 配置 DNS 记录
 3. 等待 DNS 生效后配置 SSL
 4. 集成到您的网站
@@ -424,5 +424,5 @@ nginx -t
 ---
 
 **部署时间**: 2026-04-23  
-**服务器**: DigitalOcean Singapore (139.59.108.156)  
+**服务器**: DigitalOcean Singapore (167.99.134.217)  
 **应用**: Cross-Border Chat System v1.0.0

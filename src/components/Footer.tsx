@@ -18,6 +18,13 @@ const YouTubeIcon = ({ className }: { className?: string }) => (
   </svg>
 )
 
+// Facebook icon component
+const FacebookIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className || "w-5 h-5"} fill="currentColor">
+    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+  </svg>
+)
+
 // Custom icons for chat platforms
 const LarkIcon = () => (
   <svg viewBox="0 0 24 24" className="w-5 h-5" fill="currentColor">
@@ -42,6 +49,7 @@ const Footer = () => {
     { label: t.nav.solutions, path: '/services' },
     { label: t.nav.products, path: '/products' },
     { label: t.nav.cases, path: '/cases' },
+    { label: 'Blog', path: '/blog' },
     { label: t.nav.about, path: '/about' },
     { label: t.nav.contact, path: '/contact' }
   ]
@@ -62,9 +70,10 @@ const Footer = () => {
               {[
                 { icon: TikTokIcon, href: siteConfig.social.tiktok, label: 'TikTok' },
                 { icon: YouTubeIcon, href: siteConfig.social.youtube, label: 'YouTube' },
-                { icon: Twitter, href: siteConfig.social.twitter, label: 'X (Twitter)' }
-                // Instagram and LinkedIn hidden due to account restrictions
-                // { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
+                { icon: Twitter, href: siteConfig.social.twitter, label: 'X (Twitter)' },
+                { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
+                { icon: FacebookIcon, href: siteConfig.social.facebook, label: 'Facebook' }
+                // LinkedIn hidden due to account restrictions
                 // { icon: Linkedin, href: siteConfig.social.linkedin, label: 'LinkedIn' }
               ].map((social) => (
                 <a
@@ -183,13 +192,28 @@ const Footer = () => {
             <p className="text-white/50 text-sm">
               © 2026 FixtureRB2B. All rights reserved.
             </p>
-            <div className="flex space-x-6">
-              <button onClick={() => navigate('/privacy')} className="text-white/50 hover:text-white/80 text-sm transition-colors hover:underline">
-                {t.footer.privacyPolicy}
-              </button>
-              <button onClick={() => navigate('/terms')} className="text-white/50 hover:text-white/80 text-sm transition-colors hover:underline">
-                {t.footer.termsOfService}
-              </button>
+            <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6">
+              <div className="flex space-x-6">
+                <button onClick={() => navigate('/privacy')} className="text-white/50 hover:text-white/80 text-sm transition-colors hover:underline">
+                  {t.footer.privacyPolicy}
+                </button>
+                <button onClick={() => navigate('/terms')} className="text-white/50 hover:text-white/80 text-sm transition-colors hover:underline">
+                  {t.footer.termsOfService}
+                </button>
+              </div>
+              {/* Friend Links */}
+              <div className="flex items-center space-x-2 text-white/50 text-sm">
+                <span>友情链接:</span>
+                <a 
+                  href="https://www.chinahuib2b.top" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="hover:text-wood transition-colors duration-200 hover:underline"
+                  title="China Hui B2B - Professional Trade Show Platform"
+                >
+                  China Hui B2B
+                </a>
+              </div>
             </div>
           </div>
         </div>

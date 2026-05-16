@@ -270,7 +270,7 @@ npm install redis ioredis
 #### Redis 缓存
 ```bash
 # 预计时间：1天
-ssh root@139.59.108.156
+ssh root@167.99.134.217
 sudo apt-get install redis-server
 cd /var/www/chat-system/server
 npm install redis ioredis
