@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { BrowserRouter as Router, Routes, Route, useLocation, useParams } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
+import LanguageSwitcher from './components/LanguageSwitcher'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import HomePage from './pages/HomePage'
@@ -19,6 +20,7 @@ import BlogPage from './pages/BlogPage'
 import BlogDetailPage from './pages/BlogDetailPage'
 import TermsPage from './pages/TermsPage'
 import PrivacyPage from './pages/PrivacyPage'
+import NotFoundPage from './pages/NotFoundPage'
 import ChatWidget from './components/ChatWidget'
 import SalesmartlyChat from './components/SalesmartlyChat'
 import TidioChat from './components/TidioChat'
@@ -126,6 +128,8 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
               )
             } 
           />
+          {/* Catch-all 404 route */}
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
       <Footer />
@@ -158,13 +162,16 @@ function App() {
   }
 
   return (
-    <HelmetProvider>
-      <Router>
-        <LanguageProvider>
-          <AppContent isAuthenticated={isAuthenticated} handleLogin={handleLogin} />
-        </LanguageProvider>
-      </Router>
-    </HelmetProvider>
+    <>
+      <LanguageSwitcher />
+      <HelmetProvider>
+        <Router>
+          <LanguageProvider>
+            <AppContent isAuthenticated={isAuthenticated} handleLogin={handleLogin} />
+          </LanguageProvider>
+        </Router>
+      </HelmetProvider>
+    </>
   )
 }
 

@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom'
 import { useLanguage } from '../contexts/LanguageContext'
+import PageMeta from '../components/seo/PageMeta'
 
 const ServicesPage = () => {
   const navigate = useNavigate()
@@ -30,6 +31,7 @@ const ServicesPage = () => {
 
   return (
     <div className="min-h-screen">
+      <PageMeta page="services" />
       {/* Page Header */}
       <div className="bg-charcoal text-white py-20">
         <div className="container-custom text-center">

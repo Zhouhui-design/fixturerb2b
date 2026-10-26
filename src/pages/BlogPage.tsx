@@ -1,20 +1,22 @@
 import { useNavigate } from 'react-router-dom'
 import { Calendar, User, Clock, ArrowRight } from 'lucide-react'
 import { blogPosts } from '../data/blogPosts'
+import PageMeta from '../components/seo/PageMeta'
 
 const BlogPage = () => {
   const navigate = useNavigate()
 
   return (
     <div className="min-h-screen bg-stone-50 pt-24 pb-16">
+      <PageMeta page="blog" />
       <div className="container-custom">
         {/* Header */}
         <div className="text-center mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-charcoal mb-4">
-            FixtureRB2B Insights
+            Huihuan Insights
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Expert advice on furniture selection, industry trends, and interior design inspiration for your retail space.
+            Expert advice on platform selection, unmanned systems trends and deployment insight for agriculture, logistics, firefighting and security.
           </p>
         </div>
 

@@ -1,24 +1,28 @@
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 import { Calendar, User, Clock, ArrowLeft, Share2 } from 'lucide-react'
 import { blogPosts } from '../data/blogPosts'
+import PageMeta from '../components/seo/PageMeta'
 
 const BlogDetailPage = () => {
-  const { slug } = useParams()
+  const { id } = useParams()
   const navigate = useNavigate()
   
-  const post = blogPosts.find(p => p.slug === slug)
+  // Match by slug (canonical) or numeric id
+  const post = blogPosts.find(p => p.slug === id || p.id === id)
 
   if (!post) {
     return (
       <div className="min-h-screen bg-stone-50 pt-32 pb-16 flex items-center justify-center">
+        <PageMeta page="not-found" noindex />
         <div className="text-center">
+          <h1 className="text-6xl font-bold text-gray-300 mb-4">404</h1>
           <h2 className="text-2xl font-bold text-charcoal mb-4">Article not found</h2>
-          <button 
-            onClick={() => navigate('/blog')}
+          <Link 
+            to="/blog"
             className="text-wood hover:underline"
           >
             Back to Blog
-          </button>
+          </Link>
         </div>
       </div>
     )

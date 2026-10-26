@@ -4,6 +4,7 @@ import { siteConfig } from '../config/site'
 import { useLanguage } from '../contexts/LanguageContext'
 import { openLarkChat } from '../utils/larkHelper'
 import { submitContactForm } from '../services/contactService'
+import PageMeta from '../components/seo/PageMeta'
 
 const ContactPage = () => {
   const { t } = useLanguage()
@@ -71,6 +72,7 @@ const ContactPage = () => {
 
   return (
     <div className="min-h-screen py-20">
+      <PageMeta page="contact" />
       <div className="container-custom">
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-bold mb-4">{t.contact.title}</h1>

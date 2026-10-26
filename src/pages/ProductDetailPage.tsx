@@ -1,10 +1,11 @@
 import { useState } from 'react'
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, Link } from 'react-router-dom'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import QuoteRequest from '../components/QuoteRequest'
 import SchemaMarkup from '../components/SchemaMarkup'
-import { getProductGallery } from '../config/products'
+import { getProductGallery, productImages } from '../config/products'
+import PageMeta from '../components/seo/PageMeta'
 
 const ProductDetailPage = () => {
   const { id } = useParams()
@@ -16,11 +17,42 @@ const ProductDetailPage = () => {
   // Get product info
   const productIndex = parseInt(id || '1') - 1
   const product = t.products.items[productIndex]
-  const productName = product?.name || 'Product Inquiry'
-  const productDescription = product?.description || 'Professional display fixture for retail environments.'
+
+  // 404: product ID out of range or not configured
+  const productIdNum = parseInt(id || '0')
+  const isValidProduct =
+    Number.isFinite(productIdNum) &&
+    productIdNum >= 1 &&
+    productIdNum <= t.products.items.length &&
+    Boolean(product) &&
+    Boolean(productImages[productIdNum])
+
+  if (!isValidProduct) {
+    return (
+      <div className="min-h-screen py-20">
+        <PageMeta page="not-found" noindex />
+        <div className="container-custom text-center py-20">
+          <h1 className="text-6xl font-bold text-gray-300 mb-4">404</h1>
+          <h2 className="text-2xl font-semibold mb-4">Product Not Found</h2>
+          <p className="text-muted-foreground mb-8">
+            The product you are looking for does not exist.
+          </p>
+          <Link
+            to="/products"
+            className="px-6 py-3 bg-wood text-white rounded-md font-medium hover:bg-wood-light transition-colors"
+          >
+            {t.productDetail.backToProducts}
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  const productName = product.name
+  const productDescription = product.description || t.productDetail.description
 
   // Get image gallery using configuration
-  const productId = parseInt(id || '1')
+  const productId = productIdNum
   const images = getProductGallery(productId)
 
   // Product schema data
@@ -36,6 +68,7 @@ const ProductDetailPage = () => {
 
   return (
     <div className="min-h-screen py-20">
+      <PageMeta page="products" title={`${productName} | Huihuan International`} description={productDescription} canonicalPath={`/products/${productId}`} image={`https://fixr2026.com${images[0]}`} />
       {/* Product Schema Markup */}
       <SchemaMarkup type="product" data={productSchemaData} />
       
@@ -58,7 +91,7 @@ const ProductDetailPage = () => {
                 className="w-full rounded-lg"
               />
             ) : (
-              // Carousel for Shirt Display Rack
+              // Carousel for products with multiple images
               <div className="relative">
                 {/* Main Image */}
                 <div className="relative aspect-square bg-gray-50 rounded-lg overflow-hidden">
@@ -118,36 +151,22 @@ const ProductDetailPage = () => {
           {/* Product Info */}
           <div>
             <h1 className="text-3xl font-bold mb-4">{product?.name || 'Product'}</h1>
-            
-            {/* Custom descriptions for specific products */}
-            {parseInt(id || '1') === 1 ? (
-              <p className="text-muted-foreground mb-6 text-lg">
-                {t.productDetail?.shirtRackDescription || 'Customizable'}
-              </p>
-            ) : parseInt(id || '1') === 2 ? (
-              <p className="text-muted-foreground mb-6 text-lg">
-                {t.productDetail?.bagRackDescription || 'Customizable with logo options'}
-              </p>
-            ) : (
-              <p className="text-muted-foreground mb-6">
-                {t.productDetail.description}
-              </p>
-            )}
 
-            {/* Specifications - Only show for products other than 1 and 2 */}
-            {parseInt(id || '1') !== 1 && parseInt(id || '1') !== 2 && (
-              <div className="space-y-4 mb-8">
-                <div>
-                  <h3 className="font-semibold mb-2">{t.productDetail.specifications}</h3>
-                  <ul className="text-sm text-muted-foreground space-y-1">
-                    <li>• {t.productDetail.material}: {product?.specs?.split(' / ')[0] || 'Premium steel and wood'}</li>
-                    <li>• {t.productDetail.loadCapacity}: {product?.specs?.split('/ ').pop() || 'Up to 200kg'}</li>
-                    <li>• {t.productDetail.customizableSizes}</li>
-                    <li>• {t.productDetail.easyAssembly}</li>
-                  </ul>
-                </div>
+            <p className="text-muted-foreground mb-6 text-lg">
+              {productDescription}
+            </p>
+
+            {/* Specifications */}
+            <div className="space-y-4 mb-8">
+              <div>
+                <h3 className="font-semibold mb-2">{t.productDetail.specifications}</h3>
+                <ul className="text-sm text-muted-foreground space-y-1">
+                  {(product?.specs?.split(' / ') || []).map((spec, index) => (
+                    <li key={index}>• {spec}</li>
+                  ))}
+                </ul>
               </div>
-            )}
+            </div>
 
             <div className="space-y-4">
               <button

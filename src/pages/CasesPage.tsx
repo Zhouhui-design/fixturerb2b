@@ -1,11 +1,13 @@
 import CasesSection from '../components/sections/CasesSection'
 import { useLanguage } from '../contexts/LanguageContext'
+import PageMeta from '../components/seo/PageMeta'
 
 const CasesPage = () => {
   const { t } = useLanguage()
 
   return (
     <div className="min-h-screen">
+      <PageMeta page="cases" />
       {/* Page Header */}
       <div className="bg-charcoal text-white py-20">
         <div className="container-custom text-center">

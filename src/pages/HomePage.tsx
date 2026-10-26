@@ -8,10 +8,12 @@ import TestimonialsSection from '../components/sections/TestimonialsSection'
 import CTASection from '../components/sections/CTASection'
 import SchemaMarkup from '../components/SchemaMarkup'
 import { LocalBusinessSchema, EnhancedOrganizationSchema, HreflangTags } from '../components/seo/EnhancedSchema'
+import PageMeta from '../components/seo/PageMeta'
 
 const HomePage = () => {
   return (
     <>
+      <PageMeta page="home" />
       {/* Schema Markup for SEO */}
       <HreflangTags />
       <SchemaMarkup type="organization" />

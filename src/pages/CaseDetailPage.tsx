@@ -1,8 +1,9 @@
-import { useNavigate, useParams } from 'react-router-dom'
+import { useNavigate, useParams, Link } from 'react-router-dom'
 import { useState, useEffect, useRef } from 'react'
 import { getCaseStudy } from '../config/cases'
 import { useLanguage } from '../contexts/LanguageContext'
 import { RotateCw, ZoomIn, X } from 'lucide-react'
+import PageMeta from '../components/seo/PageMeta'
 
 const CaseDetailPage = () => {
   const navigate = useNavigate()
@@ -10,12 +11,33 @@ const CaseDetailPage = () => {
   const { t } = useLanguage()
 
   // Get case study from configuration
-  const caseId = parseInt(id || '1')
-  const caseStudy = getCaseStudy(caseId)
-  
-  // Fallback to first case if not found
-  const images = caseStudy?.galleryImages || []
-  const caseName = caseStudy?.name || 'Case Study'
+  const caseId = parseInt(id || '0')
+  const caseStudy = Number.isFinite(caseId) ? getCaseStudy(caseId) : undefined
+
+  // 404: case study does not exist
+  if (!caseStudy) {
+    return (
+      <div className="min-h-screen py-20">
+        <PageMeta page="not-found" noindex />
+        <div className="container-custom text-center py-20">
+          <h1 className="text-6xl font-bold text-gray-300 mb-4">404</h1>
+          <h2 className="text-2xl font-semibold mb-4">Case Study Not Found</h2>
+          <p className="text-muted-foreground mb-8">
+            The case study you are looking for does not exist.
+          </p>
+          <Link
+            to="/cases"
+            className="px-6 py-3 bg-wood text-white rounded-md font-medium hover:bg-wood-light transition-colors"
+          >
+            {t.caseDetail?.backToCases || 'Back to Cases'}
+          </Link>
+        </div>
+      </div>
+    )
+  }
+
+  const images = caseStudy.galleryImages || []
+  const caseName = caseStudy.name || 'Case Study'
 
   // Image viewer state
   const [selectedImage, setSelectedImage] = useState<string | null>(null)

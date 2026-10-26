@@ -1,35 +1,37 @@
 import { useState, useEffect, useRef } from 'react'
 import { Helmet } from 'react-helmet-async'
-import { RotateCw, ZoomIn, X } from 'lucide-react'
+import { RotateCw, X, Compass, Factory, Handshake, ShieldCheck, Ship, Linkedin, Mail, MessageCircle, Send, Globe } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import PageMeta from '../components/seo/PageMeta'
 
 const AboutPage = () => {
   const { t, language } = useLanguage()
+  const a = t.aboutPage
 
   // Dynamic title and meta tags based on language
-  const pageTitle = language === 'ru' 
-    ? 'О нас - FixtureRB2B | Профессиональные торговые витрины'
+  const pageTitle = language === 'ru'
+    ? 'О нас - Huihuan International | Глобальный сорсинг и подбор поставщиков в Китае'
     : language === 'zh'
-    ? '关于我们 - FixtureRB2B | 专业商店展示解决方案'
+    ? '关于我们 - 绘寰国际 | 一站式全球采购与供应链匹配'
     : language === 'es'
-    ? 'Sobre Nosotros - FixtureRB2B | Soluciones Profesionales para Tiendas'
+    ? 'Sobre Nosotros - Huihuan International | Abastecimiento Global y Cadena de Suministro'
     : language === 'fr'
-    ? 'À Propos - FixtureRB2B | Solutions Professionnelles pour Magasins'
+    ? 'À Propos - Huihuan International | Sourcing Mondial et Chaîne d’Approvisionnement'
     : language === 'de'
-    ? 'Über Uns - FixtureRB2B | Professionelle Ladeneinrichtungen'
+    ? 'Über Uns - Huihuan International | Global Sourcing und Lieferkettenvermittlung'
     : language === 'ja'
-    ? '会社概要 - FixtureRB2B | プロフェッショナルな店舗ディスプレイ'
+    ? '会社概要 - Huihuan International | グローバルソーシング・サプライチェーンマッチング'
     : language === 'ko'
-    ? '회사 소개 - FixtureRB2B | 전문 매장 디스플레이 솔루션'
+    ? '회사 소개 - Huihuan International | 글로벌 소싱 및 공급망 매칭'
     : language === 'ar'
-    ? 'من نحن - FixtureRB2B | حلول عرض المتاجر الاحترافية'
+    ? 'من نحن - Huihuan International | التوريد العالمي وإدارة سلاسل الإمداد'
     : language === 'pt'
-    ? 'Sobre Nós - FixtureRB2B | Soluções Profissionais para Lojas'
-    : 'About Us - FixtureRB2B | Professional Store Fixtures & Display Solutions'
+    ? 'Sobre Nós - Huihuan International | Sourcing Global e Cadeia de Suprimentos'
+    : 'About Us - Huihuan International | One-Stop Global Sourcing & Supply Chain Matching'
 
   const pageDescription = language === 'ru'
-    ? 'FixtureRB2B - ваш надежный партнер по производству коммерческой мебели в Китае. От чертежа к реальности - индивидуальные решения для розничных магазинов.'
-    : 'FixtureRB2B - Your trusted Chinese manufacturing partner for commercial furniture. From blueprint to reality - custom solutions for retail stores.'
+    ? 'Huihuan International (Тайчжоу) — глобальный сорсинг и подбор проверенных поставщиков в Китае, включая линейку БПЛА Likiu. Аудит заводов, контроль качества, прозрачные сделки.'
+    : 'Huihuan International (Taizhou Huihuan International Trading Co., Ltd.) — one-stop global sourcing and supply chain matching, including the Likiu UAV, UGV and counter-UAV product line. Factory audits, QC, transparent direct-sign direct-pay trade.'
 
   // Image viewer state
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
@@ -85,9 +87,36 @@ const AboutPage = () => {
     setSelectedImage(null)
   }
 
+  const stats = [
+    { value: a?.stat1Value || '10+', label: a?.stat1Label || 'Years of procurement experience' },
+    { value: a?.stat2Value || '3000+', label: a?.stat2Label || 'Vetted supplier factories' },
+    { value: a?.stat3Value || '1400+', label: a?.stat3Label || 'Product sub-categories covered' },
+    { value: a?.stat4Value || '1%', label: a?.stat4Label || 'Transparent service fee' }
+  ]
+
+  const steps = [
+    { icon: Compass, title: a?.step1Title || '1. Requirement Analysis & Matching', desc: a?.step1Desc || 'Tell us what you need. We analyse the requirement and match it against 3,000+ vetted supplier factories.' },
+    { icon: ShieldCheck, title: a?.step2Title || '2. Supplier Verification & Audit', desc: a?.step2Desc || 'We verify business licences, audit production capability and shortlist only factories that pass.' },
+    { icon: Handshake, title: a?.step3Title || '3. Negotiation & Sampling', desc: a?.step3Desc || 'We negotiate pricing, arrange samples and iterate until the specification is right.' },
+    { icon: Factory, title: a?.step4Title || '4. Transparent Trade Execution', desc: a?.step4Desc || 'One shared group chat with you, us and the factory. Contract and payment go directly from you to the factory — no hidden markups.' },
+    { icon: Ship, title: a?.step5Title || '5. Quality Control & Shipment', desc: a?.step5Desc || 'In-process monitoring, pre-shipment inspection, export documentation and logistics supervision until goods arrive.' }
+  ]
+
+  const companyRows = [
+    { label: a?.companyNameLabel || 'Company Name', value: a?.companyNameValue || 'Taizhou Huihuan International Trading Co., Ltd.' },
+    { label: a?.usccLabel || 'Unified Social Credit Code', value: a?.usccValue || '91331002MAKHM19P30' },
+    { label: a?.foundedLabel || 'Date of Establishment', value: a?.foundedValue || '6 July 2026' },
+    { label: a?.legalRepLabel || 'Legal Representative', value: a?.legalRepValue || 'Zhou Hui' },
+    { label: a?.addressLabel || 'Registered Address', value: a?.addressValue || 'Workstation 5F001-8-18, Block D, No. 89 Yintai Road, Hongjia Subdistrict, Jiaojiang District, Taizhou, Zhejiang, China' }
+  ]
+
+  const buyingItems = (a?.buyingItems || 'Sulfur, White Sugar, Memory (RAM), Hard Drives, Graphics Cards, Servers, PCTG, PCTA').split(/[,，、]/).map(s => s.trim()).filter(Boolean)
+  const sellingItems = (a?.sellingItems || 'Drones & Unmanned Systems, 3D-Printed Houses, Furniture, Plastics (PVC/PE/EPS), Chemicals (Methanol/Lubricants), Electronics (Batteries/Cables), Machinery (Pumps/Molds), Hardware & Tools, Garments, Toys, Frozen Food — and 70+ more').split(/[,，、]/).map(s => s.trim()).filter(Boolean)
+
   return (
     <>
       {/* SEO Meta Tags */}
+      <PageMeta page="about" />
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
@@ -95,339 +124,324 @@ const AboutPage = () => {
         <meta property="og:description" content={pageDescription} />
         {language === 'ru' && <link rel="canonical" href="https://fixr2026.com/ru/about" />}
       </Helmet>
-      
+
       <div className="min-h-screen">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 py-20 border-b">
-        <div className="container-custom text-center">
-          <div className="inline-block bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-4 py-1 rounded-full text-sm font-medium mb-6">
-            {t.aboutPage?.heroBadge || '⚡ Registered OPC (One Person Company)'}
-          </div>
-          <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent" dangerouslySetInnerHTML={{ __html: t.aboutPage?.heroTitle || 'From blueprint to store<br />– I make it happen.' }} />
-          <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-4 font-medium">
-            {t.aboutPage?.heroSubtitle || 'Your commercial furniture. One person, full control.'}
-          </p>
-          <p className="text-lg text-slate-500 dark:text-slate-400 max-w-3xl mx-auto mb-8">
-            {t.aboutPage?.heroDescription || 'Direct coordination for custom store interiors. 10+ vetted factories, one responsible founder. No layers, no excuses.'}
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href="/contact" className="btn-primary inline-block">{t.aboutPage?.startProject || 'Start a project →'}</a>
-            <a href="#process" className="btn-outline inline-block">{t.aboutPage?.viewProcess || 'View process'}</a>
+        {/* Hero Section */}
+        <div className="bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 py-20 border-b">
+          <div className="container-custom text-center">
+            <div className="inline-block bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-4 py-1 rounded-full text-sm font-medium mb-6">
+              {a?.heroBadge || 'GLOBAL SOURCING & SUPPLY CHAIN MATCHING'}
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent" dangerouslySetInnerHTML={{ __html: a?.heroTitle || 'One-stop global sourcing,<br />done transparently.' }} />
+            <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-4 font-medium">
+              {a?.heroSubtitle || 'We match global buyers with verified Chinese manufacturers — and help Chinese sellers reach the world.'}
+            </p>
+            <p className="text-lg text-slate-500 dark:text-slate-400 max-w-3xl mx-auto mb-8">
+              {a?.heroDescription || 'Taizhou Huihuan International Trading Co., Ltd. (Huihuan International) was founded in July 2026 in Taizhou, Zhejiang — a one-stop sourcing partner covering supplier vetting, factory audits, production monitoring, quality control and shipment supervision.'}
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="/contact" className="btn-primary inline-block">{a?.startProject || 'Talk to our team ->'}</a>
+              <a href="#process" className="btn-outline inline-block">{a?.viewProcess || 'View process'}</a>
+            </div>
           </div>
         </div>
+
+        {/* Who We Are Section */}
+        <section className="py-20">
+          <div className="container-custom">
+            <h2 className="text-3xl md:text-4xl font-bold mb-8 border-l-4 border-blue-600 pl-6">{a?.storyTitle || 'Who We Are'}</h2>
+            <div className="max-w-4xl space-y-6 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
+              <p dangerouslySetInnerHTML={{ __html: a?.storyP1 || '<strong>Huihuan International is an independent trading company — not a factory.</strong> We sit on your side of the table: sourcing, verifying and managing Chinese suppliers so you can buy with confidence.' }} />
+              <p>{a?.storyP2 || 'Our mission is two-way matching — finding the right Chinese buyers for global sellers, and the right Chinese suppliers for global buyers. One team covers requirement analysis, supplier verification, price negotiation, sampling and on-the-ground quality control.'}</p>
+              <p dangerouslySetInnerHTML={{ __html: a?.storyP3 || 'In unmanned systems, we promote and export the <strong>Likiu product line</strong> manufactured by our partner factory Zhongke Lijiu (Jinan) Robot Co., Ltd. — a high-tech enterprise (Cert. No. GR202237005649) covering agricultural, heavy-lift cargo, firefighting, tethered, reconnaissance and counter-UAV platforms.' }} />
+              <p>{a?.storyP4 || 'Contracts and payments go directly between buyer and factory. We orchestrate the process end to end — and if a factory ever fails to deliver, we take over and make it right.'}</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Stats Bar */}
+        <section className="py-16 bg-blue-900 dark:bg-slate-900 text-white">
+          <div className="container-custom">
+            <h2 className="text-2xl md:text-3xl font-bold mb-10 text-center">{a?.statsTitle || 'By the Numbers'}</h2>
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              {stats.map((s, i) => (
+                <div key={i} className="text-center">
+                  <div className="text-4xl md:text-5xl font-bold text-blue-300 mb-2">{s.value}</div>
+                  <div className="text-sm md:text-base text-white/80">{s.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Process Section (5 steps) */}
+        <section id="process" className="py-20 bg-slate-50 dark:bg-slate-900/50">
+          <div className="container-custom">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 border-l-4 border-blue-600 pl-6">{a?.processTitle || 'How We Work'}</h2>
+            <p className="text-lg text-slate-500 dark:text-slate-400 mb-12 pl-6">{a?.processSubtitle || 'A clear path from first inquiry to goods delivered.'}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              {steps.map((step, i) => (
+                <div key={i} className="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
+                  <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/40 rounded-xl flex items-center justify-center mb-4">
+                    <step.icon className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+                  </div>
+                  <h3 className="text-base font-bold mb-3 text-slate-900 dark:text-white">{step.title}</h3>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">{step.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Founder Section */}
+        <section className="py-20">
+          <div className="container-custom">
+            <h2 className="text-3xl md:text-4xl font-bold mb-12 border-l-4 border-blue-600 pl-6">{a?.founderTitle || 'Meet the Founder'}</h2>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+              {/* Photos */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div>
+                  <div
+                    className="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600 rounded-2xl flex items-center justify-center overflow-hidden relative group cursor-pointer shadow-md"
+                    onDoubleClick={() => handleDoubleClick('/images/founder-photo-1.jpg')}
+                  >
+                    <img
+                      src="/images/founder-photo-1.jpg"
+                      alt={a?.founderPhotoAlt || 'Zhou Hui, founder of Huihuan International'}
+                      className="w-full h-full object-cover transition-transform duration-300"
+                      style={{ transform: `rotate(${imageRotation['/images/founder-photo-1.jpg'] || 0}deg)` }}
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleRotate('/images/founder-photo-1.jpg') }}
+                        className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
+                        title="Rotate 90°"
+                      >
+                        <RotateCw className="w-5 h-5 text-gray-700" />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 text-center font-medium">{a?.founderName || 'Zhou Hui'}</p>
+                </div>
+                <div>
+                  <div
+                    className="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600 rounded-2xl flex items-center justify-center overflow-hidden relative group cursor-pointer shadow-md"
+                    onDoubleClick={() => handleDoubleClick('/images/founder-export-id.jpg')}
+                  >
+                    <img
+                      src="/images/founder-export-id.jpg"
+                      alt={a?.exportIdPhotoAlt || 'Zhou Hui holding a handwritten sign reading Export ID 47631'}
+                      className="w-full h-full object-cover transition-transform duration-300"
+                      style={{ transform: `rotate(${imageRotation['/images/founder-export-id.jpg'] || 0}deg)` }}
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+                      <button
+                        onClick={(e) => { e.stopPropagation(); handleRotate('/images/founder-export-id.jpg') }}
+                        className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
+                        title="Rotate 90°"
+                      >
+                        <RotateCw className="w-5 h-5 text-gray-700" />
+                      </button>
+                    </div>
+                  </div>
+                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 text-center">{a?.exportIdCaption || 'Identity verification photo — Export ID 47631'}</p>
+                </div>
+              </div>
+              {/* Bio */}
+              <div className="space-y-5">
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">{a?.founderName || 'Zhou Hui'}</h3>
+                <p className="text-lg font-medium text-blue-700 dark:text-blue-400">{a?.founderRole || 'Founder & Managing Director'}</p>
+                <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">{a?.founderBioP1 || 'Zhou Hui has spent over ten years in procurement and international trade, building a network of 3,000+ verified factories across 1,400+ product sub-categories.'}</p>
+                <p className="text-lg leading-relaxed text-slate-700 dark:text-slate-300">{a?.founderBioP2 || 'He personally leads every sourcing project — from first RFQ to final shipment — and is your direct point of contact throughout.'}</p>
+                <a
+                  href="https://linkedin.com/in/hui-zhou-926371438"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors"
+                >
+                  <Linkedin className="w-5 h-5" />
+                  {a?.founderLinkedin || 'Connect on LinkedIn'}
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Credentials Section */}
+        <section className="py-20 bg-slate-50 dark:bg-slate-900/50">
+          <div className="container-custom">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 border-l-4 border-blue-600 pl-6">{a?.credentialsTitle || 'Company Credentials'}</h2>
+            <p className="text-lg text-slate-500 dark:text-slate-400 mb-12 pl-6">{a?.credentialsSubtitle || 'Official registration documents, verifiable in public records.'}</p>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+              {/* Business License Card */}
+              <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
+                <h3 className="text-xl font-bold mb-6 text-center">{a?.businessLicenseCardTitle || 'Business License'}</h3>
+                <div
+                  className="aspect-[4/3] bg-slate-100 dark:bg-slate-700 rounded-xl flex items-center justify-center overflow-hidden relative group cursor-pointer mb-3"
+                  onDoubleClick={() => handleDoubleClick('/images/business-license.jpg')}
+                >
+                  <img
+                    src="/images/business-license.jpg"
+                    alt={a?.businessLicenseAlt || 'Business License of Taizhou Huihuan International Trading Co., Ltd.'}
+                    className="w-full h-full object-contain transition-transform duration-300"
+                    style={{ transform: `rotate(${imageRotation['/images/business-license.jpg'] || 0}deg)` }}
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+                    <button
+                      onClick={(e) => { e.stopPropagation(); handleRotate('/images/business-license.jpg') }}
+                      className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
+                      title="Rotate 90°"
+                    >
+                      <RotateCw className="w-5 h-5 text-gray-700" />
+                    </button>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-500 dark:text-slate-400 text-center">{a?.businessLicenseCaption || 'Issued by Taizhou Jiaojiang District Market Supervision Administration'}</p>
+              </div>
+
+              {/* Customs Registration Card */}
+              <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
+                <h3 className="text-xl font-bold mb-6 text-center">{a?.customsCardTitle || 'China Customs Registration'}</h3>
+                <div
+                  className="aspect-[4/3] bg-slate-100 dark:bg-slate-700 rounded-xl flex items-center justify-center overflow-hidden relative group cursor-pointer mb-3"
+                  onDoubleClick={() => handleDoubleClick('/images/customs-registration.jpg')}
+                >
+                  <img
+                    src="/images/customs-registration.jpg"
+                    alt={a?.customsAlt || 'China International Trade Single Window registration of Taizhou Huihuan International Trading Co., Ltd.'}
+                    className="w-full h-full object-contain object-top transition-transform duration-300"
+                    style={{ transform: `rotate(${imageRotation['/images/customs-registration.jpg'] || 0}deg)` }}
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
+                    <button
+                      onClick={(e) => { e.stopPropagation(); handleRotate('/images/customs-registration.jpg') }}
+                      className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
+                      title="Rotate 90°"
+                    >
+                      <RotateCw className="w-5 h-5 text-gray-700" />
+                    </button>
+                  </div>
+                </div>
+                <p className="text-sm text-slate-500 dark:text-slate-400 text-center">{a?.customsCaption || 'Verified enterprise on the China International Trade Single Window'}</p>
+              </div>
+            </div>
+            <p className="text-center text-sm text-slate-400 dark:text-slate-500 mb-10">{a?.viewerHint || 'Double-click the image to enlarge'}</p>
+
+            {/* Company Info Table */}
+            <div className="max-w-4xl mx-auto bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700">
+              <h3 className="text-xl font-bold mb-6 text-center">{a?.companyInfoTitle || 'Company Information'}</h3>
+              <dl className="space-y-4">
+                {companyRows.map((row, i) => (
+                  <div key={i} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 py-2 border-b border-slate-100 dark:border-slate-700 last:border-0">
+                    <dt className="text-sm font-semibold text-slate-500 dark:text-slate-400">{row.label}</dt>
+                    <dd className="sm:col-span-2 text-sm text-slate-800 dark:text-slate-200 font-medium">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        {/* Trade Categories Section */}
+        <section className="py-20">
+          <div className="container-custom">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4 border-l-4 border-blue-600 pl-6">{a?.tradeTitle || 'What We Buy & Sell'}</h2>
+            <p className="text-lg text-slate-500 dark:text-slate-400 mb-12 pl-6">{a?.tradeSubtitle || 'Two-way trade matching across 80+ product categories.'}</p>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {/* Buying */}
+              <div className="bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-2xl p-8 border border-emerald-200 dark:border-emerald-800">
+                <h3 className="text-xl font-bold mb-2 text-emerald-800 dark:text-emerald-300">{a?.buyingTitle || 'We Buy (for global sellers)'}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">{a?.buyingDesc || 'Products global suppliers want to sell into China — we find the Chinese buyers.'}</p>
+                <div className="flex flex-wrap gap-2">
+                  {buyingItems.map((item, i) => (
+                    <span key={i} className="px-3 py-1.5 bg-white dark:bg-slate-800 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 border border-emerald-200 dark:border-emerald-700">{item}</span>
+                  ))}
+                </div>
+              </div>
+              {/* Selling */}
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-8 border border-blue-200 dark:border-blue-800">
+                <h3 className="text-xl font-bold mb-2 text-blue-800 dark:text-blue-300">{a?.sellingTitle || 'We Sell (for global buyers)'}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">{a?.sellingDesc || 'Verified Chinese supply across 80+ categories — including our flagship drone product line.'}</p>
+                <div className="flex flex-wrap gap-2">
+                  {sellingItems.map((item, i) => (
+                    <span key={i} className="px-3 py-1.5 bg-white dark:bg-slate-800 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 border border-blue-200 dark:border-blue-700">{item}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* CTA + Contact Section */}
+        <section className="py-20 bg-gradient-to-br from-blue-900 to-slate-900 text-white">
+          <div className="container-custom text-center">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{a?.ctaTitle || 'Need a reliable China sourcing partner?'}</h2>
+            <p className="text-lg text-white/80 max-w-2xl mx-auto mb-10">{a?.ctaDescription || 'Send us your requirement — we reply with matched suppliers, a realistic lead time and a transparent quotation.'}</p>
+            <div className="flex flex-wrap justify-center gap-4 mb-8">
+              <a href="/contact" className="btn-primary inline-block bg-white !text-blue-900 hover:bg-blue-50">{a?.getInTouch || 'Get in Touch'}</a>
+              <a href="https://wa.me/8618627407019" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
+                <MessageCircle className="w-5 h-5" /> WhatsApp +86 186 2740 7019
+              </a>
+              <a href="https://t.me/sardenesy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
+                <Send className="w-5 h-5" /> Telegram @sardenesy
+              </a>
+              <a href="mailto:sardenesy@gmail.com" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
+                <Mail className="w-5 h-5" /> sardenesy@gmail.com
+              </a>
+              <a href="https://x2xhub.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
+                <Globe className="w-5 h-5" /> x2xhub.com
+              </a>
+            </div>
+            <p className="text-sm text-white/60">
+              WeChat {18627407019} · Zangi 18-7793-4838 · Telegram @turrit
+              {' — '}{a?.contactNote || 'We usually reply within one business day.'}
+            </p>
+          </div>
+        </section>
       </div>
 
-      {/* Brand Story Section */}
-      <section className="py-20">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 border-l-4 border-blue-600 pl-6">{t.aboutPage?.brandStoryTitle || 'Brand Story'}</h2>
-          <div className="max-w-4xl space-y-6 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
-            <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.brandStoryP1 || '<strong>I spent years inside the commercial furniture industry – not just selling, but designing, costing, sourcing, and quality-controlling real projects for retail stores, showrooms, and brand shops.</strong>' }} />
-            <p>{t.aboutPage?.brandStoryP2 || 'I saw the same problem again and again: a store needs 50 to 100+ different custom items – counters, display racks, mid-island stands, light boxes, fitting room mirrors, wall shelves… each with its own design, quantity (sometimes just one piece), and material requirement. Most suppliers either refuse such complex orders or hand them to junior coordinators who miss details and delay timelines.'}</p>
-            <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.brandStoryP3 || 'So I started <strong>Hangzhou Gouhui International Trade Co., Ltd.</strong> – a <strong>legally registered One-Person Company (OPC)</strong>. No board of directors. No sales team pushing quotas. Just me, a notebook full of supplier contacts, and a simple belief: <em>a complex store project deserves a single, responsible person who understands every detail.</em>' }} />
-            <p>{t.aboutPage?.brandStoryP4 || 'I personally review your store design and create a cost breakdown; match each item to the best-fit factory from my network of 10+ reliable commercial furniture suppliers; control quality, dimensions, finishes – because I used to do process deepening myself; coordinate shipping and delivery so you don\'t talk to five different people.'}</p>
-            <p className="text-xl font-semibold text-blue-900 dark:text-blue-300">
-              {t.aboutPage?.brandStoryP5 || 'I don\'t have a huge factory. But I have something better: direct access to 10 specialized factories, and the personal drive to make your project right.'}
-            </p>
-            <p>
-              {t.aboutPage?.brandStoryP6 || 'If you\'re a store owner or brand manager tired of being passed around, try me. One email, one person, one solution.'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Company Information Cards */}
-      <section className="py-20 bg-slate-50 dark:bg-slate-900/50">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold mb-12 border-l-4 border-blue-600 pl-6">{t.aboutPage?.companyTitle || 'Company & Transparency'}</h2>
-          
-          {/* Founder Photo & Business License Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
-            {/* Founder Photo Card */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
-              <h3 className="text-2xl font-bold mb-6 text-center">{t.aboutPage?.founderPhotoCardTitle || 'Founder Photo'}</h3>
-              <div 
-                className="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600 rounded-xl flex items-center justify-center mb-4 overflow-hidden relative group cursor-pointer"
-                onDoubleClick={() => handleDoubleClick('/images/founder-photo-1.jpg')}
-              >
-                <img 
-                  src="/images/founder-photo-1.jpg" 
-                  alt={t.aboutPage?.founderPhotoAlt || 'Zhou Hui - Founder'} 
-                  className="w-full h-full object-cover transition-transform duration-300"
-                  style={{ transform: `rotate(${imageRotation['/images/founder-photo-1.jpg'] || 0}deg)` }}
-                  loading="lazy"
-                />
-                
-                {/* Hover overlay with controls */}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      handleRotate('/images/founder-photo-1.jpg')
-                    }}
-                    className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
-                    title="Rotate 90°"
-                  >
-                    <RotateCw className="w-5 h-5 text-gray-700" />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      handleDoubleClick('/images/founder-photo-1.jpg')
-                    }}
-                    className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
-                    title="Zoom In"
-                  >
-                    <ZoomIn className="w-5 h-5 text-gray-700" />
-                  </button>
-                </div>
-              </div>
-              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">{t.aboutPage?.founderName || 'Zhou Hui - Founder'}</p>
-              <p className="text-center text-slate-500 dark:text-slate-400 text-sm mt-2">{t.aboutPage?.companyName || 'Hangzhou Gouhui International Trade Co., Ltd.'}</p>
-            </div>
-
-            {/* Business License Card */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
-              <h3 className="text-2xl font-bold mb-6 text-center">{t.aboutPage?.businessLicenseCardTitle || 'Business License'}</h3>
-              <div 
-                className="aspect-[3/4] bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600 rounded-xl flex items-center justify-center mb-4 overflow-hidden relative group cursor-pointer"
-                onDoubleClick={() => handleDoubleClick('/images/business-license.jpg')}
-              >
-                <img 
-                  src="/images/business-license.jpg" 
-                  alt={t.aboutPage?.businessLicenseAlt || 'Business License - Hangzhou Gouhui International Trade Co., Ltd.'} 
-                  className="w-full h-full object-contain p-4 transition-transform duration-300"
-                  style={{ transform: `rotate(${imageRotation['/images/business-license.jpg'] || 0}deg)` }}
-                  loading="lazy"
-                />
-                
-                {/* Hover overlay with controls */}
-                <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      handleRotate('/images/business-license.jpg')
-                    }}
-                    className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
-                    title="Rotate 90°"
-                  >
-                    <RotateCw className="w-5 h-5 text-gray-700" />
-                  </button>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      handleDoubleClick('/images/business-license.jpg')
-                    }}
-                    className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
-                    title="Zoom In"
-                  >
-                    <ZoomIn className="w-5 h-5 text-gray-700" />
-                  </button>
-                </div>
-              </div>
-              <p className="text-center text-slate-600 dark:text-slate-300 font-medium">{t.aboutPage?.officialBusinessLicenseText || 'Official Business License'}</p>
-              <p className="text-center text-slate-500 dark:text-slate-400 text-sm mt-2">Registration No.: 91330102MA7YAL1L8G</p>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {/* Company Info Card */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
-              <div className="text-4xl mb-4">🏢</div>
-              <h3 className="text-xl font-bold mb-4">{t.aboutPage?.companyName || 'Hangzhou Gouhui International Trade Co., Ltd.'}</h3>
-              <div className="space-y-3 text-slate-600 dark:text-slate-300">
-                <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.registeredOPC || '<strong>Registered OPC</strong> (One Person Company) – fully compliant with Chinese law.' }} />
-                <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.founder || '<strong>Founder:</strong> Zhou Hui' }} />
-                <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.paidUpCapital || '<strong>Paid-up capital:</strong> RMB 100,000' }} />
-                <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.specialization || '<strong>Specialization:</strong> Custom commercial furniture project coordination for retail stores, brand shops, and display spaces.' }} />
-              </div>
-            </div>
-
-            {/* Business License Card */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
-              <div className="text-4xl mb-4">📜</div>
-              <h3 className="text-xl font-bold mb-4">{t.aboutPage?.businessLicenseTitle || 'Public Business License'}</h3>
-              <div className="space-y-3 text-slate-600 dark:text-slate-300">
-                <p dangerouslySetInnerHTML={{ __html: t.aboutPage?.registrationNo || '<strong>Registration No.:</strong>' }} />
-                <code className="block bg-slate-100 dark:bg-slate-700 px-3 py-2 rounded text-sm font-mono">91330102MA7YAL1L8G</code>
-                <p className="text-sm mt-4" dangerouslySetInnerHTML={{ __html: t.aboutPage?.verification || '<strong>Verification:</strong> You can check our status on China\'s National Credit Information System (<a href="http://www.gsxt.gov.cn" target="_blank" rel="noopener noreferrer">www.gsxt.gov.cn</a>) using our registration number.' }} />
-                <p className="text-green-600 dark:text-green-400 font-medium text-sm mt-4">{t.aboutPage?.transparent || '✅ Fully transparent – what you see is what we are.'}</p>
-              </div>
-            </div>
-
-            {/* What We Do Differently */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg hover:shadow-xl transition-shadow border border-slate-200 dark:border-slate-700">
-              <div className="text-4xl mb-4">🤝</div>
-              <h3 className="text-xl font-bold mb-4">{t.aboutPage?.whatWeDoTitle || 'What We Do Differently'}</h3>
-              <ul className="space-y-2 text-slate-600 dark:text-slate-300">
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600">•</span>
-                  <span>{t.aboutPage?.whatWeDo1 || 'One point of contact – the founder'}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600">•</span>
-                  <span>{t.aboutPage?.whatWeDo2 || '10+ vetted furniture factories'}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600">•</span>
-                  <span>{t.aboutPage?.whatWeDo3 || 'End-to-end: design review → costing → sourcing → QC → shipping'}</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <span className="text-blue-600">•</span>
-                  <span>{t.aboutPage?.whatWeDo4 || 'No hidden team photos, no fake "we" statements'}</span>
-                </li>
-              </ul>
-              <p className="mt-4 font-semibold text-blue-900 dark:text-blue-300">{t.aboutPage?.ourPromise || 'Our promise: 50 or 500 custom pieces, I personally ensure every single one matches your specs.'}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Service Process Section */}
-      <section id="process" className="py-20">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 border-l-4 border-blue-600 pl-6">{t.aboutPage?.howWeWorkTitle || 'How We Work'}</h2>
-          <p className="text-lg text-slate-600 dark:text-slate-400 mb-12">{t.aboutPage?.howWeWorkSubtitle || 'From your store plan to finished installation'}</p>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 mb-4">1</div>
-              <h3 className="text-xl font-bold mb-3">{t.aboutPage?.step1Title || '📐 Share your store design & needs'}</h3>
-              <p className="text-slate-600 dark:text-slate-300">{t.aboutPage?.step1Desc || 'Send floor plans, reference photos, or a simple list of required items (counters, racks, light boxes, mirrors, etc.). I\'ll help clarify.'}</p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 mb-4">2</div>
-              <h3 className="text-xl font-bold mb-3">{t.aboutPage?.step2Title || '💰 Detailed cost breakdown'}</h3>
-              <p className="text-slate-600 dark:text-slate-300">{t.aboutPage?.step2Desc || 'Based on my industry experience (design, costing, sourcing), I break down every item: material options, estimated unit price, total cost, and lead time.'}</p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 mb-4">3</div>
-              <h3 className="text-xl font-bold mb-3">{t.aboutPage?.step3Title || '🏭 Match each item to the best factory'}</h3>
-              <p className="text-slate-600 dark:text-slate-300">{t.aboutPage?.step3Desc || 'I work with 10+ specialized suppliers. I assign each product to the factory that gives you the best balance of quality, price, and delivery time.'}</p>
-            </div>
-
-            {/* Step 4 */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 mb-4">4</div>
-              <h3 className="text-xl font-bold mb-3">{t.aboutPage?.step4Title || '🔍 Sampling & production follow-up'}</h3>
-              <p className="text-slate-600 dark:text-slate-300">{t.aboutPage?.step4Desc || 'Samples arranged for key items. During mass production, I personally check dimensions, finishes, and assembly details.'}</p>
-            </div>
-
-            {/* Step 5 */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 mb-4">5</div>
-              <h3 className="text-xl font-bold mb-3">{t.aboutPage?.step5Title || '✅ Quality control before shipping'}</h3>
-              <p className="text-slate-600 dark:text-slate-300">{t.aboutPage?.step5Desc || 'Before anything leaves the factory, I inspect a representative batch. If something doesn\'t match specs, I stop it and get it corrected.'}</p>
-            </div>
-
-            {/* Step 6 */}
-            <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 border border-slate-200 dark:border-slate-700 hover:shadow-lg transition-shadow">
-              <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center text-2xl font-bold text-blue-600 mb-4">6</div>
-              <h3 className="text-xl font-bold mb-3">{t.aboutPage?.step6Title || '🚢 Shipping coordination & after-sales'}</h3>
-              <p className="text-slate-600 dark:text-slate-300">{t.aboutPage?.step6Desc || 'I arrange sea/air/express shipping. You get one tracking summary, not ten different waybills. After delivery, if any hidden defect appears, email me – solution within 48 hours.'}</p>
-            </div>
-          </div>
-
-          <p className="text-center text-lg font-semibold mt-12 text-blue-900 dark:text-blue-300">
-            {t.aboutPage?.responsibility || 'One person, full responsibility. No hand-offs, no excuses.'}
-          </p>
-        </div>
-      </section>
-
-      {/* Founder's Note */}
-      <section className="py-20 bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20">
-        <div className="container-custom">
-          <h2 className="text-3xl md:text-4xl font-bold mb-8 border-l-4 border-blue-600 pl-6">{t.aboutPage?.founderNoteTitle || 'A Word from Zhou Hui (Founder)'}</h2>
-          <div className="max-w-4xl bg-white dark:bg-slate-800 rounded-3xl p-8 md:p-12 shadow-xl border-l-8 border-blue-600">
-            <blockquote className="text-lg md:text-xl leading-relaxed text-slate-700 dark:text-slate-300 space-y-4">
-              <p>
-                {t.aboutPage?.founderNoteP1 || '"When you email me, you\'re not talking to a chatbot or a support ticket system. You\'re talking to the person who designs, costs, and coordinates your entire project. I reply within 24 hours on business days – not because I have to, but because that\'s how I\'d want to be treated.'}
-              </p>
-              <p>
-                {t.aboutPage?.founderNoteP2 || 'I don\'t hide behind a \'team\' that doesn\'t exist. My company is small by design, so I can move fast, keep prices fair, and take full responsibility for every order. If something goes wrong, I fix it – personally."'}
-              </p>
-            </blockquote>
-            <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-700">
-              <p className="font-bold text-lg text-slate-900 dark:text-white">{t.aboutPage?.founderName || '— Zhou Hui'}</p>
-              <p className="text-slate-600 dark:text-slate-400">{t.aboutPage?.founderTitle || 'Founder, Hangzhou Gouhui International Trade Co., Ltd.'}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Call to Action */}
-      <section className="py-20">
-        <div className="container-custom">
-          <div className="bg-gradient-to-br from-slate-900 to-slate-800 dark:from-slate-800 dark:to-slate-900 rounded-3xl p-12 text-center text-white">
-            <h3 className="text-3xl md:text-4xl font-bold mb-4">{t.aboutPage?.ctaTitle || 'Ready to equip your store?'}</h3>
-            <p className="text-lg md:text-xl mb-8 max-w-2xl mx-auto text-slate-300">
-              {t.aboutPage?.ctaDescription || 'Send me your design or requirement list – I\'ll reply within 24 hours with a clear action plan.'}
-            </p>
-            <a href="/contact" className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 px-8 rounded-full transition-colors text-lg">
-              {t.aboutPage?.getInTouch || 'Get in Touch →'}
-            </a>
-            <p className="mt-6 text-sm text-slate-400">
-              {t.aboutPage?.contactNote || '📧 Contact us through the form | WeChat / WhatsApp available upon request'}
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Image Modal */}
+      {/* Image Viewer Modal */}
       {selectedImage && (
-        <div 
+        <div
+          ref={modalRef}
           className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
           onClick={closeModal}
         >
-          <div 
-            ref={modalRef}
-            className="relative max-w-[90vw] max-h-[90vh]"
-            onClick={(e) => e.stopPropagation()}
+          <button
+            className="absolute top-4 right-4 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors z-10"
+            onClick={closeModal}
+            title="Close"
           >
-            {/* Close button */}
-            <button
-              onClick={closeModal}
-              className="absolute top-4 right-4 z-10 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
-            >
-              <X className="w-6 h-6 text-white" />
-            </button>
-
-            {/* Rotate button */}
-            <button
-              onClick={() => handleRotate(selectedImage)}
-              className="absolute top-4 left-4 z-10 p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
-              title="Rotate 90°"
-            >
-              <RotateCw className="w-6 h-6 text-white" />
-            </button>
-
-            {/* Image with zoom and rotation */}
+            <X className="w-6 h-6 text-white" />
+          </button>
+          <div className="max-w-[90vw] max-h-[90vh] overflow-hidden" onClick={(e) => e.stopPropagation()}>
             <img
               src={selectedImage}
               alt="Enlarged view"
-              className="max-w-full max-h-[85vh] object-contain transition-transform duration-200"
-              style={{ 
-                transform: `rotate(${imageRotation[selectedImage] || 0}deg) scale(${imageScale[selectedImage] || 1})`,
-                cursor: 'zoom-in'
+              className="max-w-full max-h-[85vh] object-contain transition-transform duration-200 cursor-move"
+              style={{
+                transform: `rotate(${imageRotation[selectedImage] || 0}deg) scale(${imageScale[selectedImage] || 1})`
               }}
               onWheel={(e) => handleWheel(e, selectedImage)}
-              onDoubleClick={closeModal}
             />
-
-            {/* Zoom level indicator */}
-            <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/60 text-white px-4 py-2 rounded-full text-sm">
-              {Math.round((imageScale[selectedImage] || 1) * 100)}%
-              {' • '}Scroll to zoom, ESC to close
-            </div>
+          </div>
+          <div className="absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-3">
+            <button
+              onClick={(e) => { e.stopPropagation(); handleRotate(selectedImage) }}
+              className="p-3 bg-white/10 hover:bg-white/20 rounded-full transition-colors"
+              title="Rotate 90°"
+            >
+              <RotateCw className="w-5 h-5 text-white" />
+            </button>
+            <span className="text-white/60 text-sm">Scroll to zoom · ESC to close</span>
           </div>
         </div>
       )}
-    </div>
     </>
   )
 }

@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router-dom'
 import ProductsSection from '../components/sections/ProductsSection'
 import { useLanguage } from '../contexts/LanguageContext'
 import SchemaMarkup from '../components/SchemaMarkup'
+import PageMeta from '../components/seo/PageMeta'
 
 const ProductsPage = () => {
   const navigate = useNavigate()
@@ -9,6 +10,7 @@ const ProductsPage = () => {
 
   return (
     <div className="min-h-screen">
+      <PageMeta page="products" />
       {/* Schema Markup for Products */}
       <SchemaMarkup type="organization" />
       <SchemaMarkup type="website" />
