@@ -1,12 +1,29 @@
 import { useNavigate } from 'react-router-dom'
+import { Download } from 'lucide-react'
 import ProductsSection from '../components/sections/ProductsSection'
 import { useLanguage } from '../contexts/LanguageContext'
 import SchemaMarkup from '../components/SchemaMarkup'
 import PageMeta from '../components/seo/PageMeta'
 
+// Full catalog PDF (served as a static asset from /public/downloads)
+const CATALOG_URL = '/downloads/Globalwin-IT-Drones-Catalog.pdf'
+
+const catalogLabels: Record<string, string> = {
+  en: 'Download Full Catalog (PDF)',
+  zh: '下载完整产品目录 (PDF)',
+  es: 'Descargar catálogo completo (PDF)',
+  fr: 'Télécharger le catalogue complet (PDF)',
+  de: 'Vollständigen Katalog herunterladen (PDF)',
+  ja: '完全版カタログをダウンロード (PDF)',
+  ko: '전체 카탈로그 다운로드 (PDF)',
+  ar: 'تحميل الكتالوج الكامل (PDF)',
+  pt: 'Baixar catálogo completo (PDF)',
+  ru: 'Скачать полный каталог (PDF)'
+}
+
 const ProductsPage = () => {
   const navigate = useNavigate()
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
 
   return (
     <div className="min-h-screen">
@@ -22,6 +39,16 @@ const ProductsPage = () => {
           <p className="text-lg text-white/80 max-w-2xl mx-auto">
             {t.productsPage.subtitle}
           </p>
+          <a
+            href={CATALOG_URL}
+            download="Globalwin-IT-Drones-Catalog.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-8 inline-flex items-center gap-2 px-8 py-3 bg-wood text-white rounded-md font-medium hover:bg-wood-light transition-colors"
+          >
+            <Download className="w-5 h-5" />
+            {catalogLabels[language] || catalogLabels.en}
+          </a>
         </div>
       </div>
 
