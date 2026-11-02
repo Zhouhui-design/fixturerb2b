@@ -8,7 +8,7 @@
  * 3. 在 App 组件中使用: <LanguageSwitcher />
  */
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 interface TranslationCache {
   [key: string]: string;
@@ -59,6 +59,7 @@ export default function LanguageSwitcher() {
   const [currentLang, setCurrentLang] = useState<string>(CONFIG.defaultLang);
   const [isTranslating, setIsTranslating] = useState<boolean>(false);
   const [translationCache, setTranslationCache] = useState<TranslationCache>({});
+  const barRef = useRef<HTMLDivElement>(null);
 
   // 初始化：从URL或localStorage获取语言
   useEffect(() => {
@@ -82,6 +83,23 @@ export default function LanguageSwitcher() {
       translatePage(currentLang);
     }
   }, [currentLang]);
+
+  // 将语言条实际高度写入 CSS 变量 --lang-bar-h，供导航栏与正文定位
+  // （窄屏时右侧免责声明会换行撑高，不能写死高度；翻译中语言条卸载则归零）
+  useEffect(() => {
+    const el = barRef.current;
+    if (isTranslating || !el) {
+      document.documentElement.style.setProperty('--lang-bar-h', '0px');
+      return;
+    }
+    const apply = () => {
+      document.documentElement.style.setProperty('--lang-bar-h', `${el.offsetHeight}px`);
+    };
+    apply();
+    const ro = new ResizeObserver(apply);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [isTranslating]);
 
   // 加载翻译缓存
   const loadTranslationCache = () => {
@@ -249,6 +267,7 @@ export default function LanguageSwitcher() {
       {/* 语言切换器 */}
       <div
         id="language-switcher-react"
+        ref={barRef}
         style={{
           position: 'fixed',
           top: 0,
@@ -296,13 +315,6 @@ export default function LanguageSwitcher() {
           <div style={{ fontSize: '11px' }}>AI自动翻译，仅供参考</div>
         </div>
       </div>
-
-      {/* 调整body的padding-top，避免被切换器遮挡 */}
-      <style>{`
-        body {
-          padding-top: 60px !important;
-        }
-      `}</style>
     </>
   );
 }

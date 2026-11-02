@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { BrowserRouter as Router, Routes, Route, useLocation, useParams } from 'react-router-dom'
+import { BrowserRouter as Router, Routes, Route, useLocation, useParams, Navigate } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
 import { LanguageProvider, useLanguage } from './contexts/LanguageContext'
 import LanguageSwitcher from './components/LanguageSwitcher'
@@ -10,7 +10,6 @@ import ProductsPage from './pages/ProductsPage'
 import ProductDetailPage from './pages/ProductDetailPage'
 import CasesPage from './pages/CasesPage'
 import CaseDetailPage from './pages/CaseDetailPage'
-import ServicesPage from './pages/ServicesPage'
 import AboutPage from './pages/AboutPage'
 import ContactPage from './pages/ContactPage'
 import AdminDashboard from './pages/AdminDashboard'
@@ -87,16 +86,15 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
       <GA4Tracker />
       {showBanner && <TrustBanner onClose={handleCloseBanner} />}
       <Navbar />
-      <main className="pt-0">
+      <main style={{ paddingTop: 'var(--lang-bar-h, 50px)' }}>
         <Routes>
           {/* Main routes */}
-          <Route path="/" element={<CasesPage />} />
-          <Route path="/home" element={<HomePage />} />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/home" element={<Navigate to="/" replace />} />
           <Route path="/products" element={<ProductsPage />} />
           <Route path="/products/:id" element={<ProductDetailPage />} />
           <Route path="/cases" element={<CasesPage />} />
           <Route path="/cases/:id" element={<CaseDetailPage />} />
-          <Route path="/services" element={<ServicesPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/my-inquiries" element={<MyInquiriesPage />} />
@@ -106,13 +104,12 @@ function AppContent({ isAuthenticated, handleLogin }: { isAuthenticated: boolean
           <Route path="/privacy" element={<PrivacyPage />} />
           
           {/* Russian language routes */}
-          <Route path="/ru" element={<CasesPage />} />
-          <Route path="/ru/home" element={<HomePage />} />
+          <Route path="/ru" element={<HomePage />} />
+          <Route path="/ru/home" element={<Navigate to="/ru" replace />} />
           <Route path="/ru/products" element={<ProductsPage />} />
           <Route path="/ru/products/:id" element={<ProductDetailPage />} />
           <Route path="/ru/cases" element={<CasesPage />} />
           <Route path="/ru/cases/:id" element={<CaseDetailPage />} />
-          <Route path="/ru/services" element={<ServicesPage />} />
           <Route path="/ru/about" element={<AboutPage />} />
           <Route path="/ru/contact" element={<ContactPage />} />
           <Route path="/ru/blog" element={<BlogPage />} />

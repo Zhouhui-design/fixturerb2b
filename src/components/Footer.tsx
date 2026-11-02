@@ -46,7 +46,7 @@ const Footer = () => {
   const { t } = useLanguage()
 
   const quickLinks = [
-    { label: t.nav.solutions, path: '/services' },
+    { label: t.nav.solutions, path: '/#solutions' },
     { label: t.nav.products, path: '/products' },
     { label: t.nav.cases, path: '/cases' },
     { label: 'Blog', path: '/blog' },
@@ -100,13 +100,30 @@ const Footer = () => {
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <button
-                    onClick={() => navigate(link.path)}
+                    onClick={() => {
+                      if (link.path.startsWith('/#')) {
+                        const [pathname, hash] = link.path.split('#')
+                        navigate(pathname || '/')
+                        setTimeout(() => document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' }), 100)
+                      } else {
+                        navigate(link.path)
+                      }
+                    }}
                     className="text-white/70 hover:text-wood transition-colors duration-200 text-sm text-left"
                   >
                     {link.label}
                   </button>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/downloads/Globalwin-IT-Drones-Catalog.pdf"
+                  download="Globalwin-IT-Drones-Catalog.pdf"
+                  className="text-white/70 hover:text-wood transition-colors duration-200 text-sm text-left"
+                >
+                  {t.nav.resources} · Catalog PDF
+                </a>
+              </li>
             </ul>
           </div>
 

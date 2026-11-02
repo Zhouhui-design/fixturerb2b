@@ -58,15 +58,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/cases" />
   </url>
   
-  <!-- Russian Services Page -->
-  <url>
-    <loc>https://fixr2026.com/ru/services</loc>
-    <lastmod>2026-05-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ru" href="https://fixr2026.com/ru/services" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://fixr2026.com/services" />
-  </url>
   
   <!-- Russian About Page -->
   <url>

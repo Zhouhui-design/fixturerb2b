@@ -40,11 +40,6 @@ const PAGE_TITLES: Record<string, Record<string, string>> = {
     ru: 'Кейсы — Истории успеха в глобальном сорсинге | Huihuan International',
     zh: '客户案例 - 全球采购成功案例 | 绘寰国际',
   },
-  services: {
-    en: 'Services - Sourcing, Audit, QC & Logistics | Huihuan International',
-    ru: 'Услуги — Сорсинг, аудит, контроль качества | Huihuan International',
-    zh: '服务 - 采购、验厂、质检与物流 | 绘寰国际',
-  },
   about: {
     en: 'About Us - Huihuan International | One-Stop Global Sourcing & Supply Chain Matching',
     ru: 'О нас - Huihuan International | Глобальный сорсинг и подбор поставщиков',
@@ -82,11 +77,6 @@ const PAGE_DESCRIPTIONS: Record<string, Record<string, string>> = {
     en: 'Real sourcing cases from global buyers — drones, industrial equipment, consumer goods. See how Huihuan International delivers verified Chinese supply.',
     ru: 'Реальные кейсы глобальных покупателей — дроны, промышленное оборудование, потребительские товары. Узнайте, как Huihuan International поставляет проверенную продукцию из Китая.',
     zh: '来自全球买家的真实采购案例——无人机、工业设备、消费品。看绘寰国际如何交付验证过的中国供应。',
-  },
-  services: {
-    en: 'End-to-end sourcing services: requirement analysis, supplier verification, factory audits, sampling, contract negotiation, quality control and shipment supervision.',
-    ru: 'Комплексные услуги сорсинга: анализ требований, проверка поставщиков, аудит заводов, отбор образцов, контракты, контроль качества и логистика.',
-    zh: '端到端采购服务：需求分析、供应商验证、工厂审核、样品确认、合同谈判、质量控制与发货监督。',
   },
   about: {
     en: 'Huihuan International (Taizhou Huihuan International Trading Co., Ltd.) — one-stop global sourcing and supply chain matching, including the Likiu UAV, UGV and counter-UAV product line.',

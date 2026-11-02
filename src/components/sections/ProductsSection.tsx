@@ -46,6 +46,7 @@ const ProductsSection = () => {
           {products.map((product, index) => (
             <Card
               key={product.id}
+              onClick={() => navigate(`/products/${product.id}`)}
               className={`group cursor-pointer overflow-hidden card-elevated hover-lift border-0 bg-white/80 backdrop-blur-sm fade-in-up stagger-${index + 1}`}
               onMouseEnter={() => setHoveredProduct(product.id)}
               onMouseLeave={() => setHoveredProduct(null)}

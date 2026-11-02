@@ -37,7 +37,15 @@ const Navbar = () => {
   const currentLang = languages.find(l => l.code === language)?.label || 'English'
 
   const handleNavClick = (path: string) => {
-    navigate(path)
+    if (path.startsWith('/#')) {
+      const [pathname, hash] = path.split('#')
+      navigate(pathname || '/')
+      setTimeout(() => {
+        document.getElementById(hash)?.scrollIntoView({ behavior: 'smooth' })
+      }, 100)
+    } else {
+      navigate(path)
+    }
     setIsMobileMenuOpen(false)
   }
 
@@ -45,6 +53,7 @@ const Navbar = () => {
 
   return (
     <nav
+      style={{ top: 'var(--lang-bar-h, 50px)' }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         isScrolled || !isHomePage
           ? 'bg-charcoal/95 shadow-lg border-b border-white/10'
@@ -66,7 +75,7 @@ const Navbar = () => {
           {/* Desktop Navigation - Simplified */}
           <div className="hidden lg:flex items-center space-x-1">
             {[
-              { label: t.nav.solutions, path: '/services' },
+              { label: t.nav.solutions, path: '/#solutions' },
               { label: t.nav.products, path: '/products' },
               { label: t.nav.cases, path: '/cases' },
               { label: 'Blog', path: '/blog' },
@@ -181,7 +190,7 @@ const Navbar = () => {
         <div className="lg:hidden bg-charcoal/95 backdrop-blur-xl border-t border-white/10 animate-fade-in">
           <div className="container-custom py-6 space-y-1">
             {[
-              { label: t.nav.solutions, path: '/services' },
+              { label: t.nav.solutions, path: '/#solutions' },
               { label: t.nav.products, path: '/products' },
               { label: t.nav.cases, path: '/cases' },
               { label: 'Blog', path: '/blog' },
