@@ -12,36 +12,28 @@ const HeroSection = () => {
 
   const slides = [
     {
-      image: '/images-webp/pullin-1.webp',
-      alt: 'Premium clothing display fixtures'
+      image: '/images/masteel/project-hzmb.jpg',
+      alt: 'Hong Kong-Zhuhai-Macao Bridge port inspection building, a Ma Steel catalogue application reference'
     },
     {
-      image: '/images-webp/pullin-2.webp',
-      alt: 'Modern retail shelving system'
+      image: '/images/masteel/steel-coils.jpg',
+      alt: 'Industrial building roof and wall cladding shown in the Ma Steel catalogue'
     },
     {
-      image: '/images-webp/pullin-3.webp',
-      alt: 'Boutique store display solutions'
+      image: '/images/masteel/project-metro.jpg',
+      alt: 'Shenzhen Metro Line 6 noise barrier, a Ma Steel catalogue application reference'
     },
     {
-      image: '/images-webp/pullin-4.webp',
-      alt: 'Professional garment racks'
+      image: '/images/masteel/logistics-roof.jpg',
+      alt: 'Logistics warehouse roof shown in the Ma Steel functional coating catalogue'
     },
     {
-      image: '/images-webp/pullin-5.webp',
-      alt: 'Custom retail fixtures'
+      image: '/images/masteel/project-kunming.jpg',
+      alt: 'Kunming Convention and Exhibition Center, a Ma Steel catalogue application reference'
     },
     {
-      image: '/images-webp/pullin-6.webp',
-      alt: 'Store interior design'
-    },
-    {
-      image: '/images-webp/pullin-7.webp',
-      alt: 'Display showcase systems'
-    },
-    {
-      image: '/images-webp/pullin-8.webp',
-      alt: 'Commercial furniture solutions'
+      image: '/images/masteel/coating-control-room.jpg',
+      alt: 'Coating production control room shown in the Ma Steel catalogue'
     }
   ]
 

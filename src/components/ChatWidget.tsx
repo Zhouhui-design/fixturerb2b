@@ -1385,12 +1385,12 @@ const ChatWidget = () => {
                     <p className="text-xs text-gray-500 text-center mb-3">Or contact us directly:</p>
                     <div className="space-y-2">
                       <a
-                        href={`mailto:sardenesy@fixr2026.com?subject=Inquiry from ${encodeURIComponent(userName || 'Customer')}&body=${encodeURIComponent('Hello, I would like to inquire about...')}`}
+                        href={`mailto:sardenesy@gmail.com?subject=Inquiry from ${encodeURIComponent(userName || 'Customer')}&body=${encodeURIComponent('Hello, I would like to inquire about...')}`}
                         className="flex items-center justify-center space-x-2 px-3 py-2 bg-blue-50 hover:bg-blue-100 rounded-lg transition-colors text-sm text-blue-700"
                         onClick={() => console.log('Opening email client...')}
                       >
                         <Mail className="w-4 h-4" />
-                        <span>Email: sardenesy@fixr2026.com</span>
+                        <span>Email: sardenesy@gmail.com</span>
                       </a>
                       <a
                         href="tel:+8618627407019"

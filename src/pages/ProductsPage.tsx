@@ -6,7 +6,8 @@ import SchemaMarkup from '../components/SchemaMarkup'
 import PageMeta from '../components/seo/PageMeta'
 
 // Full catalog PDF (served as a static asset from /public/downloads)
-const CATALOG_URL = '/downloads/Globalwin-IT-Drones-Catalog.pdf'
+const CATALOG_URL = '/downloads/Ma-Steel-Architectural-Prepainted-Steel-2026.pdf'
+const CATALOG_FILENAME = 'Ma-Steel-Architectural-Prepainted-Steel-2026.pdf'
 
 const catalogLabels: Record<string, string> = {
   en: 'Download Full Catalog (PDF)',
@@ -41,7 +42,7 @@ const ProductsPage = () => {
           </p>
           <a
             href={CATALOG_URL}
-            download="Globalwin-IT-Drones-Catalog.pdf"
+            download={CATALOG_FILENAME}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-8 inline-flex items-center gap-2 px-8 py-3 bg-wood text-white rounded-md font-medium hover:bg-wood-light transition-colors"

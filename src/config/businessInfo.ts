@@ -7,31 +7,38 @@
 
 export const businessInfo = {
   // 基本信息
-  name: 'FixtureRB2B',
-  legalName: 'Guangzhou Fixture RB2B Manufacturing Co., Ltd.',
-  description: 'Professional B2B store fixtures and display solutions for apparel retail. Specializing in clothing racks, display cases, and custom retail fixtures.',
-  
+  name: 'Huihuan International',
+  legalName: 'Taizhou Huihuan International Trading Co., Ltd.',
+  legalNameZh: '台州绘寰国际商贸有限公司',
+  uscc: '91331002MAKHM19P30',
+  description: 'Independent trading, sourcing and export partner presenting Ma Steel 2026 architectural prepainted steel products, including galvanized, galvalume and Zn-Al-Mg substrates, PE/SMP/HDP/PVDF topcoats and functional coating systems. Huihuan is not the manufacturer or an authorized Ma Steel agent.',
+
   // 联系信息
   contact: {
-    email: 'info@fixr2026.com',
+    email: 'sardenesy@gmail.com',
     phone: '+86-18627407019',
-    fax: '+86-20-8888-8889',
-    whatsapp: '+86-18627407019',
+    fax: '',
+    whatsapp: '',
+    telegram: '@sardenesy',
+    zangi: '18-7793-4838',
+    wechat: '18627407019',
+    linkedin: 'https://linkedin.com/in/hui-zhou-926371438',
+    website: 'https://fixr2026.com',
   },
-  
+
   // 地址信息
   address: {
-    streetAddress: 'Room B117, 12th Floor, Building 4, Hengqi Business Center, Shangcheng District',
-    addressLocality: 'Hangzhou',
+    streetAddress: 'Workstation 5F001-8-18, Block D, No. 89 Yintai Road, Hongjia Subdistrict',
+    addressLocality: 'Jiaojiang District, Taizhou',
     addressRegion: 'Zhejiang Province',
-    postalCode: '310000',
+    postalCode: '318000',
     addressCountry: 'CN',
   },
-  
-  // 地理坐标（广州）
+
+  // 地理坐标（台州椒江）
   geo: {
-    latitude: '23.1291',
-    longitude: '113.2644',
+    latitude: '28.6751',
+    longitude: '121.4440',
   },
   
   // 营业时间
@@ -45,20 +52,17 @@ export const businessInfo = {
     sunday: 'closed',
   },
   
-  // 社交媒体链接
+  // 社交媒体链接（仅真实链接）
   socialMedia: {
-    facebook: 'https://facebook.com/fixturerb2b',
-    instagram: 'https://instagram.com/fixturerb2b',
-    linkedin: 'https://linkedin.com/company/fixturerb2b',
-    twitter: 'https://twitter.com/fixturerb2b',
-    youtube: 'https://youtube.com/@fixturerb2b',
+    linkedin: 'https://linkedin.com/in/hui-zhou-926371438',
+    website: 'https://fixr2026.com',
   },
-  
+
   // 业务类型
   businessType: [
-    'StoreFixtureManufacturer',
-    'RetailEquipmentSupplier',
-    'DisplaySolutionProvider',
+    'Exporter',
+    'TradingCompany',
+    'SourcingService',
   ],
   
   // 服务区域
@@ -72,6 +76,9 @@ export const businessInfo = {
     'South Korea',
     'Australia',
     'Singapore',
+    'United Arab Emirates',
+    'Brazil',
+    'Russia',
   ],
   
   // 支付方式
@@ -85,19 +92,18 @@ export const businessInfo = {
   
   // 认证和资质
   certifications: [
-    'ISO 9001:2015',
-    'FSC Certified',
-    'SGS Verified',
+    'China Customs Registration — China International Trade Single Window',
+    'Business License (Unified Social Credit Code 91331002MAKHM19P30)',
   ],
-  
+
   // 成立年份
-  foundingDate: '2015',
-  
+  foundingDate: '2026',
+
   // 员工数量范围
-  numberOfEmployees: '50-100',
-  
+  numberOfEmployees: '1-10',
+
   // 年营业额范围
-  annualRevenue: '$5M - $10M USD',
+  annualRevenue: 'Not disclosed',
 }
 
 /**

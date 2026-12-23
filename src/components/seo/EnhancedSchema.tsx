@@ -22,13 +22,6 @@ interface FAQItem {
   answer: string
 }
 
-interface ReviewSchemaProps {
-  author: string
-  rating: number
-  reviewBody: string
-  datePublished: string
-}
-
 /**
  * 动态注入JSON-LD结构化数据
  */
@@ -52,10 +45,10 @@ export const ProductSchema = ({
   name, 
   description, 
   image, 
-  brand = 'FixtureRB2B',
+  brand = 'Ma Steel',
   price,
   currency = 'USD',
-  availability = 'InStock'
+  availability
 }: ProductSchemaProps) => {
   useEffect(() => {
     const schema = {
@@ -73,10 +66,10 @@ export const ProductSchema = ({
           '@type': 'Offer',
           priceCurrency: currency,
           price,
-          availability: `https://schema.org/${availability}`,
+          ...(availability && { availability: `https://schema.org/${availability}` }),
           seller: {
             '@type': 'Organization',
-            name: brand
+            name: 'Taizhou Huihuan International Trading Co., Ltd.'
           }
         }
       })
@@ -150,57 +143,6 @@ export const FAQSchema = ({ questions }: { questions: FAQItem[] }) => {
 }
 
 /**
- * Review/Rating Schema - 评价结构化数据
- */
-export const ReviewSchema = ({ 
-  productName,
-  reviews 
-}: { 
-  productName: string
-  reviews: ReviewSchemaProps[] 
-}) => {
-  useEffect(() => {
-    const averageRating = reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
-    
-    const schema = {
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: productName,
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: averageRating.toFixed(1),
-        reviewCount: reviews.length,
-        bestRating: '5',
-        worstRating: '1'
-      },
-      review: reviews.map(r => ({
-        '@type': 'Review',
-        author: {
-          '@type': 'Person',
-          name: r.author
-        },
-        datePublished: r.datePublished,
-        reviewRating: {
-          '@type': 'Rating',
-          ratingValue: r.rating.toString(),
-          bestRating: '5'
-        },
-        reviewBody: r.reviewBody
-      }))
-    }
-
-    injectSchema(schema)
-
-    return () => {
-      const scripts = document.querySelectorAll(`script[data-schema-type="Product"]`)
-      scripts.forEach(script => script.remove())
-    }
-  }, [productName, reviews])
-
-  return null
-}
-
-/**
  * LocalBusiness Schema - 本地业务结构化数据
  */
 export const LocalBusinessSchema = () => {
@@ -210,7 +152,7 @@ export const LocalBusinessSchema = () => {
       '@type': 'LocalBusiness',
       name: businessInfo.name,
       legalName: businessInfo.legalName,
-      description: businessInfo.description,
+      description: 'Independent trading, sourcing and export service provider for prepainted and color-coated steel and other Chinese supply needs; not a steel manufacturer or authorized Ma Steel agent.',
       url: 'https://fixr2026.com',
       logo: 'https://fixr2026.com/logo.png',
       image: 'https://fixr2026.com/images/factory-workshop.jpg',
@@ -262,19 +204,20 @@ export const EnhancedOrganizationSchema = () => {
     const schema = {
       '@context': 'https://schema.org',
       '@type': 'Organization',
-      name: 'FixtureRB2B',
+      name: 'Taizhou Huihuan International Trading Co., Ltd.',
+      alternateName: 'Huihuan International',
       url: 'https://fixr2026.com',
       logo: 'https://fixr2026.com/logo.png',
-      description: 'Professional B2B store fixtures and display solutions for apparel retail',
-      foundingDate: '2020',
-      numberOfEmployees: '50-100',
+      description: 'Independent trading, sourcing and export service provider connecting global buyers with Chinese suppliers, including prepainted and color-coated steel information from Ma Steel’s 2026 architectural catalogue. Huihuan International is not the manufacturer or an authorized Ma Steel agent.',
+      foundingDate: '2026-07-06',
+      taxID: '91331002MAKHM19P30',
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'CN'
       },
       contactPoint: {
         '@type': 'ContactPoint',
-        email: 'info@fixr2026.com',
+        email: 'sardenesy@gmail.com',
         contactType: 'sales',
         availableLanguage: ['English', 'Chinese', 'Spanish', 'French', 'German', 'Japanese', 'Korean', 'Portuguese', 'Russian', 'Arabic']
       },

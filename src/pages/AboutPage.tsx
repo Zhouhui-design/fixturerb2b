@@ -1,37 +1,11 @@
 import { useState, useEffect, useRef } from 'react'
-import { Helmet } from 'react-helmet-async'
-import { RotateCw, X, Compass, Factory, Handshake, ShieldCheck, Ship, Linkedin, Mail, MessageCircle, Send, Globe } from 'lucide-react'
+import { RotateCw, X, Compass, Factory, Handshake, ShieldCheck, Ship, Linkedin, Mail, Send, Globe, Phone } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import PageMeta from '../components/seo/PageMeta'
 
 const AboutPage = () => {
-  const { t, language } = useLanguage()
+  const { t } = useLanguage()
   const a = t.aboutPage
-
-  // Dynamic title and meta tags based on language
-  const pageTitle = language === 'ru'
-    ? 'О нас - Huihuan International | Глобальный сорсинг и подбор поставщиков в Китае'
-    : language === 'zh'
-    ? '关于我们 - 绘寰国际 | 一站式全球采购与供应链匹配'
-    : language === 'es'
-    ? 'Sobre Nosotros - Huihuan International | Abastecimiento Global y Cadena de Suministro'
-    : language === 'fr'
-    ? 'À Propos - Huihuan International | Sourcing Mondial et Chaîne d’Approvisionnement'
-    : language === 'de'
-    ? 'Über Uns - Huihuan International | Global Sourcing und Lieferkettenvermittlung'
-    : language === 'ja'
-    ? '会社概要 - Huihuan International | グローバルソーシング・サプライチェーンマッチング'
-    : language === 'ko'
-    ? '회사 소개 - Huihuan International | 글로벌 소싱 및 공급망 매칭'
-    : language === 'ar'
-    ? 'من نحن - Huihuan International | التوريد العالمي وإدارة سلاسل الإمداد'
-    : language === 'pt'
-    ? 'Sobre Nós - Huihuan International | Sourcing Global e Cadeia de Suprimentos'
-    : 'About Us - Huihuan International | One-Stop Global Sourcing & Supply Chain Matching'
-
-  const pageDescription = language === 'ru'
-    ? 'Huihuan International (Тайчжоу) — глобальный сорсинг и подбор проверенных поставщиков в Китае, включая линейку БПЛА Likiu. Аудит заводов, контроль качества, прозрачные сделки.'
-    : 'Huihuan International (Taizhou Huihuan International Trading Co., Ltd.) — one-stop global sourcing and supply chain matching, including the Likiu UAV, UGV and counter-UAV product line. Factory audits, QC, transparent direct-sign direct-pay trade.'
 
   // Image viewer state
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
@@ -88,17 +62,17 @@ const AboutPage = () => {
   }
 
   const stats = [
-    { value: a?.stat1Value || '10+', label: a?.stat1Label || 'Years of procurement experience' },
-    { value: a?.stat2Value || '3000+', label: a?.stat2Label || 'Vetted supplier factories' },
-    { value: a?.stat3Value || '1400+', label: a?.stat3Label || 'Product sub-categories covered' },
-    { value: a?.stat4Value || '1%', label: a?.stat4Label || 'Transparent service fee' }
+    { value: a?.stat1Value || '505,000 t', label: a?.stat1Label || 'Total production capacity listed in the Ma Steel catalogue; not Huihuan capacity' },
+    { value: a?.stat2Value || '1,000+', label: a?.stat2Label || 'Colours stated as supplied in the catalogue; availability varies by order' },
+    { value: a?.stat3Value || '10–20 yr', label: a?.stat3Label || 'Catalogue warranty reference by topcoat; subject to actual warranty terms' },
+    { value: a?.stat4Value || 'C4–C5', label: a?.stat4Label || 'Industrial exposure environments described for Youcai; confirm project suitability' }
   ]
 
   const steps = [
-    { icon: Compass, title: a?.step1Title || '1. Requirement Analysis & Matching', desc: a?.step1Desc || 'Tell us what you need. We analyse the requirement and match it against 3,000+ vetted supplier factories.' },
+    { icon: Compass, title: a?.step1Title || '1. Requirement Review', desc: a?.step1Desc || 'Tell us the application, exposure environment, dimensions, standard, steel grade, coating, colour and estimated quantity.' },
     { icon: ShieldCheck, title: a?.step2Title || '2. Supplier Verification & Audit', desc: a?.step2Desc || 'We verify business licences, audit production capability and shortlist only factories that pass.' },
     { icon: Handshake, title: a?.step3Title || '3. Negotiation & Sampling', desc: a?.step3Desc || 'We negotiate pricing, arrange samples and iterate until the specification is right.' },
-    { icon: Factory, title: a?.step4Title || '4. Transparent Trade Execution', desc: a?.step4Desc || 'One shared group chat with you, us and the factory. Contract and payment go directly from you to the factory — no hidden markups.' },
+    { icon: Factory, title: a?.step4Title || '4. Contract & Order Confirmation', desc: a?.step4Desc || 'The contracting entity, payment terms, technical acceptance and responsibilities are confirmed in the transaction documents.' },
     { icon: Ship, title: a?.step5Title || '5. Quality Control & Shipment', desc: a?.step5Desc || 'In-process monitoring, pre-shipment inspection, export documentation and logistics supervision until goods arrive.' }
   ]
 
@@ -107,37 +81,34 @@ const AboutPage = () => {
     { label: a?.usccLabel || 'Unified Social Credit Code', value: a?.usccValue || '91331002MAKHM19P30' },
     { label: a?.foundedLabel || 'Date of Establishment', value: a?.foundedValue || '6 July 2026' },
     { label: a?.legalRepLabel || 'Legal Representative', value: a?.legalRepValue || 'Zhou Hui' },
+    { label: a?.companyTypeLabel || 'Company Type', value: a?.companyTypeValue || 'Limited liability company (solely owned by a natural person)' },
+    { label: a?.registeredCapitalLabel || 'Registered Capital', value: a?.registeredCapitalValue || 'CNY 10,000' },
+    { label: a?.registrationStatusLabel || 'Registration Status', value: a?.registrationStatusValue || 'Active / Open' },
+    { label: a?.registrationAuthorityLabel || 'Registration Authority', value: a?.registrationAuthorityValue || 'Taizhou Jiaojiang District Market Supervision Administration' },
+    { label: a?.businessScopeLabel || 'Relevant Registered Business Scope', value: a?.businessScopeValue || 'Import and export agency; import and export of technology and goods; wholesale of coatings (excluding hazardous chemicals); building materials, non-ferrous metal alloys, machinery and electronic products; trade brokerage and related technical services.' },
     { label: a?.addressLabel || 'Registered Address', value: a?.addressValue || 'Workstation 5F001-8-18, Block D, No. 89 Yintai Road, Hongjia Subdistrict, Jiaojiang District, Taizhou, Zhejiang, China' }
   ]
 
-  const buyingItems = (a?.buyingItems || 'Sulfur, White Sugar, Memory (RAM), Hard Drives, Graphics Cards, Servers, PCTG, PCTA').split(/[,，、]/).map(s => s.trim()).filter(Boolean)
-  const sellingItems = (a?.sellingItems || 'Drones & Unmanned Systems, 3D-Printed Houses, Furniture, Plastics (PVC/PE/EPS), Chemicals (Methanol/Lubricants), Electronics (Batteries/Cables), Machinery (Pumps/Molds), Hardware & Tools, Garments, Toys, Frozen Food — and 70+ more').split(/[,，、]/).map(s => s.trim()).filter(Boolean)
+  const buyingItems = (a?.buyingItems || 'Supplier communication, product and specification review, samples and documentation, China sourcing coordination').split(/[,，、]/).map(s => s.trim()).filter(Boolean)
+  const sellingItems = (a?.sellingItems || 'Prepainted steel coils and sheets, roofing and wall cladding, PE/SMP/HDP/PVDF systems, functional coatings, Zn-Al-Mg substrates').split(/[,，、]/).map(s => s.trim()).filter(Boolean)
 
   return (
     <>
       {/* SEO Meta Tags */}
       <PageMeta page="about" />
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDescription} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDescription} />
-        {language === 'ru' && <link rel="canonical" href="https://fixr2026.com/ru/about" />}
-      </Helmet>
-
       <div className="min-h-screen">
         {/* Hero Section */}
         <div className="bg-gradient-to-br from-slate-50 to-blue-50 dark:from-slate-900 dark:to-slate-800 py-20 border-b">
           <div className="container-custom text-center">
             <div className="inline-block bg-blue-100 dark:bg-blue-900/30 text-blue-800 dark:text-blue-200 px-4 py-1 rounded-full text-sm font-medium mb-6">
-              {a?.heroBadge || 'GLOBAL SOURCING & SUPPLY CHAIN MATCHING'}
+              {a?.heroBadge || 'INDEPENDENT SOURCING & EXPORT PARTNER'}
             </div>
-            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent" dangerouslySetInnerHTML={{ __html: a?.heroTitle || 'One-stop global sourcing,<br />done transparently.' }} />
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:to-slate-300 bg-clip-text text-transparent" dangerouslySetInnerHTML={{ __html: a?.heroTitle || 'Independent sourcing for<br />prepainted steel, clearly specified.' }} />
             <p className="text-xl md:text-2xl text-slate-600 dark:text-slate-300 mb-4 font-medium">
-              {a?.heroSubtitle || 'We match global buyers with verified Chinese manufacturers — and help Chinese sellers reach the world.'}
+              {a?.heroSubtitle || 'Independent trade, sourcing and export support — with a focused architectural prepainted steel range.'}
             </p>
             <p className="text-lg text-slate-500 dark:text-slate-400 max-w-3xl mx-auto mb-8">
-              {a?.heroDescription || 'Taizhou Huihuan International Trading Co., Ltd. (Huihuan International) was founded in July 2026 in Taizhou, Zhejiang — a one-stop sourcing partner covering supplier vetting, factory audits, production monitoring, quality control and shipment supervision.'}
+              {a?.heroDescription || 'Taizhou Huihuan International Trading Co., Ltd. was established on 6 July 2026 in Taizhou, Zhejiang. Our architectural steel range presents Ma Steel 2026 catalogue products alongside independent sourcing, inspection and export coordination.'}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a href="/contact" className="btn-primary inline-block">{a?.startProject || 'Talk to our team ->'}</a>
@@ -153,8 +124,8 @@ const AboutPage = () => {
             <div className="max-w-4xl space-y-6 text-lg leading-relaxed text-slate-700 dark:text-slate-300">
               <p dangerouslySetInnerHTML={{ __html: a?.storyP1 || '<strong>Huihuan International is an independent trading company — not a factory.</strong> We sit on your side of the table: sourcing, verifying and managing Chinese suppliers so you can buy with confidence.' }} />
               <p>{a?.storyP2 || 'Our mission is two-way matching — finding the right Chinese buyers for global sellers, and the right Chinese suppliers for global buyers. One team covers requirement analysis, supplier verification, price negotiation, sampling and on-the-ground quality control.'}</p>
-              <p dangerouslySetInnerHTML={{ __html: a?.storyP3 || 'In unmanned systems, we promote and export the <strong>Likiu product line</strong> manufactured by our partner factory Zhongke Lijiu (Jinan) Robot Co., Ltd. — a high-tech enterprise (Cert. No. GR202237005649) covering agricultural, heavy-lift cargo, firefighting, tethered, reconnaissance and counter-UAV platforms.' }} />
-              <p>{a?.storyP4 || 'Contracts and payments go directly between buyer and factory. We orchestrate the process end to end — and if a factory ever fails to deliver, we take over and make it right.'}</p>
+              <p dangerouslySetInnerHTML={{ __html: a?.storyP3 || 'For color-coated architectural steel, we present the <strong>Ma Steel 2026 environmental building product catalogue</strong> as the manufacturer reference. Huihuan provides sourcing, communication, inspection and export coordination; we are not the manufacturer and do not claim to be an authorized or exclusive Ma Steel agent.' }} />
+              <p>{a?.storyP4 || 'Contracting and payment arrangements are confirmed for each transaction. Technical data, colour availability, delivery, inspection and warranty terms must be stated in the relevant sales and mill documents.'}</p>
             </div>
           </div>
         </section>
@@ -224,29 +195,12 @@ const AboutPage = () => {
                   </div>
                   <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 text-center font-medium">{a?.founderName || 'Zhou Hui'}</p>
                 </div>
-                <div>
-                  <div
-                    className="aspect-square bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-700 dark:to-slate-600 rounded-2xl flex items-center justify-center overflow-hidden relative group cursor-pointer shadow-md"
-                    onDoubleClick={() => handleDoubleClick('/images/founder-export-id.jpg')}
-                  >
-                    <img
-                      src="/images/founder-export-id.jpg"
-                      alt={a?.exportIdPhotoAlt || 'Zhou Hui holding a handwritten sign reading Export ID 47631'}
-                      className="w-full h-full object-cover transition-transform duration-300"
-                      style={{ transform: `rotate(${imageRotation['/images/founder-export-id.jpg'] || 0}deg)` }}
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center gap-2">
-                      <button
-                        onClick={(e) => { e.stopPropagation(); handleRotate('/images/founder-export-id.jpg') }}
-                        className="p-2 bg-white rounded-full hover:bg-gray-100 transition-colors"
-                        title="Rotate 90°"
-                      >
-                        <RotateCw className="w-5 h-5 text-gray-700" />
-                      </button>
-                    </div>
-                  </div>
-                  <p className="text-sm text-slate-500 dark:text-slate-400 mt-2 text-center">{a?.exportIdCaption || 'Identity verification photo — Export ID 47631'}</p>
+                <div className="aspect-square rounded-2xl bg-gradient-to-br from-slate-900 to-blue-950 text-white p-8 flex flex-col justify-center shadow-md">
+                  <Globe className="w-10 h-10 text-blue-300 mb-6" />
+                  <p className="text-xl font-semibold mb-3">Zhou Hui / 周辉</p>
+                  <p className="text-white/70 leading-relaxed">Sourcing · Supplier communication · Inspection coordination · Export documentation</p>
+                  <a href="mailto:sardenesy@gmail.com" className="mt-6 inline-flex items-center gap-2 text-blue-200 hover:text-white break-all"><Mail className="w-4 h-4 shrink-0" />sardenesy@gmail.com</a>
+                  <a href="tel:+8618627407019" className="mt-3 inline-flex items-center gap-2 text-blue-200 hover:text-white"><Phone className="w-4 h-4 shrink-0" />+86 186 2740 7019</a>
                 </div>
               </div>
               {/* Bio */}
@@ -351,7 +305,7 @@ const AboutPage = () => {
         <section className="py-20">
           <div className="container-custom">
             <h2 className="text-3xl md:text-4xl font-bold mb-4 border-l-4 border-blue-600 pl-6">{a?.tradeTitle || 'What We Buy & Sell'}</h2>
-            <p className="text-lg text-slate-500 dark:text-slate-400 mb-12 pl-6">{a?.tradeSubtitle || 'Two-way trade matching across 80+ product categories.'}</p>
+            <p className="text-lg text-slate-500 dark:text-slate-400 mb-12 pl-6">{a?.tradeSubtitle || 'Current architectural steel focus, backed by general sourcing and export coordination.'}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {/* Buying */}
               <div className="bg-gradient-to-br from-emerald-50 to-teal-50 dark:from-emerald-900/20 dark:to-teal-900/20 rounded-2xl p-8 border border-emerald-200 dark:border-emerald-800">
@@ -366,7 +320,7 @@ const AboutPage = () => {
               {/* Selling */}
               <div className="bg-gradient-to-br from-blue-50 to-indigo-50 dark:from-blue-900/20 dark:to-indigo-900/20 rounded-2xl p-8 border border-blue-200 dark:border-blue-800">
                 <h3 className="text-xl font-bold mb-2 text-blue-800 dark:text-blue-300">{a?.sellingTitle || 'We Sell (for global buyers)'}</h3>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">{a?.sellingDesc || 'Verified Chinese supply across 80+ categories — including our flagship drone product line.'}</p>
+                <p className="text-sm text-slate-600 dark:text-slate-300 mb-5">{a?.sellingDesc || 'Current focus: Ma Steel color-coated steel products. Final supply route, specifications and commercial terms are confirmed for each order.'}</p>
                 <div className="flex flex-wrap gap-2">
                   {sellingItems.map((item, i) => (
                     <span key={i} className="px-3 py-1.5 bg-white dark:bg-slate-800 rounded-full text-sm font-medium text-slate-700 dark:text-slate-200 border border-blue-200 dark:border-blue-700">{item}</span>
@@ -384,21 +338,15 @@ const AboutPage = () => {
             <p className="text-lg text-white/80 max-w-2xl mx-auto mb-10">{a?.ctaDescription || 'Send us your requirement — we reply with matched suppliers, a realistic lead time and a transparent quotation.'}</p>
             <div className="flex flex-wrap justify-center gap-4 mb-8">
               <a href="/contact" className="btn-primary inline-block bg-white !text-blue-900 hover:bg-blue-50">{a?.getInTouch || 'Get in Touch'}</a>
-              <a href="https://wa.me/8618627407019" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
-                <MessageCircle className="w-5 h-5" /> WhatsApp +86 186 2740 7019
-              </a>
               <a href="https://t.me/sardenesy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
                 <Send className="w-5 h-5" /> Telegram @sardenesy
               </a>
               <a href="mailto:sardenesy@gmail.com" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
                 <Mail className="w-5 h-5" /> sardenesy@gmail.com
               </a>
-              <a href="https://x2xhub.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-5 py-3 bg-white/10 hover:bg-white/20 rounded-xl font-medium transition-colors">
-                <Globe className="w-5 h-5" /> x2xhub.com
-              </a>
             </div>
             <p className="text-sm text-white/60">
-              WeChat {18627407019} · Zangi 18-7793-4838 · Telegram @turrit
+              WeChat 18627407019 · Zangi 18-7793-4838 · Telegram @sardenesy
               {' — '}{a?.contactNote || 'We usually reply within one business day.'}
             </p>
           </div>

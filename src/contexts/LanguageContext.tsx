@@ -101,6 +101,16 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const initializeLanguage = async () => {
+      // A locale-prefixed URL is an explicit page language, not merely a
+      // routing alias. Apply it before the saved/browser preference so the
+      // Russian page renders Russian content and a /ru canonical on load.
+      const firstPathSegment = window.location.pathname.split('/').filter(Boolean)[0]
+      if (firstPathSegment === 'ru') {
+        setLanguageState('ru')
+        setIsInitialized(true)
+        return
+      }
+
       // Priority 1: Check localStorage (user's explicit choice)
       const saved = localStorage.getItem('language')
       if (saved && translations[saved as Language]) {

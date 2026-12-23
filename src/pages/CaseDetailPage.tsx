@@ -37,7 +37,8 @@ const CaseDetailPage = () => {
   }
 
   const images = caseStudy.galleryImages || []
-  const caseName = caseStudy.name || 'Case Study'
+  const caseName = t.cases.items[caseId - 1]?.name || caseStudy.name
+  const caseResult = t.cases.items[caseId - 1]?.result || caseStudy.result
 
   // Image viewer state
   const [selectedImage, setSelectedImage] = useState<string | null>(null)
@@ -95,6 +96,13 @@ const CaseDetailPage = () => {
 
   return (
     <div className="min-h-screen py-20">
+      <PageMeta
+        page="cases"
+        title={`${caseName} | Application Reference | Huihuan International`}
+        description={`${caseName}: ${caseResult}. Application reference from the Ma Steel 2026 catalogue, not a project supplied by Huihuan.`}
+        canonicalPath={`/cases/${caseId}`}
+        image={`https://fixr2026.com${images[0]}`}
+      />
       <div className="container-custom">
         <button
           onClick={() => navigate('/cases')}
@@ -104,7 +112,12 @@ const CaseDetailPage = () => {
         </button>
 
         <div className="max-w-6xl mx-auto">
-          <h1 className="text-3xl md:text-4xl font-bold mb-8">{caseName}</h1>
+          <h1 className="text-3xl md:text-4xl font-bold mb-4">{caseName}</h1>
+          <p className="text-lg text-wood font-medium mb-4">{caseResult}</p>
+          <div className="mb-8 rounded-xl border border-slate-200 bg-slate-50 p-5 text-sm leading-relaxed text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            <strong className="block mb-2 text-slate-900 dark:text-white">{t.caseDetail?.projectOverview || 'Reference Project'}</strong>
+            {t.caseDetail?.projectOverviewDesc}
+          </div>
           
           {/* Image Gallery - Show for all cases with images */}
           {images.length > 0 ? (
@@ -154,6 +167,19 @@ const CaseDetailPage = () => {
               <p className="text-lg">No images available for this case study yet.</p>
             </div>
           )}
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {[t.caseDetail?.result1, t.caseDetail?.result2, t.caseDetail?.result3].map((text, index) => (
+              <div key={index} className="rounded-lg bg-white p-5 text-sm text-slate-600 shadow-sm dark:bg-slate-800 dark:text-slate-300">
+                {text}
+              </div>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <button onClick={() => navigate('/contact')} className="btn-primary">
+              {t.caseDetail?.startProject || 'Discuss Your Project'}
+            </button>
+          </div>
         </div>
       </div>
 

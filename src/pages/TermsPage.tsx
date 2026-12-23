@@ -36,7 +36,7 @@ const TermsPage = () => {
               </div>
               <div>
                 <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
-                  {language === 'zh' ? '欢迎使用 FixtureRB2B' : 'Welcome to FixtureRB2B'}
+                  {language === 'zh' ? '欢迎使用绘寰国际服务' : 'Welcome to Huihuan International'}
                 </h2>
                 <p className="text-slate-600 dark:text-slate-300">
                   {language === 'zh' 
@@ -58,8 +58,8 @@ const TermsPage = () => {
               <div className="text-slate-600 dark:text-slate-300 space-y-3 ml-11">
                 <p>
                   {language === 'zh'
-                    ? 'FixtureRB2B 是一家专业的商业家具制造商，提供定制展示解决方案、OEM/ODM 服务。我们专注于为服装零售店提供高质量的展示架、柜台和其他商店设备。'
-                    : 'FixtureRB2B is a professional commercial furniture manufacturer providing custom display solutions and OEM/ODM services. We specialize in high-quality display racks, counters, and other store fixtures for apparel retail stores.'}
+                    ? '绘寰国际（台州绘寰国际商贸有限公司）是一家独立的贸易、采购与出口服务提供商，为全球买家提供供应商沟通、规格核对、样品协调、检验及出口单证等服务。本网站的建筑彩涂钢产品资料来自马钢 2026 年产品目录；绘寰国际不是制造商，也不声称是马钢授权或独家代理商。'
+                    : 'Huihuan International (Taizhou Huihuan International Trading Co., Ltd.) is an independent trading, sourcing and export service provider. We support supplier communication, specification review, sampling, inspection and export documentation. Architectural prepainted steel information on this website comes from the Ma Steel 2026 catalogue; Huihuan is not the manufacturer and does not claim to be an authorized or exclusive Ma Steel agent.'}
                 </p>
               </div>
             </section>
@@ -287,7 +287,7 @@ const TermsPage = () => {
                   <div className="space-y-2 text-sm">
                     <p className="flex items-center space-x-2">
                       <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span className="text-slate-700 dark:text-slate-300">Email: sardenesy@fixr2026.com</span>
+                      <span className="text-slate-700 dark:text-slate-300">Email: sardenesy@gmail.com</span>
                     </p>
                     <p className="flex items-center space-x-2">
                       <CheckCircle className="w-4 h-4 text-green-600" />

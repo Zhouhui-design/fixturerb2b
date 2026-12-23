@@ -68,7 +68,7 @@ const Navbar = () => {
             className="flex items-center space-x-2 group"
           >
             <div className="text-white font-bold text-2xl tracking-tight transition-colors duration-300 group-hover:text-wood">
-              Fixture<span className="text-wood group-hover:text-white transition-colors duration-300">RB2B</span>
+              Huihuan<span className="text-wood group-hover:text-white transition-colors duration-300"> International</span>
             </div>
           </button>
 

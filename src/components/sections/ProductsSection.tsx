@@ -6,12 +6,16 @@ import { Card, CardContent } from '../ui/card'
 import { useLanguage } from '../../contexts/LanguageContext'
 import { getProductImages } from '../../config/products'
 
-const ProductsSection = () => {
+interface ProductsSectionProps {
+  limit?: number
+}
+
+const ProductsSection = ({ limit }: ProductsSectionProps = {}) => {
   const navigate = useNavigate()
   const { t } = useLanguage()
   const [hoveredProduct, setHoveredProduct] = useState<number | null>(null)
 
-  const products = t.products.items.map((item, index) => {
+  const products = t.products.items.slice(0, limit).map((item, index) => {
     const productId = index + 1
     const images = getProductImages(productId)
     
@@ -28,10 +32,10 @@ const ProductsSection = () => {
   return (
     <section id="products" className="section-padding bg-gradient-to-b from-secondary to-background">
       <div className="container-custom">
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 fade-in-up">
+        <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6 fade-in-up">
           <div>
             <h2 className="heading-2 mb-2 gradient-text">{t.products.title}</h2>
-            <p className="text-muted-foreground text-lg">{t.products.subtitle}</p>
+            <p className="text-muted-foreground text-lg max-w-4xl">{t.products.subtitle}</p>
           </div>
           <button
             onClick={() => navigate('/products')}

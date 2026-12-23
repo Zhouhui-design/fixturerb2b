@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite --port 8090",
     "build": "tsc -b && vite build",
+    "build:seo": "npm run build && node scripts/prerender-seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -29,6 +30,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.49",
+    "puppeteer-core": "^25.16.0",
     "react-helmet-async": "^3.0.0",
     "sharp": "^0.34.5",
     "supabase": "^2.93.0",

@@ -2,9 +2,23 @@ import { useNavigate } from 'react-router-dom'
 import { Calendar, User, Clock, ArrowRight } from 'lucide-react'
 import { blogPosts } from '../data/blogPosts'
 import PageMeta from '../components/seo/PageMeta'
+import { useLanguage } from '../contexts/LanguageContext'
 
 const BlogPage = () => {
   const navigate = useNavigate()
+  const { language } = useLanguage()
+  const subtitles: Record<string, string> = {
+    en: 'Practical buying guides for prepainted and color-coated steel: substrate and coating selection, specifications, quotation checks, inspection and export.',
+    zh: '预涂与彩涂钢实用采购指南：基板与涂层选择、规格确认、报价核对、检验和出口。',
+    ru: 'Практические руководства по стали с преднанесённым и цветным покрытием: выбор основы и покрытия, спецификации, проверка предложений, инспекция и экспорт.',
+    es: 'Guías prácticas de compra de acero prepintado y lacado: sustrato, recubrimiento, especificaciones, ofertas, inspección y exportación.',
+    fr: 'Guides d’achat pratique pour l’acier prélaqué et coloré : support, revêtement, spécifications, devis, inspection et exportation.',
+    de: 'Praktische Kaufratgeber für vorbeschichteten und farbbeschichteten Stahl: Substrat, Beschichtung, Spezifikationen, Angebote, Inspektion und Export.',
+    ja: 'プレペイント鋼・カラー鋼板の実践的な購入ガイド。基材と塗装の選定、仕様、見積確認、検査、輸出。',
+    ko: '선도장 및 컬러 코팅 강재 실무 구매 가이드: 소재와 코팅 선택, 사양, 견적 검토, 검사 및 수출.',
+    ar: 'أدلة شراء عملية للصلب المطلي مسبقًا والملون: اختيار الركيزة والطلاء والمواصفات ومراجعة العروض والفحص والتصدير.',
+    pt: 'Guias práticos de compra de aço pré-pintado e revestido: substrato, acabamento, especificações, cotações, inspeção e exportação.'
+  }
 
   return (
     <div className="min-h-screen bg-stone-50 pt-24 pb-16">
@@ -16,7 +30,7 @@ const BlogPage = () => {
             Huihuan Insights
           </h1>
           <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-            Expert advice on platform selection, unmanned systems trends and deployment insight for agriculture, logistics, firefighting and security.
+            {subtitles[language] || subtitles.en}
           </p>
         </div>
 

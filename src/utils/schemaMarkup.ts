@@ -26,13 +26,9 @@ export interface ProductSchema {
   brand: string
   offers: {
     priceCurrency: string
-    availability: string
+    availability?: string
     priceValidUntil?: string
     url: string
-  }
-  aggregateRating?: {
-    ratingValue: string
-    reviewCount: string
   }
 }
 
@@ -108,16 +104,9 @@ export const generateProductSchema = (data: ProductSchema): string => {
       '@type': 'Offer',
       url: data.offers.url,
       priceCurrency: data.offers.priceCurrency,
-      availability: data.offers.availability,
+      ...(data.offers.availability && { availability: data.offers.availability }),
       ...(data.offers.priceValidUntil && { priceValidUntil: data.offers.priceValidUntil })
     },
-    ...(data.aggregateRating && {
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: data.aggregateRating.ratingValue,
-        reviewCount: data.aggregateRating.reviewCount
-      }
-    })
   }
 
   return JSON.stringify(schema, null, 2)
@@ -168,9 +157,9 @@ export const generateWebSiteSchema = (): string => {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'FixtureRB2B',
+    name: 'Huihuan International',
     url: 'https://fixr2026.com',
-    description: 'Professional B2B store fixtures and display solutions for apparel retail',
+    description: 'Prepainted and color-coated steel sourcing, supplier coordination and export support from Huihuan International, an independent Chinese trading company.',
     potentialAction: {
       '@type': 'SearchAction',
       target: 'https://fixr2026.com/products?search={search_term_string}',
@@ -188,13 +177,18 @@ export const generateLocalBusinessSchema = (): string => {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: 'FixtureRB2B',
+    name: 'Taizhou Huihuan International Trading Co., Ltd.',
     image: 'https://fixr2026.com/logo.png',
     url: 'https://fixr2026.com',
-    telephone: '+86-XXX-XXXX-XXXX',
-    email: 'info@fixr2026.com',
+    telephone: '+86-18627407019',
+    email: 'sardenesy@gmail.com',
+    foundingDate: '2026-07-06',
+    taxID: '91331002MAKHM19P30',
     address: {
       '@type': 'PostalAddress',
+      streetAddress: 'Workstation 5F001-8-18, Block D, No. 89 Yintai Road, Hongjia Subdistrict',
+      addressLocality: 'Jiaojiang District, Taizhou',
+      addressRegion: 'Zhejiang',
       addressCountry: 'CN'
     },
     openingHoursSpecification: {

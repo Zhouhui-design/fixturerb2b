@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useParams, useNavigate, Link } from 'react-router-dom'
-import { ChevronLeft, ChevronRight } from 'lucide-react'
+import { ChevronLeft, ChevronRight, Download } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
 import QuoteRequest from '../components/QuoteRequest'
 import SchemaMarkup from '../components/SchemaMarkup'
@@ -61,9 +61,7 @@ const ProductDetailPage = () => {
     description: productDescription,
     image: [`https://fixr2026.com${images[0]}`],
     url: `https://fixr2026.com/products/${id}`,
-    currency: 'USD',
-    rating: '4.8',
-    reviewCount: '120'
+    currency: 'USD'
   }
 
   return (
@@ -167,6 +165,16 @@ const ProductDetailPage = () => {
                 </ul>
               </div>
             </div>
+
+            <a
+              href="/downloads/Ma-Steel-Architectural-Prepainted-Steel-2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mb-4 w-full px-8 py-3 border border-wood text-wood rounded-md font-medium hover:bg-wood/5 transition-colors flex items-center justify-center gap-2"
+            >
+              <Download className="w-5 h-5" />
+              {t.productDetail.downloadSpecs}
+            </a>
 
             <div className="space-y-4">
               <button

@@ -39,9 +39,9 @@ const PrivacyPage = () => {
                   {language === 'zh' ? '您的隐私对我们很重要' : 'Your Privacy Matters to Us'}
                 </h2>
                 <p className="text-slate-600 dark:text-slate-300">
-                  {language === 'zh' 
-                    ? 'FixtureRB2B 致力于保护您的个人信息。本隐私政策说明我们如何收集、使用和保护您的数据。'
-                    : 'FixtureRB2B is committed to protecting your personal information. This privacy policy explains how we collect, use, and protect your data.'}
+                  {language === 'zh'
+                    ? '绘寰国际致力于保护您的个人信息。本隐私政策说明我们如何收集、使用和保护您的数据。'
+                    : 'Huihuan International is committed to protecting your personal information. This privacy policy explains how we collect, use, and protect your data.'}
                 </p>
               </div>
             </div>
@@ -183,8 +183,8 @@ const PrivacyPage = () => {
                 </ul>
                 <p className="mt-3">
                   {language === 'zh'
-                    ? '要行使这些权利，请通过 sardenesy@fixr2026.com 联系我们。'
-                    : 'To exercise these rights, please contact us at sardenesy@fixr2026.com.'}
+                    ? '要行使这些权利，请通过 sardenesy@gmail.com 联系我们。'
+                    : 'To exercise these rights, please contact us at sardenesy@gmail.com.'}
                 </p>
               </div>
             </section>
@@ -277,7 +277,7 @@ const PrivacyPage = () => {
                   <div className="space-y-2 text-sm">
                     <p className="flex items-center space-x-2">
                       <CheckCircle className="w-4 h-4 text-green-600" />
-                      <span className="text-slate-700 dark:text-slate-300">Email: sardenesy@fixr2026.com</span>
+                      <span className="text-slate-700 dark:text-slate-300">Email: sardenesy@gmail.com</span>
                     </p>
                     <p className="flex items-center space-x-2">
                       <CheckCircle className="w-4 h-4 text-green-600" />

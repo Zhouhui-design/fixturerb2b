@@ -1,11 +1,11 @@
 {
-  "name": "FixtureRB2B - Store Fixtures & Display Solutions",
-  "short_name": "FixtureRB2B",
-  "description": "Professional B2B store fixtures for apparel retail",
+  "name": "Huihuan International - Prepainted & Color-Coated Steel Sourcing",
+  "short_name": "Huihuan Steel Sourcing",
+  "description": "Independent trading, sourcing and export support for prepainted and color-coated steel. Product information references Ma Steel’s 2026 catalogue; Huihuan is not the manufacturer or an authorized Ma Steel agent.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",
-  "theme_color": "#2C2C2C",
+  "theme_color": "#0f172a",
   "orientation": "portrait-primary",
   "icons": [
     {

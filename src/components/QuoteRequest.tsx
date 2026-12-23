@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { supabase } from '../lib/supabase'
 import { X, Send, FileText, Shield, CheckCircle } from 'lucide-react'
 import { useLanguage } from '../contexts/LanguageContext'
+import { siteConfig } from '../config/site'
 
 interface QuoteRequestProps {
   productName?: string
@@ -45,15 +46,19 @@ const QuoteRequest = ({ productName, productId, onClose }: QuoteRequestProps) =>
         .from('quote_requests')
         .insert([
           {
-            product_name: productName || 'General Inquiry',
-            product_id: productId,
+            product_name: productName
+              ? `${productName}${productId ? ` (Catalogue #${productId})` : ''}`
+              : 'General steel sourcing inquiry',
             customer_name: formData.name,
             customer_email: formData.email,
             company_name: formData.company,
             country: formData.country,
             phone: formData.phone,
             quantity: formData.quantity,
-            specifications: formData.specifications,
+            specifications: [
+              productId ? `Catalogue product ID: ${productId}` : '',
+              formData.specifications
+            ].filter(Boolean).join('\n'),
             target_price: formData.targetPrice,
             delivery_terms: formData.deliveryTerms,
             payment_terms: formData.paymentTerms,
@@ -362,8 +367,11 @@ const QuoteRequest = ({ productName, productId, onClose }: QuoteRequestProps) =>
           </div>
 
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg">
-              {error}
+            <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg text-sm">
+              <p>{error}</p>
+              <p className="mt-2">
+                Email: <a className="font-medium underline break-all" href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent(`RFQ: ${productName || 'Steel products'}`)}`}>{siteConfig.contact.email}</a>
+              </p>
             </div>
           )}
 

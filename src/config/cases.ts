@@ -1,179 +1,61 @@
 /**
- * Centralized configuration for case study images
- * Makes it easy to add new cases without modifying component code
+ * Application references published in the Ma Steel 2026 catalogue.
+ * These are not represented as projects supplied by Huihuan.
  */
 
 export interface CaseImageConfig {
   id: number
   name: string
   result: string
-  coverImage: string // Main image for the case listing
-  galleryImages: string[] // All images for the case detail page
+  coverImage: string
+  galleryImages: string[]
+  material: string
 }
 
 export const caseStudies: CaseImageConfig[] = [
   {
     id: 1,
-    name: 'French Light Luxury Lingerie',
-    result: 'Custom retail display solution',
-    coverImage: '/images/pullin-1.jpg',
-    galleryImages: [
-      '/images/pullin-1.jpg',
-      '/images/pullin-2.jpg',
-      '/images/pullin-3.jpg',
-      '/images/pullin-4.jpg',
-      '/images/pullin-5.jpg',
-      '/images/pullin-6.jpg',
-      '/images/pullin-7.jpg',
-      '/images/pullin-8.jpg'
-    ]
+    name: 'Hong Kong-Zhuhai-Macao Bridge Port Inspection Building',
+    result: 'PVDF / Porcelain Blue / TS350GD / Z275',
+    coverImage: '/images/masteel/project-hzmb.jpg',
+    galleryImages: ['/images/masteel/project-hzmb.jpg'],
+    material: 'PVDF / Porcelain Blue / TS350GD / Z275'
   },
   {
     id: 2,
-    name: 'American Fashion Womenswear',
-    result: 'Display SKU count +40%',
-    coverImage: '/images/badgley-1.jpeg',
-    galleryImages: [
-      '/images/badgley-1.jpeg',
-      '/images/badgley-2.jpeg',
-      '/images/badgley-3.jpeg',
-      '/images/badgley-4.jpeg',
-      '/images/badgley-5.jpeg',
-      '/images/badgley-6.jpeg',
-      '/images/badgley-7.jpeg',
-      '/images/badgley-8.jpeg',
-      '/images/badgley-9.jpeg',
-      '/images/badgley-10.jpeg',
-      '/images/badgley-11.jpeg',
-      '/images/badgley-12.jpeg',
-      '/images/badgley-13.jpeg',
-      '/images/badgley-14.jpeg',
-      '/images/badgley-15.jpeg',
-      '/images/badgley-16.jpeg',
-      '/images/badgley-17.jpeg',
-      '/images/badgley-18.jpeg',
-      '/images/badgley-19.jpeg',
-      '/images/badgley-20.jpeg',
-      '/images/badgley-21.jpeg',
-      '/images/badgley-22.jpeg',
-      '/images/badgley-23.jpeg',
-      '/images/badgley-24.jpeg',
-      '/images/badgley-25.jpeg',
-      '/images/badgley-26.jpeg',
-      '/images/badgley-27.jpeg',
-      '/images/badgley-28.jpeg',
-      '/images/badgley-29.jpeg',
-      '/images/badgley-30.jpeg',
-      '/images/badgley-31.jpeg',
-      '/images/badgley-32.jpeg'
-    ]
+    name: 'Shenzhen Metro Line 6 Noise Barrier',
+    result: 'PVDF / Self-Cleaning Grey / TS350GD / AZ150',
+    coverImage: '/images/masteel/project-metro.jpg',
+    galleryImages: ['/images/masteel/project-metro.jpg'],
+    material: 'PVDF / Self-Cleaning Grey / TS350GD / AZ150'
   },
   {
     id: 3,
-    name: 'EVE New York',
-    result: 'Customer dwell time +35%',
-    coverImage: '/images/eve-1.jpg',
-    galleryImages: [
-      '/images/eve-1.jpg',
-      '/images/eve-2.jpg',
-      '/images/eve-3.jpg',
-      '/images/eve-4.jpg',
-      '/images/eve-5.jpg',
-      '/images/eve-6.jpg',
-      '/images/eve-7.jpg',
-      '/images/eve-8.jpg',
-      '/images/eve-9.jpg',
-      '/images/eve-10.jpg',
-      '/images/eve-11.jpg',
-      '/images/eve-12.jpg',
-      '/images/eve-13.jpg',
-      '/images/eve-14.jpg',
-      '/images/eve-15.jpg',
-      '/images/eve-16.jpg',
-      '/images/eve-17.jpg',
-      '/images/eve-18.jpg',
-      '/images/eve-19.jpg',
-      '/images/eve-20.jpg',
-      '/images/eve-21.jpg',
-      '/images/eve-22.jpg',
-      '/images/eve-23.jpg',
-      '/images/eve-24.jpg'
-    ]
+    name: 'Kunming Convention & Exhibition Center',
+    result: 'PE / Silver / TDX51D / Z180',
+    coverImage: '/images/masteel/project-kunming.jpg',
+    galleryImages: ['/images/masteel/project-kunming.jpg'],
+    material: 'PE / Silver / TDX51D / Z180'
   },
   {
     id: 4,
-    name: 'Korean Art Fashion Brand',
-    result: 'Sales conversion +25%',
-    coverImage: '/images/korea-1.jpg',
-    galleryImages: [
-      '/images/korea-1.jpg',
-      '/images/korea-2.jpg',
-      '/images/korea-3.jpg',
-      '/images/korea-4.jpg',
-      '/images/korea-5.jpg',
-      '/images/korea-6.jpg',
-      '/images/korea-7.jpg',
-      '/images/korea-8.jpg',
-      '/images/korea-9.jpg',
-      '/images/korea-10.jpg',
-      '/images/korea-11.jpg',
-      '/images/korea-12.jpg',
-      '/images/korea-13.jpg',
-      '/images/korea-14.jpg',
-      '/images/korea-15.jpg',
-      '/images/korea-16.jpg',
-      '/images/korea-17.jpg',
-      '/images/korea-18.jpg',
-      '/images/korea-19.jpg',
-      '/images/korea-20.jpg',
-      '/images/korea-21.jpg',
-      '/images/korea-22.jpg',
-      '/images/korea-23.jpg'
-    ]
+    name: 'Shun’an Yuanda Prefabricated Building Industrial Park',
+    result: 'PE / Porcelain Blue / TDX51D / Z120',
+    coverImage: '/images/masteel/project-shunan.jpg',
+    galleryImages: ['/images/masteel/project-shunan.jpg'],
+    material: 'PE / Porcelain Blue / TDX51D / Z120'
   },
   {
     id: 5,
-    name: '单头正挂',
-    result: 'Space utilization +50%',
-    coverImage: '/images/single-head-forward-1.jpg',
-    galleryImages: [
-      '/images/single-head-forward-1.jpg',
-      '/images/single-head-forward-2.jpg',
-      '/images/single-head-forward-3.jpg',
-      '/images/single-head-forward-4.jpg',
-      '/images/single-head-forward-5.jpg',
-      '/images/single-head-forward-6.jpg'
-    ]
-  },
-  {
-    id: 6,
-    name: 'Hangzhou Womenswear',
-    result: 'Brand perception elevated',
-    coverImage: '/images/hangzhou-womenswear-1.jpg',
-    galleryImages: [
-      '/images/hangzhou-womenswear-1.jpg',
-      '/images/hangzhou-womenswear-2.jpg',
-      '/images/hangzhou-womenswear-3.jpg',
-      '/images/hangzhou-womenswear-4.jpg',
-      '/images/hangzhou-womenswear-5.jpg',
-      '/images/hangzhou-womenswear-6.jpg',
-      '/images/hangzhou-womenswear-7.jpg',
-      '/images/hangzhou-womenswear-8.jpg',
-      '/images/hangzhou-womenswear-9.jpg'
-    ]
+    name: 'Yibin Chery New Energy Vehicle Production Base',
+    result: 'PE / Traffic White / TS350GD / Z275',
+    coverImage: '/images/masteel/project-chery.jpg',
+    galleryImages: ['/images/masteel/project-chery.jpg'],
+    material: 'PE / Traffic White / TS350GD / Z275'
   }
 ]
 
-/**
- * Helper function to get case study by ID
- */
-export const getCaseStudy = (id: number): CaseImageConfig | undefined => {
-  return caseStudies.find(caseStudy => caseStudy.id === id)
-}
+export const getCaseStudy = (id: number): CaseImageConfig | undefined =>
+  caseStudies.find(caseStudy => caseStudy.id === id)
 
-/**
- * Helper function to get all case studies
- */
-export const getAllCases = (): CaseImageConfig[] => {
-  return caseStudies
-}
+export const getAllCases = (): CaseImageConfig[] => caseStudies

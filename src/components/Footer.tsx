@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, MessageCircle } from 'lucide-react'
+import { Mail, Phone, MapPin, Instagram, Linkedin, Twitter, MessageCircle, Send } from 'lucide-react'
 import { siteConfig } from '../config/site'
 import { useLanguage } from '../contexts/LanguageContext'
 import { openLarkChat } from '../utils/larkHelper'
@@ -22,6 +22,13 @@ const YouTubeIcon = ({ className }: { className?: string }) => (
 const FacebookIcon = ({ className }: { className?: string }) => (
   <svg viewBox="0 0 24 24" className={className || "w-5 h-5"} fill="currentColor">
     <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+  </svg>
+)
+
+// Skype icon component
+const SkypeIcon = ({ className }: { className?: string }) => (
+  <svg viewBox="0 0 24 24" className={className || "w-5 h-5"} fill="currentColor">
+    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm5.84 13.58c-.28.28-.66.44-1.07.44h-1.29c-.41 0-.79-.16-1.07-.44l-1.41-1.41c-.28-.28-.44-.66-.44-1.07v-1.29c0-.41.16-.79.44-1.07l1.41-1.41c.28-.28.66-.44 1.07-.44h1.29c.41 0 .79.16 1.07.44l1.41 1.41c.28.28.44.66.44 1.07v1.29c0 .41-.16.79-.44 1.07l-1.41 1.41zM12 8c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/>
   </svg>
 )
 
@@ -61,7 +68,7 @@ const Footer = () => {
           {/* Column 1: Logo & Description */}
           <div className="space-y-6">
             <div className="text-3xl font-bold tracking-tight inline-block cursor-pointer group" onClick={() => navigate('/')}>
-              Fixture<span className="text-wood group-hover:text-white transition-colors duration-300">RB2B</span>
+              Huihuan<span className="text-wood group-hover:text-white transition-colors duration-300"> International</span>
             </div>
             <p className="text-white/70 text-sm leading-relaxed">
               {t.footer.description}
@@ -72,7 +79,7 @@ const Footer = () => {
                 { icon: YouTubeIcon, href: siteConfig.social.youtube, label: 'YouTube' },
                 { icon: Twitter, href: siteConfig.social.twitter, label: 'X (Twitter)' },
                 { icon: Instagram, href: siteConfig.social.instagram, label: 'Instagram' },
-                { icon: FacebookIcon, href: siteConfig.social.facebook, label: 'Facebook' }
+                { icon: FacebookIcon, href: siteConfig.social.facebook, label: 'Facebook' },
                 // LinkedIn hidden due to account restrictions
                 // { icon: Linkedin, href: siteConfig.social.linkedin, label: 'LinkedIn' }
               ].map((social) => (
@@ -117,8 +124,8 @@ const Footer = () => {
               ))}
               <li>
                 <a
-                  href="/downloads/Globalwin-IT-Drones-Catalog.pdf"
-                  download="Globalwin-IT-Drones-Catalog.pdf"
+                  href="/downloads/Ma-Steel-Architectural-Prepainted-Steel-2026.pdf"
+                  download="Ma-Steel-Architectural-Prepainted-Steel-2026.pdf"
                   className="text-white/70 hover:text-wood transition-colors duration-200 text-sm text-left"
                 >
                   {t.nav.resources} · Catalog PDF
@@ -154,6 +161,8 @@ const Footer = () => {
               <div className="flex space-x-3">
                 {[
                   { icon: MessageCircle, href: siteConfig.contact.chatSystem, label: 'Chat System', onClick: undefined },
+                  { icon: Send, href: 'https://t.me/sardenesy', label: 'Telegram', onClick: undefined },
+                  { icon: Linkedin, href: siteConfig.social.linkedin, label: 'LinkedIn', onClick: undefined },
                   { icon: LarkIcon, href: '#', label: 'Lark', onClick: openLarkChat }
                   // TODO: Add more chat platforms here as needed (WhatsApp, Telegram, Line, etc.)
                   // Example: { icon: WhatsAppIcon, href: '#', label: 'WhatsApp', onClick: openWhatsAppChat }
@@ -207,7 +216,7 @@ const Footer = () => {
         <div className="border-t border-white/10 pt-8">
           <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
             <p className="text-white/50 text-sm">
-              © 2026 FixtureRB2B. All rights reserved.
+              © 2026 Huihuan International (Taizhou Huihuan International Trading Co., Ltd.). All rights reserved.
             </p>
             <div className="flex flex-col md:flex-row items-center space-y-2 md:space-y-0 md:space-x-6">
               <div className="flex space-x-6">
@@ -220,7 +229,7 @@ const Footer = () => {
               </div>
               {/* Friend Links */}
               <div className="flex items-center space-x-2 text-white/50 text-sm">
-                <span>友情链接:</span>
+                <span>Links:</span>
                 <a 
                   href="https://www.chinahuib2b.top" 
                   target="_blank" 

@@ -18,6 +18,7 @@ const CasesSection = () => {
       id: configItem.id,
       coverImage: configItem.coverImage,
       galleryImages: configItem.galleryImages,
+      material: configItem.material,
       name: translationItem?.name || configItem.name,
       result: translationItem?.result || configItem.result
     }

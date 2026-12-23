@@ -1,8 +1,7 @@
 import { useState } from 'react'
-import { Mail, Phone, MapPin, MessageCircle } from 'lucide-react'
+import { Mail, Phone, MapPin, MessageCircle, Send, Linkedin } from 'lucide-react'
 import { siteConfig } from '../config/site'
 import { useLanguage } from '../contexts/LanguageContext'
-import { openLarkChat } from '../utils/larkHelper'
 import { submitContactForm } from '../services/contactService'
 import PageMeta from '../components/seo/PageMeta'
 
@@ -17,8 +16,7 @@ const ContactPage = () => {
     requirementTypes: [] as string[], // Changed to array for multi-select
     message: '',
     needOEM: false,
-    appointmentTime: '', // New field for appointment time
-    drawings: [] as File[] // Changed to array for multiple files
+    appointmentTime: ''
   })
   const [isSubmitting, setIsSubmitting] = useState(false)
 
@@ -27,11 +25,16 @@ const ContactPage = () => {
     setIsSubmitting(true)
 
     try {
-      // TODO: Implement file upload to Supabase Storage
-      // For now, just log the files
-      if (formData.drawings.length > 0) {
-        console.log('Files to upload:', formData.drawings.map(f => f.name))
-        // File upload will be implemented in next phase
+      const projectDetails = formData.storeArea.trim()
+      const numericArea = /^\d+(\.\d+)?$/.test(projectDetails)
+        ? Math.round(Number(projectDetails))
+        : undefined
+      const messageParts = [formData.message]
+      if (projectDetails && !numericArea) {
+        messageParts.push(`Project / area / requirements: ${projectDetails}`)
+      }
+      if (formData.appointmentTime.trim()) {
+        messageParts.push(`Preferred contact time: ${formData.appointmentTime.trim()}`)
       }
 
       const result = await submitContactForm({
@@ -39,10 +42,10 @@ const ContactPage = () => {
         email: formData.email,
         company: formData.company || undefined,
         phone: formData.phone || undefined,
-        store_area: formData.storeArea ? parseInt(formData.storeArea) : undefined,
-        requirement_type: formData.requirementTypes.join(', ') || undefined, // Join array into string
+        store_area: numericArea,
+        requirement_type: formData.requirementTypes.join(', ') || undefined,
         need_oem: formData.needOEM,
-        message: formData.message
+        message: messageParts.join('\n\n')
       })
 
       if (result.success) {
@@ -56,8 +59,7 @@ const ContactPage = () => {
           requirementTypes: [],
           message: '',
           needOEM: false,
-          appointmentTime: '',
-          drawings: []
+          appointmentTime: ''
         })
       } else {
         alert(result.error || t.contact.failMessage)
@@ -207,36 +209,19 @@ const ContactPage = () => {
                 </div>
               )}
 
-              <div>
+              <div className="rounded-md border border-gray-200 bg-gray-50 p-4">
                 <label className="block text-sm font-medium mb-2">{t.contact.uploadDrawingsLabel}</label>
-                <input
-                  type="file"
-                  accept=".zip,.pdf,.xls,.xlsx,.doc,.docx,.jpg,.jpeg,.png,.gif,.bmp,.webp,.dwg,.avi,.mp4,.mov"
-                  multiple
-                  onChange={(e) => {
-                    const files = e.target.files
-                    if (files) {
-                      const fileArray = Array.from(files)
-                      // Limit to 10 files
-                      if (fileArray.length > 10) {
-                        alert('Maximum 10 files allowed')
-                        return
-                      }
-                      setFormData({ ...formData, drawings: fileArray })
-                    }
-                  }}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-wood"
-                />
-                {formData.drawings.length > 0 && (
-                  <p className="text-xs text-muted-foreground mt-1">
-                    {formData.drawings.length} file(s) selected
-                  </p>
-                )}
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-xs text-muted-foreground">
                   {t.contact.uploadFormats}
                 </p>
+                <a
+                  href={`mailto:${siteConfig.contact.email}?subject=${encodeURIComponent('Project drawings and specification files')}`}
+                  className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-wood hover:underline"
+                >
+                  <Mail className="h-4 w-4" /> {siteConfig.contact.email}
+                </a>
                 {t.contact.uploadTip && (
-                  <p className="text-xs text-amber-600 mt-1">
+                  <p className="text-xs text-amber-700 mt-2">
                     {t.contact.uploadTip}
                   </p>
                 )}
@@ -277,7 +262,7 @@ const ContactPage = () => {
                   <Mail className="w-6 h-6 text-wood mt-1" />
                   <div>
                     <h3 className="font-medium">{t.contact.email}</h3>
-                    <p className="text-muted-foreground">{siteConfig.contact.email}</p>
+                    <a href={`mailto:${siteConfig.contact.email}`} className="text-muted-foreground hover:text-wood break-all">{siteConfig.contact.email}</a>
                   </div>
                 </div>
                 
@@ -287,7 +272,7 @@ const ContactPage = () => {
                     <Phone className="w-6 h-6 text-wood mt-1" />
                     <div>
                       <h3 className="font-medium">{t.contact.phone}</h3>
-                      <p className="text-muted-foreground">{siteConfig.contact.phone}</p>
+                      <a href="tel:+8618627407019" className="text-muted-foreground hover:text-wood">{siteConfig.contact.phone}</a>
                     </div>
                   </div>
                 )}
@@ -302,7 +287,7 @@ const ContactPage = () => {
                           {t.contact.phoneNotice || 'Phone Service Notice'}
                         </h3>
                         <p className="text-sm text-amber-800 dark:text-amber-200">
-                          {t.contact.phoneNoticeText || 'International phone service is not available yet. Please use email, Lark, or our chat system to contact us. We apologize for any inconvenience.'}
+                          {t.contact.phoneNoticeText || 'For urgent matters, call or message us on WeChat or Telegram. Please include your specification and company name.'}
                         </p>
                       </div>
                     </div>
@@ -321,26 +306,48 @@ const ContactPage = () => {
 
             <div>
               <h2 className="text-2xl font-semibold mb-6">{t.contact.connectTitle}</h2>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <a
-                  href={siteConfig.contact.chatSystem}
+                  href="https://t.me/sardenesy"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-wood transition-colors"
                 >
-                  <MessageCircle className="w-6 h-6 text-wood" />
-                  <span className="text-sm font-medium">{t.contact.chatSystem}</span>
-                </a>
-                <button
-                  onClick={openLarkChat}
-                  className="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-wood transition-colors w-full text-left"
-                >
-                  <span className="text-2xl">📱</span>
+                  <Send className="w-6 h-6 text-wood" />
                   <div>
-                    <span className="text-sm font-medium block">{t.contact.lark || 'Lark'}</span>
-                    <span className="text-xs text-muted-foreground">{t.contact.clickToChat || 'Click to open chat'}</span>
+                    <span className="text-sm font-medium block">Telegram</span>
+                    <span className="text-xs text-muted-foreground">@sardenesy</span>
                   </div>
-                </button>
+                </a>
+                <a
+                  href={siteConfig.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-wood transition-colors"
+                >
+                  <Linkedin className="w-6 h-6 text-wood" />
+                  <div>
+                    <span className="text-sm font-medium block">LinkedIn</span>
+                    <span className="text-xs text-muted-foreground">Hui Zhou</span>
+                  </div>
+                </a>
+                <a
+                  href={`mailto:${siteConfig.contact.email}`}
+                  className="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg hover:border-wood transition-colors"
+                >
+                  <Mail className="w-6 h-6 text-wood" />
+                  <div>
+                    <span className="text-sm font-medium block">Email</span>
+                    <span className="text-xs text-muted-foreground break-all">sardenesy@gmail.com</span>
+                  </div>
+                </a>
+                <div className="flex items-center space-x-3 p-4 border-2 border-gray-200 rounded-lg">
+                  <MessageCircle className="w-6 h-6 shrink-0 text-wood" />
+                  <div>
+                    <span className="text-sm font-medium block">WeChat / Zangi</span>
+                    <span className="text-xs text-muted-foreground">18627407019 / 18-7793-4838</span>
+                  </div>
+                </div>
               </div>
             </div>
 

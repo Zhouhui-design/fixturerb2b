@@ -21,29 +21,29 @@ interface PageMetaProps {
 
 const SITE_URL = 'https://fixr2026.com'
 const SITE_NAME = 'Huihuan International'
-const DEFAULT_IMAGE = 'https://fixr2026.com/images/og-drone.jpg'
+const DEFAULT_IMAGE = 'https://fixr2026.com/images/og-masteel.jpg'
 
 // Per-page, per-language titles
 const PAGE_TITLES: Record<string, Record<string, string>> = {
   home: {
-    en: 'Huihuan International - One-Stop Global Sourcing | UAV, UGV & Counter-UAV Supply Chain',
-    ru: 'Huihuan International — Глобальный сорсинг и подбор поставщиков в Китае',
-    zh: '绘寰国际 - 一站式全球采购 | UAV、UGV 与反无人机供应链',
+    en: 'Prepainted & Color-Coated Steel Sourcing | Huihuan International',
+    ru: 'Сорсинг стали с полимерным покрытием | Huihuan International',
+    zh: '预涂与彩涂钢采购服务 | 绘寰国际',
   },
   products: {
-    en: 'Products - UAV, UGV & Counter-UAV Platforms | Huihuan International',
-    ru: 'Продукция — БПЛА, Наземные дроны и РЭБ | Huihuan International',
-    zh: '产品中心 - 无人机、无人车与反无人机平台 | 绘寰国际',
+    en: 'Prepainted & Color-Coated Steel Products | Huihuan International',
+    ru: 'Сталь с полимерным и цветным покрытием | Huihuan International',
+    zh: '预涂彩涂钢产品中心 | 绘寰国际',
   },
   cases: {
-    en: 'Case Studies - Global Sourcing Success Stories | Huihuan International',
-    ru: 'Кейсы — Истории успеха в глобальном сорсинге | Huihuan International',
-    zh: '客户案例 - 全球采购成功案例 | 绘寰国际',
+    en: 'Steel Applications & Sourcing References | Huihuan International',
+    ru: 'Примеры применения стали и сорсинг | Huihuan International',
+    zh: '钢材应用与采购参考 | 绘寰国际',
   },
   about: {
-    en: 'About Us - Huihuan International | One-Stop Global Sourcing & Supply Chain Matching',
-    ru: 'О нас - Huihuan International | Глобальный сорсинг и подбор поставщиков',
-    zh: '关于我们 - 绘寰国际 | 一站式全球采购与供应链匹配',
+    en: 'About Huihuan International | Independent Steel Sourcing & Export Support',
+    ru: 'О Huihuan International | Независимый сорсинг и экспорт стали',
+    zh: '关于绘寰国际 | 独立钢材采购与出口服务商',
   },
   contact: {
     en: 'Contact Us - Get a Quote | Huihuan International',
@@ -51,9 +51,9 @@ const PAGE_TITLES: Record<string, Record<string, string>> = {
     zh: '联系我们 - 获取报价 | 绘寰国际',
   },
   blog: {
-    en: 'Blog - Sourcing Insights & Industry News | Huihuan International',
-    ru: 'Блог — Новости отрасли и сорсинга | Huihuan International',
-    zh: '博客 - 采购洞察与行业资讯 | 绘寰国际',
+    en: 'Blog - Prepainted Steel Buying Guides | Huihuan International',
+    ru: 'Блог — руководства по выбору стали с покрытием | Huihuan International',
+    zh: '博客 - 预涂彩涂钢采购指南 | 绘寰国际',
   },
   'not-found': {
     en: '404 - Page Not Found | Huihuan International',
@@ -64,34 +64,34 @@ const PAGE_TITLES: Record<string, Record<string, string>> = {
 
 const PAGE_DESCRIPTIONS: Record<string, Record<string, string>> = {
   home: {
-    en: 'One-stop global sourcing and supply chain matching. Verified Chinese suppliers — including the Likiu UAV, UGV and counter-UAV line — with factory audits, QC and transparent direct-sign direct-pay trade.',
-    ru: 'Глобальный сорсинг и подбор проверенных поставщиков в Китае, включая линейку БПЛА Likiu. Аудит заводов, контроль качества, прозрачные сделки.',
-    zh: '一站式全球采购与供应链匹配，验证过的中国供应商（包括 Likiu 无人机、UGV 与反无人机产品线），工厂审核、质检、透明直签直付贸易。',
+    en: 'Huihuan International supports global buyers with prepainted and color-coated steel sourcing, including products described in Ma Steel’s 2026 architectural catalogue. Independent trading, sourcing and export support; not a manufacturer or authorized Ma Steel agent.',
+    ru: 'Huihuan International помогает покупателям закупать сталь с преднанесённым и цветным покрытием, включая продукцию из архитектурного каталога Ma Steel 2026. Независимый трейдинг, сорсинг и экспортное сопровождение; не производитель и не уполномоченный агент Ma Steel.',
+    zh: '绘寰国际为全球买家提供预涂与彩涂钢采购服务，包括马钢2026年建筑彩涂产品目录所列产品。我们是独立的贸易、采购与出口服务商，并非制造商，也不是马钢授权代理商。',
   },
   products: {
-    en: 'Browse the complete Likiu UAV, UGV and counter-UAV product line — agricultural, heavy-lift cargo, firefighting, tethered, reconnaissance drones and ground platforms, exported by Huihuan International.',
-    ru: 'Полная линейка продукции Likiu — БПЛА для сельского хозяйства, грузоперевозок, пожаротушения, привязные и разведывательные дроны, а также наземные платформы UGV и РЭБ.',
-    zh: '浏览完整 Likiu 无人机、无人车与反无人机产品线——农业、重型货运、消防、系留、侦察无人机及地面平台。',
+    en: 'Explore architectural prepainted steel options from Ma Steel’s 2026 catalogue: galvanized, galvalume and Zn-Al-Mg substrates, PE/SMP/HDP/PVDF topcoats and functional finishes. Confirm final specifications with the supplier and project requirements.',
+    ru: 'Архитектурная сталь с покрытием по каталогу Ma Steel 2026: оцинкованная, галвалюм и Zn-Al-Mg подложки, покрытия PE/SMP/HDP/PVDF и функциональные решения. Итоговую спецификацию согласуйте с поставщиком и требованиями проекта.',
+    zh: '了解马钢2026年目录中的建筑预涂钢方案：镀锌、镀铝锌及锌铝镁基板，PE/SMP/HDP/PVDF涂层和功能性涂层。最终规格须与供应商及项目要求确认。',
   },
   cases: {
-    en: 'Real sourcing cases from global buyers — drones, industrial equipment, consumer goods. See how Huihuan International delivers verified Chinese supply.',
-    ru: 'Реальные кейсы глобальных покупателей — дроны, промышленное оборудование, потребительские товары. Узнайте, как Huihuan International поставляет проверенную продукцию из Китая.',
-    zh: '来自全球买家的真实采购案例——无人机、工业设备、消费品。看绘寰国际如何交付验证过的中国供应。',
+    en: 'Review Huihuan International sourcing information and steel application references. Named projects are references from Ma Steel’s catalogue, not claims that Huihuan supplied them.',
+    ru: 'Информация о сорсинге и примерах применения стали. Указанные проекты взяты из каталога Ma Steel и не означают, что Huihuan осуществляла их поставку.',
+    zh: '查看绘寰国际采购信息与钢材应用参考。所列项目来自马钢目录，不代表绘寰国际供货。',
   },
   about: {
-    en: 'Huihuan International (Taizhou Huihuan International Trading Co., Ltd.) — one-stop global sourcing and supply chain matching, including the Likiu UAV, UGV and counter-UAV product line.',
-    ru: 'Huihuan International (Тайчжоу) — глобальный сорсинг и подбор проверенных поставщиков в Китае, включая линейку БПЛА Likiu.',
-    zh: '绘寰国际（台州绘寰国际商贸有限公司）—— 一站式全球采购与供应链匹配，包括 Likiu 无人机、UGV 与反无人机产品线。',
+    en: 'Taizhou Huihuan International Trading Co., Ltd. is an independent trading, sourcing and export service provider in Taizhou, Zhejiang. Product information is sourced from Ma Steel’s 2026 architectural color-coated catalogue; Huihuan is not the manufacturer or an authorized Ma Steel agent.',
+    ru: 'Taizhou Huihuan International Trading Co., Ltd. — независимая торговая, закупочная и экспортная компания в Тайчжоу, Чжэцзян. Информация о продукции взята из архитектурного каталога Ma Steel 2026; Huihuan не является производителем или уполномоченным агентом Ma Steel.',
+    zh: '台州绘寰国际商贸有限公司是位于浙江台州的独立贸易、采购与出口服务商。产品信息来自马钢2026年建筑彩涂产品目录；绘寰国际不是制造商，也不是马钢授权代理商。',
   },
   contact: {
-    en: 'Get in touch with Huihuan International for sourcing inquiries, product quotes and partnership opportunities. We reply within one business day.',
-    ru: 'Свяжитесь с Huihuan International по вопросам сорсинга, расчёта цен и партнёрства. Отвечаем в течение одного рабочего дня.',
-    zh: '联系绘寰国际进行采购咨询、产品报价与合作洽谈。一个工作日内回复。',
+    en: 'Contact Huihuan International for prepainted steel sourcing, product and quotation questions. Email sardenesy@gmail.com or call +86 186 2740 7019.',
+    ru: 'Свяжитесь с Huihuan International по вопросам закупки стали с покрытием и запроса предложений: sardenesy@gmail.com, +86 186 2740 7019.',
+    zh: '联系绘寰国际咨询预涂钢采购、产品与报价事宜：sardenesy@gmail.com，+86 186 2740 7019。',
   },
   blog: {
-    en: 'Sourcing insights, China supply chain news and industry trends from the Huihuan International team.',
-    ru: 'Аналитика сорсинга, новости цепочек поставок Китая и отраслевые тренды от команды Huihuan International.',
-    zh: '绘寰国际团队的采购洞察、中国供应链动态与行业趋势。',
+    en: 'Original buying guides for selecting and requesting quotations for prepainted and color-coated steel, from substrate and coating selection to inspection and export details.',
+    ru: 'Практические руководства по выбору стали с покрытием и запросу коммерческих предложений: подложка, покрытие, размеры, упаковка, экспорт и инспекция.',
+    zh: '预涂与彩涂钢实用采购指南，涵盖基板与涂层选择、报价、规格、包装、出口及检验。',
   },
   'not-found': {
     en: 'The page you are looking for does not exist. Return to the homepage or browse our product catalog.',

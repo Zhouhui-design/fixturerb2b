@@ -1,48 +1,56 @@
 # Huihuan International
 
-> One-stop global sourcing and supply chain matching company based in Taizhou, China.
+> Independent trading, sourcing and export service provider based in Taizhou, China.
 
-Huihuan International connects global buyers with verified Chinese manufacturers, including the Likiu (Zhongke Lijiu) UAV, UGV and counter-UAV product line. We handle supplier vetting, factory audits, quality control, and direct-sign direct-pay trade execution.
+Huihuan International (Taizhou Huihuan International Trading Co., Ltd.) supports global buyers with supplier matching, product and quotation coordination, sampling, quality-control coordination, export documentation and shipment follow-up. Current product content focuses on prepainted and color-coated steel for architectural and related applications.
+
+Product information is based on Ma Steel's 2026 environmental architectural color-coated product catalogue. Huihuan is NOT the manufacturer and does NOT claim to be an authorized Ma Steel agent. Final specifications, standards, availability, warranty terms, inspection criteria and commercial terms must be confirmed with the actual supplier and against project requirements.
 
 ## Key Facts
 
 - **Legal Name**: Taizhou Huihuan International Trading Co., Ltd.
-- **Founded**: July 2026
-- **Location**: Taizhou, Zhejiang, China
 - **USCC**: 91331002MAKHM19P30
-- **Founder**: Zhou Hui
+- **Founded**: 2026-07-06
+- **Legal Representative**: Zhou Hui
+- **Address**: Workstation 5F001-8-18, Block D, No.89 Yintai Road, Hongjia Subdistrict, Jiaojiang District, Taizhou, Zhejiang, China
 - **Website**: https://fixr2026.com
 - **Email**: sardenesy@gmail.com
-- **Phone/WhatsApp**: +86-186-2740-7019
+- **Phone / WeChat / Telegram**: +86-186-2740-7019
 
-## Product Lines
+## Prepainted Steel Catalogue Information
 
-- Agricultural Drones (Z50, Z80)
-- Heavy-Lift Cargo Drones (D1200, F2000, C200, C500)
-- Firefighting Drones (F200PRO)
-- Tethered Drones (TK1500)
-- Cleaning Drones (C100)
-- Reconnaissance UAVs (SPEAR-3TX, SPEAR-3TX3)
-- Loitering Munitions (LM8A)
-- UGVs (LKT4M)
-- Counter-UAV Systems
+- **Substrate families**: galvanized; galvalume; low-aluminum Zn-Al-Mg; high-aluminum Zn-Al-Mg.
+- **Topcoats**: PE, SMP, HDP and PVDF. The catalogue states 10, 12, 15 and 20-year warranty periods respectively; actual coverage is subject to the applicable warranty terms and project conditions.
+- **Functional coatings**: antibacterial/antiviral, antistatic, thermal insulation and self-cleaning.
+- **Application-specific series**: Hengmu for livestock/aquaculture; Jiecai for healthcare, cleanrooms and food-related applications.
+- **Named series**: Youcai, Younai and Youjing.
+- **Colours**: 1000+ supplied colours stated in the catalogue; availability for a particular order must be confirmed.
+- **Production capacity**: 505,000 tonnes refers to Ma Steel's listed production capacity, not Huihuan's capacity or a guarantee of available output.
+
+## Catalogue Application References
+
+Hong Kong-Zhuhai-Macao Bridge port inspection building; Shenzhen Metro Line 6 noise barriers; Kunming Convention & Exhibition Center; Shun'an Yuanda prefabricated building industrial park; Yibin Chery new-energy vehicle production base. These are catalogue application references only and are NOT claims that Huihuan supplied those projects.
+
+## Buying Guides
+
+- [How to Select Prepainted Steel](https://fixr2026.com/blog/how-to-select-prepainted-steel-substrate-coating-application): substrate, corrosion environment, coating and application selection.
+- [Color-Coated Steel Quotation Questions](https://fixr2026.com/blog/color-coated-steel-quotation-questions): substrate/coating, standards, dimensions, coating mass/film, colour, protective film, coil weight, packaging, destination and inspection.
 
 ## Services
 
-1. Requirement Analysis & Matching
-2. Supplier Verification & Factory Audit
-3. Negotiation & Sampling
-4. Transparent Trade Execution
-5. Quality Control & Shipment
+1. Requirement analysis and supplier matching
+2. Supplier verification and factory-audit coordination by agreement
+3. Negotiation and sampling coordination
+4. Contract and trade-execution support
+5. Quality-control, packing, shipment and export-document coordination
 
-## Languages
-
-English, Chinese, Spanish, French, German, Japanese, Korean, Portuguese, Russian, Arabic
+Service scope and fees are confirmed separately for each assignment.
 
 ## Links
 
 - [Website](https://fixr2026.com)
 - [Products](https://fixr2026.com/products)
+- [Blog](https://fixr2026.com/blog)
 - [About](https://fixr2026.com/about)
 - [Contact](https://fixr2026.com/contact)
-- [x2xhub.com](https://x2xhub.com)
+- [LinkedIn](https://www.linkedin.com/in/hui-zhou-926371438)

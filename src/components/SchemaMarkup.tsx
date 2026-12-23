@@ -6,6 +6,15 @@ interface SchemaMarkupProps {
   data?: any
 }
 
+const ORGANIZATION_DESCRIPTION = 'Independent trading, sourcing and export service provider connecting global buyers with Chinese suppliers, including prepainted and color-coated steel information from Ma Steel’s 2026 architectural catalogue. Huihuan International is not the manufacturer or an authorized Ma Steel agent.'
+const ORGANIZATION_ADDRESS = {
+  '@type': 'PostalAddress',
+  streetAddress: 'Workstation 5F001-8-18, Block D, No. 89 Yintai Road, Hongjia Subdistrict',
+  addressLocality: 'Jiaojiang District, Taizhou',
+  addressRegion: 'Zhejiang',
+  addressCountry: 'CN'
+}
+
 /**
  * SchemaMarkup Component
  * Dynamically injects JSON-LD structured data into the page
@@ -19,21 +28,24 @@ const SchemaMarkup: React.FC<SchemaMarkupProps> = ({ type, data }) => {
         {
           "@context": "https://schema.org",
           "@type": "Organization",
-          "name": "FixtureRB2B",
+          "name": "Taizhou Huihuan International Trading Co., Ltd.",
+          "alternateName": "Huihuan International",
           "url": "https://fixr2026.com",
           "logo": "https://fixr2026.com/logo.png",
-          "description": "Professional B2B store fixtures and display solutions for apparel retail. From blueprint to reality - 1:1 reproduction, OEM/ODM services.",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "CN"
-          },
+          "description": ${JSON.stringify(ORGANIZATION_DESCRIPTION)},
+          "foundingDate": "2026-07-06",
+          "taxID": "91331002MAKHM19P30",
+          "address": ${JSON.stringify(ORGANIZATION_ADDRESS)},
           "contactPoint": {
             "@type": "ContactPoint",
-            "email": "info@fixr2026.com",
+            "email": "sardenesy@gmail.com",
+            "telephone": "+86-186-2740-7019",
             "contactType": "sales",
             "availableLanguage": ["English", "Chinese", "Spanish", "French", "German", "Japanese", "Korean", "Portuguese", "Russian", "Arabic"]
           },
-          "sameAs": []
+          "sameAs": [
+            "https://linkedin.com/in/hui-zhou-926371438"
+          ]
         }
       `
       break
@@ -43,9 +55,9 @@ const SchemaMarkup: React.FC<SchemaMarkupProps> = ({ type, data }) => {
         {
           "@context": "https://schema.org",
           "@type": "WebSite",
-          "name": "FixtureRB2B",
+          "name": "Huihuan International",
           "url": "https://fixr2026.com",
-          "description": "Professional B2B store fixtures manufacturer offering custom OEM/ODM services",
+          "description": "Prepainted and color-coated steel sourcing, supplier coordination and export support from an independent Chinese trading company.",
           "potentialAction": {
             "@type": "SearchAction",
             "target": "https://fixr2026.com/products?search={search_term_string}",
@@ -57,38 +69,36 @@ const SchemaMarkup: React.FC<SchemaMarkupProps> = ({ type, data }) => {
 
     case 'product':
       if (data) {
-        jsonLd = `
-          {
-            "@context": "https://schema.org",
-            "@type": "Product",
-            "name": "${data.name}",
-            "description": "${data.description}",
-            "image": ${JSON.stringify(Array.isArray(data.image) ? data.image : [data.image])},
-            "brand": {
-              "@type": "Brand",
-              "name": "FixtureRB2B"
-            },
-            "offers": {
-              "@type": "Offer",
-              "url": "${data.url || 'https://fixr2026.com' + window.location.pathname}",
-              "priceCurrency": "${data.currency || 'USD'}",
-              "availability": "https://schema.org/InStock",
-              "seller": {
-                "@type": "Organization",
-                "name": "FixtureRB2B"
-              }
-            },
-            ${data.rating ? `"aggregateRating": {
-              "@type": "AggregateRating",
-              "ratingValue": "${data.rating}",
-              "reviewCount": "${data.reviewCount || '50'}"
-            },` : ''}
-            "manufacturer": {
-              "@type": "Organization",
-              "name": "FixtureRB2B"
+        const productSchema = {
+          '@context': 'https://schema.org',
+          '@type': 'Product',
+          name: data.name,
+          description: data.description,
+          image: Array.isArray(data.image) ? data.image : [data.image],
+          brand: {
+            '@type': 'Brand',
+            name: data.brand || 'Ma Steel'
+          },
+          ...(data.manufacturer && {
+            manufacturer: {
+              '@type': 'Organization',
+              name: data.manufacturer
+            }
+          }),
+          offers: {
+            '@type': 'Offer',
+            url: data.url || `https://fixr2026.com${window.location.pathname}`,
+            priceCurrency: data.currency || 'USD',
+            ...(data.price && { price: data.price }),
+            ...(data.availability && { availability: `https://schema.org/${data.availability}` }),
+            seller: {
+              '@type': 'Organization',
+              name: 'Taizhou Huihuan International Trading Co., Ltd.'
             }
           }
-        `
+        }
+
+        jsonLd = JSON.stringify(productSchema)
       }
       break
 
@@ -137,15 +147,12 @@ const SchemaMarkup: React.FC<SchemaMarkupProps> = ({ type, data }) => {
         {
           "@context": "https://schema.org",
           "@type": "LocalBusiness",
-          "name": "FixtureRB2B",
+          "name": "Taizhou Huihuan International Trading Co., Ltd.",
           "image": "https://fixr2026.com/logo.png",
           "url": "https://fixr2026.com",
-          "telephone": "+86-XXX-XXXX-XXXX",
-          "email": "info@fixr2026.com",
-          "address": {
-            "@type": "PostalAddress",
-            "addressCountry": "CN"
-          },
+          "telephone": "+86-18627407019",
+          "email": "sardenesy@gmail.com",
+          "address": ${JSON.stringify(ORGANIZATION_ADDRESS)},
           "openingHoursSpecification": {
             "@type": "OpeningHoursSpecification",
             "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],

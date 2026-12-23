@@ -30,6 +30,13 @@ const BlogDetailPage = () => {
 
   return (
     <div className="min-h-screen bg-white pt-24 pb-16">
+      <PageMeta
+        page="blog"
+        title={`${post.title} | Huihuan International`}
+        description={post.excerpt}
+        canonicalPath={`/blog/${post.slug}`}
+        image={`https://fixr2026.com${post.imageUrl}`}
+      />
       {/* Hero Section */}
       <div className="relative h-[40vh] md:h-[50vh] w-full overflow-hidden">
         <img 
